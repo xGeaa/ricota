@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import { supabase } from './db/supabase.js';
 import authRouter from './routes/auth.js';
+import charactersRouter from './routes/characters.js';
 import { requireAuth } from './middleware/auth.js';
 
 const app = express();
@@ -11,6 +12,8 @@ const PORT = process.env.PORT ?? 3000;
 app.use(cors());
 app.use(express.json());
 app.use('/auth', authRouter);
+app.use('/characters', charactersRouter);
+
 
 app.get('/health', requireAuth, async (_req, res) => {
   const { count, error } = await supabase
