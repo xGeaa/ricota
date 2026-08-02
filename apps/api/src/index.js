@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import { supabase } from './db/supabase.js';
 import authRouter from './routes/auth.js';
+import { requireAuth } from './middleware/auth.js';
 
 const app = express();
 const PORT = process.env.PORT ?? 3000;
@@ -11,14 +12,14 @@ app.use(cors());
 app.use(express.json());
 app.use('/auth', authRouter);
 
-app.get('/health', async (_req, res) => {
+app.get('/health', requireAuth, async (_req, res) => {
   const { count, error } = await supabase
     .from('characters')
     .select('*', { count: 'exact', head: true });
 
   if (error) {
-  return res.status(500).json({ status: 'error', message: error.message });
-}
+    return res.status(500).json({ status: 'error', message: error.message });
+  }
 
   res.json({ status: 'ok', project: 'ricota-api', characters_count: count });
 });
