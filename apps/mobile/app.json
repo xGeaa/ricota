@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Ricota",
+    "slug": "ricota",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "ricota",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.xgea.ricota"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.xgea.ricota"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar"
+    ]
+  }
+}
