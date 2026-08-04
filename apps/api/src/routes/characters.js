@@ -7,7 +7,10 @@ const router = Router();
 
 // GET /characters
 router.get('/', requireAuth, async (req, res) => {
-  const { data, error } = await supabase.from('characters').select('*').eq('owner_id', req.user.id);
+  const { data, error } = await supabase
+    .from('characters')
+    .select('*')
+    .eq('owner_id', req.user.id);
 
   if (error) {
     return res.status(500).json({ status: 'error', message: error.message });
@@ -19,21 +22,42 @@ router.get('/', requireAuth, async (req, res) => {
 
 // POST /characters
 router.post('/', requireAuth, async (req, res) => {
-    const {name} = req.body;
-    const { data, error } = await supabase.from('characters').insert({ name, owner_id: req.user.id }).select().single();
-  
-    if (error) {
-      return res.status(500).json({ status: 'error', message: error.message });
-    }
-  
-    res.status(201).json({ character: data });
-  });
+  const { name } = req.body;
+
+  const { data, error } = await supabase
+    .from('characters')
+    .insert({ name, owner_id: req.user.id })
+    .select()
+    .single();
+
+  if (error) {
+    console.error('Error creating character:', error);
+    return res.status(500).json({ status: 'error', message: error.message });
+  }
+
+  // Crear las tablas relacionadas con valores por defecto
+  await supabase.from('character_ability_scores').insert({ character_id: data.id });
+  await supabase.from('character_combat').insert({ character_id: data.id });
+  await supabase.from('character_saving_throws').insert({ character_id: data.id });
+
+  res.status(201).json({ character: data });
+});
 
 
 // GET /characters/:id
 router.get('/:id', requireAuth, async (req, res) => {
   const { id } = req.params;
-  const { data, error } = await supabase.from('characters').select('*').eq('id', id).eq('owner_id', req.user.id).single();
+  const { data, error } = await supabase
+    .from('characters')
+    .select(`
+      *,
+      character_ability_scores(*),
+      character_combat(*),
+      character_saving_throws(*)
+    `)
+    .eq('id', id)
+    .eq('owner_id', req.user.id)
+    .single();
 
   if (error) {
     return res.status(404).json({ status: 'error', message: 'Character not found' });

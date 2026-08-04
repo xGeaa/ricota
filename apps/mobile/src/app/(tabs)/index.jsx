@@ -2,6 +2,8 @@ import { View, Text, FlatList, TouchableOpacity, TextInput } from 'react-native'
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../store/AuthContext';
 import { api } from '../../services/api';
+import { router } from 'expo-router';
+
 
 export default function HomeScreen() {
   const { token } = useAuth();
@@ -21,7 +23,9 @@ export default function HomeScreen() {
   };
 
   useEffect(() => {
+    if (!token) return; 
     const fetchCharacters = async () => {
+      console.log('token en fetchCharacters:', token);
       try {
         const data = await api.get('/characters', token);
         setCharacters(data.characters ?? []);
@@ -33,7 +37,7 @@ export default function HomeScreen() {
     };
 
     fetchCharacters();
-  }, []);
+  }, [token]);
 
   if (loading) {
     return (
@@ -77,10 +81,12 @@ export default function HomeScreen() {
         data={characters}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <View style={{ padding: 16, borderWidth: 1, borderColor: '#ddd', borderRadius: 8, marginBottom: 12 }}>
-            <Text style={{ fontSize: 18, fontWeight: '600' }}>{item.name}</Text>
-            <Text style={{ color: '#666' }}>{item.char_class} · Nivel {item.level}</Text>
-          </View>
+          <TouchableOpacity onPress={() => router.push(`/(tabs)/character/${item.id}`)}>
+            <View style={{ padding: 16, borderWidth: 1, borderColor: '#ddd', borderRadius: 8, marginBottom: 12 }}>
+              <Text style={{ fontSize: 18, fontWeight: '600' }}>{item.name}</Text>
+              <Text style={{ color: '#666' }}>{item.char_class} · Nivel {item.level}</Text>
+            </View>
+          </TouchableOpacity>
         )}
         ListEmptyComponent={
           <Text style={{ color: '#999', textAlign: 'center', marginTop: 40 }}>
