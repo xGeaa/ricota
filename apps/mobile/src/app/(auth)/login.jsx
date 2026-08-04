@@ -1,12 +1,24 @@
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
 import { useState } from 'react';
+import { useAuth } from '../../store/AuthContext'; 
+import { router } from 'expo-router';
+
 
 export default function LoginScreen() {
+  const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
 
   const handleLogin = async () => {
-    // aquí llamaremos a la API
+    const data = await login(email, password);
+    if (data.session) {
+      router.replace('/(tabs)');
+    } else {
+      setError('Email o contraseña incorrectos');
+      console.error('Login failed:', data);
+      
+    }
   };
 
   return (
@@ -29,6 +41,8 @@ export default function LoginScreen() {
         onChangeText={setPassword}
         secureTextEntry
       />
+
+      {error ? <Text style={{ color: 'red', marginBottom: 12 }}>{error}</Text> : null}
 
       <TouchableOpacity style={styles.button} onPress={handleLogin}>
         <Text style={styles.buttonText}>Iniciar sesión</Text>
