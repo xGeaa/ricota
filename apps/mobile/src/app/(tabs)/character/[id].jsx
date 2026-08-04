@@ -41,9 +41,8 @@ export default function CharacterScreen() {
     }
   };
 
-    useCharacterRealtime(id, token, handleRealtimeUpdate);
-    
-  // Bonus de competencia PF2e: untrained=0, trained=2+nivel, expert=4+nivel...
+  useCharacterRealtime(id, token, handleRealtimeUpdate);
+
   const proficiencyBonus = (proficiency, level) => {
     const map = { untrained: 0, trained: 2, expert: 4, master: 6, legendary: 8 };
     const base = map[proficiency] ?? 0;
@@ -229,8 +228,128 @@ export default function CharacterScreen() {
           ))}
         </View>
       ) : (
-        <Text style={{ color: '#999', marginBottom: 40 }}>Sin condiciones activas</Text>
+        <Text style={{ color: '#999' }}>Sin condiciones activas</Text>
       )}
+
+      {/* Magia */}
+      {character?.character_spellcasting?.length > 0 && (
+        <>
+          <Text style={{ fontSize: 18, fontWeight: '600', marginTop: 24, marginBottom: 12 }}>
+            Magia
+          </Text>
+          {character.character_spellcasting.map((casting) => (
+            <View key={casting.id} style={{ marginBottom: 16 }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 }}>
+                <Text style={{ fontWeight: '600', textTransform: 'capitalize' }}>{casting.tradition}</Text>
+                <Text style={{ color: '#666', textTransform: 'capitalize' }}>{casting.casting_type}</Text>
+              </View>
+
+              {casting.focus_points_max > 0 && (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+                  <Text style={{ color: '#666' }}>Puntos de foco:</Text>
+                  <Text style={{ fontWeight: '600' }}>{casting.focus_points_current} / {casting.focus_points_max}</Text>
+                </View>
+              )}
+
+              {casting.character_spell_slots?.length > 0 && (
+                <View style={{ marginBottom: 8 }}>
+                  <Text style={{ color: '#666', marginBottom: 4 }}>Espacios de conjuro:</Text>
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+                    {casting.character_spell_slots
+                      .sort((a, b) => a.spell_level - b.spell_level)
+                      .map((slot) => (
+                        <View key={slot.id} style={{
+                          borderWidth: 1,
+                          borderColor: slot.slots_used >= slot.slots_max ? '#dc2626' : '#ddd',
+                          borderRadius: 6,
+                          padding: 6,
+                          alignItems: 'center',
+                          minWidth: 44
+                        }}>
+                          <Text style={{ fontSize: 10, color: '#666' }}>Niv {slot.spell_level}</Text>
+                          <Text style={{ fontWeight: '600', color: slot.slots_used >= slot.slots_max ? '#dc2626' : '#000' }}>
+                            {slot.slots_max - slot.slots_used}/{slot.slots_max}
+                          </Text>
+                        </View>
+                      ))}
+                  </View>
+                </View>
+              )}
+
+              {casting.character_spells?.length > 0 && (
+                <View>
+                  <Text style={{ color: '#666', marginBottom: 4 }}>Conjuros:</Text>
+                  {casting.character_spells
+                    .sort((a, b) => a.spell_level - b.spell_level)
+                    .map((spell) => (
+                      <View key={spell.id} style={{
+                        flexDirection: 'row',
+                        justifyContent: 'space-between',
+                        paddingVertical: 6,
+                        borderBottomWidth: 1,
+                        borderBottomColor: '#f0f0f0'
+                      }}>
+                        <Text style={{ fontSize: 15 }}>{spell.name}</Text>
+                        <Text style={{ color: '#666', fontSize: 13 }}>
+                          {spell.spell_level === 0 ? 'Truco' : `Niv ${spell.spell_level}`}
+                        </Text>
+                      </View>
+                    ))}
+                </View>
+              )}
+            </View>
+          ))}
+        </>
+      )}
+
+    {/* Inventario */}
+    <Text style={{ fontSize: 18, fontWeight: '600', marginTop: 24, marginBottom: 12 }}>
+    Inventario
+    </Text>
+
+    {character?.character_inventory?.length > 0 ? (
+    <View style={{ gap: 8 }}>
+        {character.character_inventory.map((item) => (
+        <View key={item.id} style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            paddingVertical: 8,
+            borderBottomWidth: 1,
+            borderBottomColor: '#f0f0f0'
+        }}>
+            <View style={{ flex: 1 }}>
+            <Text style={{ fontSize: 15 }}>{item.name}</Text>
+            {item.notes && <Text style={{ fontSize: 12, color: '#999' }}>{item.notes}</Text>}
+            </View>
+            <View style={{ alignItems: 'flex-end' }}>
+            <Text style={{ color: '#666', fontSize: 13 }}>x{item.quantity}</Text>
+            <Text style={{ color: '#999', fontSize: 11 }}>{item.bulk}c</Text>
+            </View>
+        </View>
+        ))}
+
+        {/* Monedas */}
+        <View style={{ flexDirection: 'row', justifyContent: 'space-around', marginTop: 12, padding: 12, backgroundColor: '#f9f9f9', borderRadius: 8 }}>
+        {[
+            { label: 'PC', key: 'coins_cp', color: '#92400e' },
+            { label: 'PP', key: 'coins_sp', color: '#6b7280' },
+            { label: 'PO', key: 'coins_gp', color: '#b45309' },
+            { label: 'PPt', key: 'coins_pp', color: '#6d28d9' },
+        ].map(({ label, key, color }) => {
+            const total = character.character_inventory.reduce((sum, item) => sum + (item[key] ?? 0), 0);
+            return (
+            <View key={key} style={{ alignItems: 'center' }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color }}>{total}</Text>
+                <Text style={{ fontSize: 11, color: '#666' }}>{label}</Text>
+            </View>
+            );
+        })}
+        </View>
+    </View>
+    ) : (
+    <Text style={{ color: '#999', marginBottom: 40 }}>Sin objetos</Text>
+    )}
 
     </ScrollView>
   );

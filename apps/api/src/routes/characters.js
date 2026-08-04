@@ -39,6 +39,7 @@ router.post('/', requireAuth, async (req, res) => {
   await supabase.from('character_ability_scores').insert({ character_id: data.id });
   await supabase.from('character_combat').insert({ character_id: data.id });
   await supabase.from('character_saving_throws').insert({ character_id: data.id });
+  await supabase.from('character_inventory').insert({ character_id: data.id, name: 'Monedero', quantity: 1, bulk: 0 });
 
   res.status(201).json({ character: data });
 });
@@ -56,7 +57,13 @@ router.get('/:id', requireAuth, async (req, res) => {
       character_saving_throws(*),
       character_skills(*),
       character_weapons(*),
-      character_conditions(*)
+      character_conditions(*),
+      character_inventory(*),
+      character_spellcasting(
+        *,
+        character_spell_slots(*),
+        character_spells(*)
+      )
     `)
     .eq('id', id)
     .eq('owner_id', req.user.id)
@@ -74,7 +81,7 @@ router.get('/:id', requireAuth, async (req, res) => {
 router.patch('/:id', requireAuth, async (req, res) => {
   const { id } = req.params;
   console.log('PATCH character:', id, 'body:', req.body);
-  const { character_combat, character_ability_scores, character_saving_throws, ...characterFields } = req.body;
+  const { character_combat, character_ability_scores, character_saving_throws, character_spellcasting, ...characterFields } = req.body;
 
   
   // Actualizar characters si hay campos
@@ -101,6 +108,10 @@ router.patch('/:id', requireAuth, async (req, res) => {
   if (character_saving_throws) {
     await supabase.from('character_saving_throws').update(character_saving_throws).eq('character_id', id);
   }
+
+  if (character_spellcasting) {
+  await supabase.from('character_spellcasting').update(character_spellcasting).eq('character_id', id);
+ }
 
   // Devolver el personaje completo actualizado
   const { data, error } = await supabase
