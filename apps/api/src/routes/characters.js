@@ -53,7 +53,10 @@ router.get('/:id', requireAuth, async (req, res) => {
       *,
       character_ability_scores(*),
       character_combat(*),
-      character_saving_throws(*)
+      character_saving_throws(*),
+      character_skills(*),
+      character_weapons(*),
+      character_conditions(*)
     `)
     .eq('id', id)
     .eq('owner_id', req.user.id)

@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../../store/AuthContext';
@@ -22,7 +22,6 @@ export default function CharacterScreen() {
         setLoading(false);
       }
     };
-
     fetchCharacter();
   }, [id, token]);
 
@@ -31,6 +30,13 @@ export default function CharacterScreen() {
     if (data.character) {
       setCharacter(data.character);
     }
+  };
+
+  // Bonus de competencia PF2e: untrained=0, trained=2+nivel, expert=4+nivel...
+  const proficiencyBonus = (proficiency, level) => {
+    const map = { untrained: 0, trained: 2, expert: 4, master: 6, legendary: 8 };
+    const base = map[proficiency] ?? 0;
+    return base === 0 ? 0 : base + level;
   };
 
   if (loading) {
@@ -42,19 +48,20 @@ export default function CharacterScreen() {
   }
 
   return (
-    <View style={{ flex: 1, padding: 24, paddingTop: 60 }}>
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 24, paddingTop: 60 }}>
+
+      {/* Nombre */}
       <Text style={{ fontSize: 28, fontWeight: 'bold' }}>{character?.name}</Text>
 
+      {/* Puntuaciones de característica */}
       <Text style={{ fontSize: 18, fontWeight: '600', marginTop: 24, marginBottom: 12 }}>
         Puntuaciones de característica
       </Text>
-
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
         {['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'].map((ability) => {
           const score = character?.character_ability_scores?.[ability] ?? 10;
           const modifier = Math.floor((score - 10) / 2);
           const label = { strength: 'FUE', dexterity: 'DES', constitution: 'CON', intelligence: 'INT', wisdom: 'SAB', charisma: 'CAR' }[ability];
-
           return (
             <View key={ability} style={{ width: '30%', borderWidth: 1, borderColor: '#ddd', borderRadius: 8, padding: 12, alignItems: 'center' }}>
               <Text style={{ fontSize: 12, color: '#666' }}>{label}</Text>
@@ -65,10 +72,10 @@ export default function CharacterScreen() {
         })}
       </View>
 
+      {/* Puntos de golpe */}
       <Text style={{ fontSize: 18, fontWeight: '600', marginTop: 24, marginBottom: 12 }}>
         Puntos de Golpe
       </Text>
-
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
         <TouchableOpacity
           onPress={() => updateCharacter({ current_hp: Math.max(0, (character.character_combat?.current_hp ?? 0) - 1) })}
@@ -76,14 +83,12 @@ export default function CharacterScreen() {
         >
           <Text style={{ color: '#fff', fontSize: 24 }}>−</Text>
         </TouchableOpacity>
-
         <View style={{ alignItems: 'center' }}>
           <Text style={{ fontSize: 48, fontWeight: 'bold' }}>
             {character?.character_combat?.current_hp ?? 0}
           </Text>
           <Text style={{ color: '#666' }}>/ {character?.character_combat?.max_hp ?? 0}</Text>
         </View>
-
         <TouchableOpacity
           onPress={() => updateCharacter({ current_hp: Math.min(character.character_combat?.max_hp ?? 0, (character.character_combat?.current_hp ?? 0) + 1) })}
           style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: '#000', alignItems: 'center', justifyContent: 'center' }}
@@ -91,6 +96,115 @@ export default function CharacterScreen() {
           <Text style={{ color: '#fff', fontSize: 24 }}>+</Text>
         </TouchableOpacity>
       </View>
-    </View>
+
+      {/* Tiradas de salvación */}
+      <Text style={{ fontSize: 18, fontWeight: '600', marginTop: 24, marginBottom: 12 }}>
+        Tiradas de salvación
+      </Text>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
+        {[
+          { label: 'Fortaleza', key: 'fortitude_proficiency', ability: 'constitution' },
+          { label: 'Reflejos', key: 'reflex_proficiency', ability: 'dexterity' },
+          { label: 'Voluntad', key: 'will_proficiency', ability: 'wisdom' },
+        ].map(({ label, key, ability }) => {
+          const abilityScore = character?.character_ability_scores?.[ability] ?? 10;
+          const abilityMod = Math.floor((abilityScore - 10) / 2);
+          const proficiency = character?.character_saving_throws?.[key] ?? 'untrained';
+          const total = abilityMod + proficiencyBonus(proficiency, character?.level ?? 1);
+          return (
+            <View key={key} style={{ alignItems: 'center', borderWidth: 1, borderColor: '#ddd', borderRadius: 8, padding: 12, width: '30%' }}>
+              <Text style={{ fontSize: 12, color: '#666' }}>{label}</Text>
+              <Text style={{ fontSize: 24, fontWeight: 'bold' }}>{total >= 0 ? `+${total}` : total}</Text>
+              <Text style={{ fontSize: 10, color: '#999' }}>{proficiency}</Text>
+            </View>
+          );
+        })}
+      </View>
+
+      {/* Habilidades */}
+      <Text style={{ fontSize: 18, fontWeight: '600', marginTop: 24, marginBottom: 12 }}>
+        Habilidades
+      </Text>
+      <View style={{ gap: 8 }}>
+        {[
+          { label: 'Acrobacias', ability: 'dexterity', key: 'acrobatics' },
+          { label: 'Arcanos', ability: 'intelligence', key: 'arcana' },
+          { label: 'Artesanía', ability: 'intelligence', key: 'crafting' },
+          { label: 'Atletismo', ability: 'strength', key: 'athletics' },
+          { label: 'Diplomacia', ability: 'charisma', key: 'diplomacy' },
+          { label: 'Engaño', ability: 'charisma', key: 'deception' },
+          { label: 'Intimidación', ability: 'charisma', key: 'intimidation' },
+          { label: 'Interpretación', ability: 'charisma', key: 'performance' },
+          { label: 'Latrocinio', ability: 'dexterity', key: 'thievery' },
+          { label: 'Medicina', ability: 'wisdom', key: 'medicine' },
+          { label: 'Naturaleza', ability: 'wisdom', key: 'nature' },
+          { label: 'Ocultismo', ability: 'intelligence', key: 'occultism' },
+          { label: 'Religión', ability: 'wisdom', key: 'religion' },
+          { label: 'Sigilo', ability: 'dexterity', key: 'stealth' },
+          { label: 'Sociedad', ability: 'intelligence', key: 'society' },
+          { label: 'Supervivencia', ability: 'wisdom', key: 'survival' },
+        ].map(({ label, ability, key }) => {
+          const score = character?.character_ability_scores?.[ability] ?? 10;
+          const abilityMod = Math.floor((score - 10) / 2);
+          const skill = character?.character_skills?.find(s => s.skill_name === key);
+          const proficiency = skill?.proficiency ?? 'untrained';
+          const total = abilityMod + proficiencyBonus(proficiency, character?.level ?? 1);
+          return (
+            <View key={key} style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#f0f0f0' }}>
+              <Text style={{ fontSize: 15 }}>{label}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <Text style={{ fontSize: 12, color: '#999' }}>{proficiency.slice(0, 2).toUpperCase()}</Text>
+                <Text style={{ fontSize: 18, fontWeight: '600', width: 40, textAlign: 'right' }}>{total >= 0 ? `+${total}` : total}</Text>
+              </View>
+            </View>
+          );
+        })}
+      </View>
+
+      {/* Armas */}
+      <Text style={{ fontSize: 18, fontWeight: '600', marginTop: 24, marginBottom: 12 }}>
+        Armas
+      </Text>
+      {character?.character_weapons?.length > 0 ? (
+        <View style={{ gap: 8 }}>
+          {character.character_weapons.map((weapon) => {
+            const ability = weapon.ability_used === 'dexterity' ? 'dexterity' : 'strength';
+            const score = character?.character_ability_scores?.[ability] ?? 10;
+            const abilityMod = Math.floor((score - 10) / 2);
+            const attackBonus = abilityMod + proficiencyBonus(weapon.proficiency, character?.level ?? 1);
+            return (
+              <View key={weapon.id} style={{ borderWidth: 1, borderColor: '#ddd', borderRadius: 8, padding: 12 }}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                  <Text style={{ fontSize: 16, fontWeight: '600' }}>{weapon.name}</Text>
+                  <Text style={{ fontSize: 16, fontWeight: '600' }}>{attackBonus >= 0 ? `+${attackBonus}` : attackBonus}</Text>
+                </View>
+                <Text style={{ color: '#666', marginTop: 4 }}>{weapon.damage_dice} {weapon.damage_type} · {weapon.type}</Text>
+              </View>
+            );
+          })}
+        </View>
+      ) : (
+        <Text style={{ color: '#999' }}>Sin armas</Text>
+      )}
+
+      {/* Condiciones activas */}
+      <Text style={{ fontSize: 18, fontWeight: '600', marginTop: 24, marginBottom: 12 }}>
+        Condiciones
+      </Text>
+      {character?.character_conditions?.length > 0 ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          {character.character_conditions.map((condition) => (
+            <View key={condition.id} style={{ backgroundColor: '#fee2e2', borderRadius: 16, paddingHorizontal: 12, paddingVertical: 6 }}>
+              <Text style={{ color: '#dc2626', fontWeight: '600' }}>
+                {condition.condition_name}{condition.value > 0 ? ` ${condition.value}` : ''}
+              </Text>
+            </View>
+          ))}
+        </View>
+      ) : (
+        <Text style={{ color: '#999', marginBottom: 40 }}>Sin condiciones activas</Text>
+      )}
+
+    </ScrollView>
   );
 }
