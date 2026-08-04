@@ -3,6 +3,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../../store/AuthContext';
 import { api } from '../../../services/api';
+import { useCharacterRealtime } from '../../../hooks/useCharacterRealtime';
 
 export default function CharacterScreen() {
   const { id } = useLocalSearchParams();
@@ -32,6 +33,16 @@ export default function CharacterScreen() {
     }
   };
 
+  const handleRealtimeUpdate = async () => {
+    if (!token) return;
+    const data = await api.get(`/characters/${id}`, token);
+    if (data.character) {
+      setCharacter(data.character);
+    }
+  };
+
+    useCharacterRealtime(id, token, handleRealtimeUpdate);
+    
   // Bonus de competencia PF2e: untrained=0, trained=2+nivel, expert=4+nivel...
   const proficiencyBonus = (proficiency, level) => {
     const map = { untrained: 0, trained: 2, expert: 4, master: 6, legendary: 8 };
@@ -78,19 +89,35 @@ export default function CharacterScreen() {
       </Text>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
         <TouchableOpacity
-          onPress={() => updateCharacter({ current_hp: Math.max(0, (character.character_combat?.current_hp ?? 0) - 1) })}
+          onPress={() => updateCharacter({
+            character_combat: { current_hp: Math.max(0, (character.character_combat?.current_hp ?? 0) - 1) }
+          })}
           style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: '#000', alignItems: 'center', justifyContent: 'center' }}
         >
           <Text style={{ color: '#fff', fontSize: 24 }}>−</Text>
         </TouchableOpacity>
+
         <View style={{ alignItems: 'center' }}>
           <Text style={{ fontSize: 48, fontWeight: 'bold' }}>
             {character?.character_combat?.current_hp ?? 0}
           </Text>
-          <Text style={{ color: '#666' }}>/ {character?.character_combat?.max_hp ?? 0}</Text>
+          <TouchableOpacity
+            onPress={() => {
+              const current = character?.character_combat?.max_hp ?? 0;
+              const input = prompt(`Máximo de HP (actual: ${current})`);
+              if (input && !isNaN(input)) {
+                updateCharacter({ character_combat: { max_hp: parseInt(input) } });
+              }
+            }}
+          >
+            <Text style={{ color: '#666' }}>/ {character?.character_combat?.max_hp ?? 0} ✎</Text>
+          </TouchableOpacity>
         </View>
+
         <TouchableOpacity
-          onPress={() => updateCharacter({ current_hp: Math.min(character.character_combat?.max_hp ?? 0, (character.character_combat?.current_hp ?? 0) + 1) })}
+          onPress={() => updateCharacter({
+            character_combat: { current_hp: Math.min(character.character_combat?.max_hp ?? 0, (character.character_combat?.current_hp ?? 0) + 1) }
+          })}
           style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: '#000', alignItems: 'center', justifyContent: 'center' }}
         >
           <Text style={{ color: '#fff', fontSize: 24 }}>+</Text>
