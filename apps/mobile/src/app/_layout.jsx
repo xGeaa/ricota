@@ -1,12 +1,10 @@
+import '../i18n';
 import { Stack, router } from 'expo-router';
 import { AuthProvider, useAuth } from '../store/AuthContext';
 import { useEffect } from 'react';
 
 function RootNavigator() {
   const { token, loading } = useAuth();
-
-    console.log('token:', token, 'loading:', loading);
-
 
   useEffect(() => {
     if (loading) return;

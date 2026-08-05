@@ -1,28 +1,18 @@
-import { View, Text, FlatList, TouchableOpacity, TextInput, StyleSheet } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../store/AuthContext';
 import { api } from '../../services/api';
 import { router } from 'expo-router';
 import { theme } from '../../theme';
+import { useTranslation } from 'react-i18next';
 import { ConfirmModal } from '../../components/ui/ConfirmModal';
 
 export default function HomeScreen() {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const [characters, setCharacters] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [showForm, setShowForm] = useState(false);
-  const [newName, setNewName] = useState('');
   const [deleteTarget, setDeleteTarget] = useState(null);
-
-  const createCharacter = async () => {
-    if (!newName) return;
-    const data = await api.post('/characters', { name: newName }, token);
-    if (data.character) {
-      setCharacters([...characters, data.character]);
-      setNewName('');
-      setShowForm(false);
-    }
-  };
 
   const confirmDelete = async () => {
     if (!deleteTarget) return;
@@ -49,7 +39,7 @@ export default function HomeScreen() {
   if (loading) {
     return (
       <View style={styles.centered}>
-        <Text style={styles.loadingText}>Cargando...</Text>
+        <Text style={styles.loadingText}>{t('common.loading')}</Text>
       </View>
     );
   }
@@ -58,44 +48,29 @@ export default function HomeScreen() {
     <View style={styles.container}>
       <ConfirmModal
         visible={!!deleteTarget}
-        title="Borrar personaje"
-        message={`¿Seguro que quieres borrar a "${deleteTarget?.name}"? Esta acción no se puede deshacer.`}
+        title={t('characters.deleteTitle')}
+        message={t('characters.deleteMessage', { name: deleteTarget?.name })}
         onConfirm={confirmDelete}
         onCancel={() => setDeleteTarget(null)}
-        confirmLabel="Borrar"
+        confirmLabel={t('common.delete')}
       />
 
       <View style={styles.header}>
-        <Text style={styles.title}>Mis personajes</Text>
+        <Text style={styles.title}>{t('characters.title')}</Text>
         <TouchableOpacity
           onPress={() => router.push('/(tabs)/sessions')}
           style={styles.sessionButton}
         >
-          <Text style={styles.sessionButtonText}>🎲 Sesiones</Text>
+          <Text style={styles.sessionButtonText}>🎲 {t('sessions.title')}</Text>
         </TouchableOpacity>
       </View>
 
       <TouchableOpacity
-        onPress={() => setShowForm(!showForm)}
+        onPress={() => router.push('/(tabs)/create')}
         style={styles.newButton}
       >
-        <Text style={styles.newButtonText}>+ Nuevo personaje</Text>
+        <Text style={styles.newButtonText}>{t('characters.new')}</Text>
       </TouchableOpacity>
-
-      {showForm && (
-        <View style={styles.form}>
-          <TextInput
-            style={styles.input}
-            placeholder="Nombre del personaje"
-            placeholderTextColor={theme.colors.textMuted}
-            value={newName}
-            onChangeText={setNewName}
-          />
-          <TouchableOpacity onPress={createCharacter} style={styles.createButton}>
-            <Text style={styles.createButtonText}>Crear</Text>
-          </TouchableOpacity>
-        </View>
-      )}
 
       <FlatList
         data={characters}
@@ -109,7 +84,7 @@ export default function HomeScreen() {
               <View style={styles.characterInfo}>
                 <Text style={styles.characterName}>{item.name}</Text>
                 <Text style={styles.characterMeta}>
-                  {item.char_class ?? 'Sin clase'} · Nivel {item.level}
+                  {item.char_class ?? t('characters.noClass')} · {t('characters.level')} {item.level}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -126,8 +101,8 @@ export default function HomeScreen() {
         )}
         ListEmptyComponent={
           <View style={styles.empty}>
-            <Text style={styles.emptyText}>No tienes personajes todavía</Text>
-            <Text style={styles.emptySubtext}>Crea uno para empezar tu aventura</Text>
+            <Text style={styles.emptyText}>{t('characters.empty')}</Text>
+            <Text style={styles.emptySubtext}>{t('characters.emptySubtext')}</Text>
           </View>
         }
         contentContainerStyle={{ paddingBottom: theme.spacing.xl }}
@@ -184,31 +159,6 @@ const styles = StyleSheet.create({
     color: theme.colors.background,
     fontWeight: '700',
     fontSize: 15,
-  },
-  form: {
-    gap: theme.spacing.sm,
-    marginBottom: theme.spacing.md,
-  },
-  input: {
-    backgroundColor: theme.colors.surface,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    borderRadius: theme.radius.md,
-    padding: theme.spacing.md,
-    color: theme.colors.textPrimary,
-    fontSize: 16,
-  },
-  createButton: {
-    backgroundColor: theme.colors.surfaceElevated,
-    borderWidth: 1,
-    borderColor: theme.colors.accent,
-    borderRadius: theme.radius.md,
-    padding: theme.spacing.md,
-    alignItems: 'center',
-  },
-  createButtonText: {
-    color: theme.colors.accent,
-    fontWeight: '600',
   },
   characterCard: {
     backgroundColor: theme.colors.surface,

@@ -1,0 +1,209 @@
+{
+  "common": {
+    "loading": "Cargando...",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "next": "Siguiente →",
+    "back": "‹ Atrás",
+    "save": "Guardar",
+    "delete": "Borrar",
+    "create": "Crear"
+  },
+  "auth": {
+    "title": "Ricota",
+    "subtitle": "Tu compañero de aventura",
+    "email": "Email",
+    "password": "Contraseña",
+    "login": "Iniciar sesión",
+    "loginError": "Email o contraseña incorrectos"
+  },
+  "characters": {
+    "title": "Mis personajes",
+    "new": "+ Nuevo personaje",
+    "empty": "No tienes personajes todavía",
+    "emptySubtext": "Crea uno para empezar tu aventura",
+    "noClass": "Sin clase",
+    "level": "Nivel",
+    "deleteTitle": "Borrar personaje",
+    "deleteMessage": "¿Seguro que quieres borrar a \"{{name}}\"? Esta acción no se puede deshacer."
+  },
+  "character": {
+    "tabs": {
+      "combat": "Combate",
+      "skills": "Habilidades",
+      "equipment": "Equipo"
+    },
+    "stats": {
+      "title": "Características",
+      "strength": "FUE",
+      "dexterity": "DES",
+      "constitution": "CON",
+      "intelligence": "INT",
+      "wisdom": "SAB",
+      "charisma": "CAR"
+    },
+    "hp": {
+      "title": "Puntos de Golpe"
+    },
+    "saves": {
+      "title": "Tiradas de Salvación",
+      "fortitude": "FOR",
+      "reflex": "REF",
+      "will": "VOL"
+    },
+    "skills": {
+      "title": "Habilidades",
+      "acrobatics": "Acrobacias",
+      "arcana": "Arcanos",
+      "crafting": "Artesanía",
+      "athletics": "Atletismo",
+      "diplomacy": "Diplomacia",
+      "deception": "Engaño",
+      "intimidation": "Intimidación",
+      "performance": "Interpretación",
+      "thievery": "Latrocinio",
+      "medicine": "Medicina",
+      "nature": "Naturaleza",
+      "occultism": "Ocultismo",
+      "religion": "Religión",
+      "stealth": "Sigilo",
+      "society": "Sociedad",
+      "survival": "Supervivencia"
+    },
+    "weapons": {
+      "title": "Armas",
+      "empty": "Sin armas"
+    },
+    "conditions": {
+      "title": "Condiciones",
+      "empty": "Sin condiciones activas"
+    },
+    "inventory": {
+      "title": "Inventario",
+      "empty": "Sin objetos",
+      "coins": "Monedas"
+    },
+    "magic": {
+      "title": "Magia",
+      "focusPoints": "Puntos de foco",
+      "spellSlots": "Espacios de conjuro",
+      "spells": "Conjuros",
+      "cantrip": "Truco"
+    }
+  },
+  "create": {
+    "step": "Paso {{current}} de {{total}}",
+    "name": {
+      "title": "¿Cómo se llama tu personaje?",
+      "subtitle": "El nombre es lo primero que define a tu aventurero. Puede ser épico, misterioso o simplemente el que te guste.",
+      "placeholder": "Nombre del personaje"
+    },
+    "ancestry": {
+      "title": "Elige tu ascendencia",
+      "subtitle": "Tu ascendencia define de dónde vienes y algunas de tus capacidades innatas."
+    },
+    "class": {
+      "title": "Elige tu clase",
+      "subtitle": "Tu clase define tu rol en el grupo y cómo luchas, lanzas hechizos o te mueves por el mundo."
+    },
+    "stats": {
+      "title": "Distribuye tus características",
+      "subtitle": "Tienes 10 puntos para repartir. Cada característica empieza en 10."
+    },
+    "summary": {
+      "title": "¡Tu personaje está listo!",
+      "subtitle": "Revisa todo antes de comenzar tu aventura.",
+      "createButton": "Comenzar aventura →"
+    }
+  },
+  "ancestry": {
+    "human": {
+      "name": "Humano",
+      "bonus": "+2 a cualquier característica",
+      "description": "Versátiles y ambiciosos. Los humanos obtienen un talento extra al nivel 1 y sus habilidades son muy variadas."
+    },
+    "elf": {
+      "name": "Elfo",
+      "bonus": "+2 DES, +2 INT, -2 CON",
+      "description": "Longevos y gráciles. Los elfos destacan en magia y percepción, con una visión excepcional en la oscuridad."
+    },
+    "dwarf": {
+      "name": "Enano",
+      "bonus": "+2 CON, +2 SAB, -2 CAR",
+      "description": "Resistentes y tenaces. Los enanos son expertos artesanos con una constitución de hierro."
+    },
+    "gnome": {
+      "name": "Gnomo",
+      "bonus": "+2 CON, +2 CAR, -2 FUE",
+      "description": "Curiosos e ingeniosos. Los gnomos tienen una conexión innata con la magia del primer mundo."
+    },
+    "halfling": {
+      "name": "Mediano",
+      "bonus": "+2 DES, +2 SAB, -2 FUE",
+      "description": "Ágiles y afortunados. Los medianos son difíciles de detectar y tienen una suerte extraordinaria."
+    },
+    "goblin": {
+      "name": "Trasgo",
+      "bonus": "+2 DES, +2 CAR, -2 SAB",
+      "description": "Rápidos y caóticos. Los trasgos son impredecibles y tienen una relación especial con el fuego."
+    }
+  },
+  "class": {
+    "fighter": {
+      "name": "Guerrero",
+      "role": "Combate",
+      "description": "Maestro de las armas y la armadura. El guerrero es el combatiente más versátil y resistente."
+    },
+    "wizard": {
+      "name": "Mago",
+      "role": "Magia arcana",
+      "description": "Estudioso de los arcanos. El mago lanza poderosos hechizos a costa de su fragilidad física."
+    },
+    "rogue": {
+      "name": "Pícaro",
+      "role": "Sigilo y precisión",
+      "description": "Ágil y astuto. El pícaro aprovecha los puntos débiles del enemigo para infligir daño devastador."
+    },
+    "cleric": {
+      "name": "Clérigo",
+      "role": "Magia divina",
+      "description": "Canal de poder divino. El clérigo cura aliados y castiga enemigos con la fuerza de su deidad."
+    },
+    "ranger": {
+      "name": "Explorador",
+      "role": "Naturaleza y caza",
+      "description": "Cazador experto. El explorador domina el combate a distancia y la supervivencia en la naturaleza."
+    },
+    "bard": {
+      "name": "Bardo",
+      "role": "Magia occult",
+      "description": "Artista y hechicero. El bardo inspira a sus aliados y confunde a sus enemigos con música y magia."
+    },
+    "barbarian": {
+      "name": "Bárbaro",
+      "role": "Furia y resistencia",
+      "description": "Guerrero salvaje. El bárbaro entra en furia para convertirse en una fuerza de destrucción imparable."
+    },
+    "druid": {
+      "name": "Druida",
+      "role": "Magia primigenia",
+      "description": "Guardián de la naturaleza. El druida controla los elementos y puede transformarse en animales."
+    }
+  },
+  "sessions": {
+    "title": "Sesiones",
+    "create": "Crear sesión (GM)",
+    "createButton": "Crear",
+    "join": "Unirse a sesión",
+    "joinButton": "Unirse",
+    "inviteCode": "Código de invitación",
+    "characterId": "ID de tu personaje",
+    "sessionCreated": "Sesión creada",
+    "shareCode": "Comparte este código con tus jugadores",
+    "goToGM": "Ir a la vista del GM",
+    "sessionName": "Nombre de la sesión",
+    "noPlayers": "Ningún jugador se ha unido todavía",
+    "players": "Personajes",
+    "code": "Código"
+  }
+}

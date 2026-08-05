@@ -1,0 +1,209 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "next": "Next →",
+    "back": "‹ Back",
+    "save": "Save",
+    "delete": "Delete",
+    "create": "Create"
+  },
+  "auth": {
+    "title": "Ricota",
+    "subtitle": "Your adventure companion",
+    "email": "Email",
+    "password": "Password",
+    "login": "Sign in",
+    "loginError": "Invalid email or password"
+  },
+  "characters": {
+    "title": "My characters",
+    "new": "+ New character",
+    "empty": "No characters yet",
+    "emptySubtext": "Create one to start your adventure",
+    "noClass": "No class",
+    "level": "Level",
+    "deleteTitle": "Delete character",
+    "deleteMessage": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone."
+  },
+  "character": {
+    "tabs": {
+      "combat": "Combat",
+      "skills": "Skills",
+      "equipment": "Equipment"
+    },
+    "stats": {
+      "title": "Ability Scores",
+      "strength": "STR",
+      "dexterity": "DEX",
+      "constitution": "CON",
+      "intelligence": "INT",
+      "wisdom": "WIS",
+      "charisma": "CHA"
+    },
+    "hp": {
+      "title": "Hit Points"
+    },
+    "saves": {
+      "title": "Saving Throws",
+      "fortitude": "FORT",
+      "reflex": "REF",
+      "will": "WILL"
+    },
+    "skills": {
+      "title": "Skills",
+      "acrobatics": "Acrobatics",
+      "arcana": "Arcana",
+      "crafting": "Crafting",
+      "athletics": "Athletics",
+      "diplomacy": "Diplomacy",
+      "deception": "Deception",
+      "intimidation": "Intimidation",
+      "performance": "Performance",
+      "thievery": "Thievery",
+      "medicine": "Medicine",
+      "nature": "Nature",
+      "occultism": "Occultism",
+      "religion": "Religion",
+      "stealth": "Stealth",
+      "society": "Society",
+      "survival": "Survival"
+    },
+    "weapons": {
+      "title": "Weapons",
+      "empty": "No weapons"
+    },
+    "conditions": {
+      "title": "Conditions",
+      "empty": "No active conditions"
+    },
+    "inventory": {
+      "title": "Inventory",
+      "empty": "No items",
+      "coins": "Coins"
+    },
+    "magic": {
+      "title": "Magic",
+      "focusPoints": "Focus points",
+      "spellSlots": "Spell slots",
+      "spells": "Spells",
+      "cantrip": "Cantrip"
+    }
+  },
+  "create": {
+    "step": "Step {{current}} of {{total}}",
+    "name": {
+      "title": "What is your character's name?",
+      "subtitle": "The name is the first thing that defines your adventurer. It can be epic, mysterious, or simply what you like.",
+      "placeholder": "Character name"
+    },
+    "ancestry": {
+      "title": "Choose your ancestry",
+      "subtitle": "Your ancestry defines where you come from and some of your innate abilities."
+    },
+    "class": {
+      "title": "Choose your class",
+      "subtitle": "Your class defines your role in the group and how you fight, cast spells, or move through the world."
+    },
+    "stats": {
+      "title": "Distribute your ability scores",
+      "subtitle": "You have 10 points to spend. Each ability starts at 10."
+    },
+    "summary": {
+      "title": "Your character is ready!",
+      "subtitle": "Review everything before starting your adventure.",
+      "createButton": "Begin adventure →"
+    }
+  },
+  "ancestry": {
+    "human": {
+      "name": "Human",
+      "bonus": "+2 to any ability score",
+      "description": "Versatile and ambitious. Humans gain an extra feat at level 1 and their abilities are very varied."
+    },
+    "elf": {
+      "name": "Elf",
+      "bonus": "+2 DEX, +2 INT, -2 CON",
+      "description": "Long-lived and graceful. Elves excel in magic and perception, with exceptional darkvision."
+    },
+    "dwarf": {
+      "name": "Dwarf",
+      "bonus": "+2 CON, +2 WIS, -2 CHA",
+      "description": "Tough and tenacious. Dwarves are expert craftspeople with an iron constitution."
+    },
+    "gnome": {
+      "name": "Gnome",
+      "bonus": "+2 CON, +2 CHA, -2 STR",
+      "description": "Curious and ingenious. Gnomes have an innate connection to the magic of the first world."
+    },
+    "halfling": {
+      "name": "Halfling",
+      "bonus": "+2 DEX, +2 WIS, -2 STR",
+      "description": "Agile and lucky. Halflings are hard to detect and have extraordinary luck."
+    },
+    "goblin": {
+      "name": "Goblin",
+      "bonus": "+2 DEX, +2 CHA, -2 WIS",
+      "description": "Fast and chaotic. Goblins are unpredictable and have a special relationship with fire."
+    }
+  },
+  "class": {
+    "fighter": {
+      "name": "Fighter",
+      "role": "Combat",
+      "description": "Master of weapons and armor. The fighter is the most versatile and resilient combatant."
+    },
+    "wizard": {
+      "name": "Wizard",
+      "role": "Arcane magic",
+      "description": "Scholar of the arcane. The wizard casts powerful spells at the cost of physical fragility."
+    },
+    "rogue": {
+      "name": "Rogue",
+      "role": "Stealth and precision",
+      "description": "Agile and cunning. The rogue exploits enemy weaknesses to deal devastating damage."
+    },
+    "cleric": {
+      "name": "Cleric",
+      "role": "Divine magic",
+      "description": "Channel of divine power. The cleric heals allies and smites enemies with their deity's strength."
+    },
+    "ranger": {
+      "name": "Ranger",
+      "role": "Nature and hunting",
+      "description": "Expert hunter. The ranger masters ranged combat and survival in the wilderness."
+    },
+    "bard": {
+      "name": "Bard",
+      "role": "Occult magic",
+      "description": "Artist and spellcaster. The bard inspires allies and confuses enemies with music and magic."
+    },
+    "barbarian": {
+      "name": "Barbarian",
+      "role": "Rage and resilience",
+      "description": "Wild warrior. The barbarian enters a rage to become an unstoppable force of destruction."
+    },
+    "druid": {
+      "name": "Druid",
+      "role": "Primal magic",
+      "description": "Guardian of nature. The druid controls the elements and can transform into animals."
+    }
+  },
+  "sessions": {
+    "title": "Sessions",
+    "create": "Create session (GM)",
+    "createButton": "Create",
+    "join": "Join session",
+    "joinButton": "Join",
+    "inviteCode": "Invite code",
+    "characterId": "Your character ID",
+    "sessionCreated": "Session created",
+    "shareCode": "Share this code with your players",
+    "goToGM": "Go to GM view",
+    "sessionName": "Session name",
+    "noPlayers": "No players have joined yet",
+    "players": "Characters",
+    "code": "Code"
+  }
+}
