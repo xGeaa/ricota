@@ -1,30 +1,36 @@
-# Dependencies
+# dependencies
 node_modules/
 .pnpm-store/
 
-# Environment
-.env
-.env.local
-.env.*.local
-
-# Build outputs
-dist/
-build/
+# expo / metro
 .expo/
+dist/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+.metro-health-check*
 
-# Logs
-*.log
-npm-debug.log*
+# native (Continuous Native Generation)
+/ios
+/android
 
-# OS
-.DS_Store
-Thumbs.db
+# env & secrets
+.env
+.env*.local
+*.pem
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.jks
 
-# IDE
-.vscode/
-.idea/
-*.swp
-
-# Supabase
+# supabase local
 supabase/.branches
 supabase/.temp
+
+# misc
+.DS_Store
+*.log
+coverage/
+.vscode/
+.idea/
