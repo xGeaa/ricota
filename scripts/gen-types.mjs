@@ -131,7 +131,9 @@ const tableBlocks = [...byTable.entries()].map(([name, cols]) => {
     .join('\n');
   const update = cols
     .map((c) =>
-      c.identity === 'a' ? `${c.column}?: never` : `${c.column}?: ${scalar(c.type)}${c.nullable ? ' | null' : ''}`,
+      c.identity === 'a'
+        ? `${c.column}?: never`
+        : `${c.column}?: ${scalar(c.type)}${c.nullable ? ' | null' : ''}`,
     )
     .join('\n');
   const rels = fks

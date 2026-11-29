@@ -1,46 +1,60 @@
 {
   "expo": {
-    "name": "def",
-    "slug": "def",
-    "version": "1.0.0",
-    "orientation": "portrait",
+    "name": "Ricota",
+    "slug": "ricota",
+    "version": "2.0.0",
+    "orientation": "default",
     "icon": "./assets/images/icon.png",
-    "scheme": "def",
+    "scheme": "ricota",
     "userInterfaceStyle": "automatic",
+    "backgroundColor": "#16130F",
+    "primaryColor": "#E0A43F",
+    "description": "Compañero de mesa para Pathfinder 2e: fichas, panel del GM e iniciativa en tiempo real.",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "supportsTablet": true,
+      "bundleIdentifier": "es.fegee.ricota",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
+      "package": "es.fegee.ricota",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#16130F",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "server",
-      "favicon": "./assets/images/favicon.png"
+      "output": "single",
+      "bundler": "metro",
+      "favicon": "./assets/images/favicon.png",
+      "name": "Ricota",
+      "shortName": "Ricota",
+      "themeColor": "#16130F",
+      "backgroundColor": "#16130F"
     },
     "plugins": [
       "expo-router",
+      "expo-font",
+      "expo-localization",
+      "expo-sqlite",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#16130F",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 160,
+          "dark": {
+            "backgroundColor": "#16130F",
+            "image": "./assets/images/splash-icon.png"
+          }
         }
-      ],
-      "expo-font",
-      "expo-status-bar",
-      "expo-localization",
-      "expo-sqlite",
-      "expo-web-browser"
+      ]
     ],
     "experiments": {
-      "typedRoutes": true,
+      "typedRoutes": false,
       "reactCompiler": true
     }
   }

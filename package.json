@@ -19,8 +19,9 @@
     "gen:types": "npx supabase@latest gen types typescript --local --schema public > src/lib/database.types.ts",
     "gen:types:pg": "node scripts/gen-types.mjs",
     "assets": "node scripts/generate-assets.mjs",
-    "check": "pnpm lint && pnpm typecheck && pnpm test",
-    "prepare": "husky"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm check:i18n && pnpm test",
+    "prepare": "husky",
+    "check:i18n": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/cinzel": "^0.4.2",
@@ -52,6 +53,7 @@
     "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.30.1",
+    "react-native-svg": "15.16.0",
     "react-native-web": "~0.21.4",
     "react-native-worklets": "0.13.0",
     "zod": "^4.6.7",
@@ -63,7 +65,7 @@
     "@testing-library/react-native": "^14.1.0",
     "@types/jest": "^30.0.0",
     "@types/react": "~19.3.0",
-    "eslint": "^10.16.0",
+    "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.4",
     "eslint-config-prettier": "^10.1.9",
     "husky": "^9.1.7",

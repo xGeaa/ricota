@@ -1,0 +1,1301 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "characters": "Personajes",
+    "campaigns": "Partidas",
+    "dice": "Dados",
+    "settings": "Ajustes"
+  },
+  "common": {
+    "add": "Añadir",
+    "back": "Atrás",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "confirm": "Confirmar",
+    "delete": "Eliminar",
+    "goHome": "Volver al inicio",
+    "level": "Nivel",
+    "levelShort": "Nv {{level}}",
+    "name": "Nombre",
+    "next": "Siguiente",
+    "remove": "Quitar",
+    "removeItem": "¿Quitar «{{name}}»?",
+    "retry": "Reintentar",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "saving": "Guardando…",
+    "search": "Buscar",
+    "unsaved": "Cambios sin guardar",
+    "you": "tú"
+  },
+  "a11y": {
+    "decrease": "Reducir {{label}}",
+    "increase": "Aumentar {{label}}"
+  },
+  "config": {
+    "title": "Falta configurar Supabase",
+    "message": "Crea un fichero .env con la URL y la clave publicable de tu proyecto y reinicia Expo.",
+    "hint": "Consulta el README: «Crear el proyecto Supabase»."
+  },
+  "connection": {
+    "idle": "Sin sincronizar",
+    "connecting": "Conectando…",
+    "live": "En directo",
+    "reconnecting": "Reconectando…",
+    "offline": "Sin conexión: los cambios se enviarán al volver",
+    "label": "Estado de la conexión: {{status}}"
+  },
+  "validation": {
+    "required": "Este campo es obligatorio",
+    "tooLong": "Demasiado largo",
+    "invalid": "Valor no válido",
+    "inviteCode": "El código tiene 6 caracteres (sin I, O, 0 ni 1)",
+    "email": "Introduce un email válido",
+    "passwordShort": "Mínimo 8 caracteres"
+  },
+  "errors": {
+    "loadFailed": "No se pudo cargar",
+    "saveFailed": "No se pudo guardar",
+    "unknown": "Algo ha fallado. Inténtalo de nuevo.",
+    "network": "Sin conexión con el servidor. Revisa tu red.",
+    "forbidden": "No tienes permiso para hacer esto.",
+    "invalidData": "Hay datos fuera de rango.",
+    "notFound": "No encontrado.",
+    "crashTitle": "Un dado rodó bajo la mesa",
+    "crashMessage": "Esta pantalla ha fallado. Prueba a recargarla.",
+    "notFoundTitle": "Página no encontrada",
+    "notFoundMessage": "Este pasadizo no lleva a ninguna parte.",
+    "invalidCredentials": "Email o contraseña incorrectos.",
+    "emailNotConfirmed": "Confirma tu email antes de entrar.",
+    "userExists": "Ya existe una cuenta con ese email.",
+    "weakPassword": "La contraseña es demasiado débil.",
+    "rateLimited": "Demasiados intentos. Espera un minuto.",
+    "samePassword": "La nueva contraseña debe ser distinta.",
+    "sessionExpired": "Tu sesión ha caducado. Vuelve a entrar.",
+    "resetLinkExpired": "El enlace ha caducado o ya se usó",
+    "not_authenticated": "Tienes que iniciar sesión.",
+    "not_gm": "Solo el GM puede hacer esto.",
+    "invalid_name": "El nombre no es válido.",
+    "invalid_amount": "Cantidad fuera de rango.",
+    "invalid_condition": "Condición no válida.",
+    "invalid_combatant": "Revisa los datos del combatiente.",
+    "campaign_not_found": "No hay ninguna partida con ese código",
+    "gm_cannot_join_as_player": "Eres el GM de esta partida",
+    "gm_cannot_leave": "El GM no puede salir: elimina la partida si quieres cerrarla.",
+    "character_not_owned": "Ese personaje no es tuyo.",
+    "character_in_other_campaign": "Ese personaje ya está en otra partida.",
+    "character_not_in_campaign": "El personaje no está en esta partida.",
+    "not_a_member": "No formas parte de esta partida.",
+    "encounter_not_found": "El encuentro ya no existe.",
+    "encounter_already_active": "Ya hay un combate en curso.",
+    "encounter_ended": "El combate ha terminado.",
+    "combatant_not_found": "Ese combatiente ya no está.",
+    "no_combatants": "Añade combatientes primero.",
+    "invite_code_exhausted": "No se pudo generar un código. Reinténtalo."
+  },
+  "auth": {
+    "signInTitle": "Bienvenido de nuevo",
+    "signInSubtitle": "Tu mesa te espera.",
+    "signUpTitle": "Crea tu cuenta",
+    "signUpSubtitle": "Un perfil para todas tus partidas.",
+    "email": "Email",
+    "password": "Contraseña",
+    "newPassword": "Nueva contraseña",
+    "displayName": "Nombre visible",
+    "displayNameHint": "Así te verán el GM y tus compañeros.",
+    "passwordHint": "Al menos 8 caracteres.",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "signIn": "Entrar",
+    "createAccount": "Crear cuenta",
+    "noAccount": "¿No tienes cuenta?",
+    "haveAccount": "Ya tengo cuenta",
+    "forgotPassword": "He olvidado mi contraseña",
+    "forgotTitle": "Recuperar contraseña",
+    "forgotSubtitle": "Te enviaremos un enlace para elegir una nueva.",
+    "sendResetLink": "Enviar enlace",
+    "backToSignIn": "Volver a entrar",
+    "resetSentTitle": "Revisa tu correo",
+    "resetSentMessage": "Si {{email}} tiene cuenta, recibirás un enlace en unos minutos. Ábrelo en este dispositivo.",
+    "checkInboxTitle": "Confirma tu email",
+    "checkInboxMessage": "Hemos enviado un enlace de confirmación a {{email}}.",
+    "resetTitle": "Nueva contraseña",
+    "resetSubtitle": "Elige una contraseña que recuerdes.",
+    "resetInvalidMessage": "Pide un enlace nuevo y ábrelo desde el mismo dispositivo.",
+    "savePassword": "Guardar contraseña",
+    "passwordUpdated": "Contraseña actualizada"
+  },
+  "characters": {
+    "title": "Tus personajes",
+    "greeting": "Hola, {{name}}",
+    "new": "Nuevo personaje",
+    "emptyTitle": "Aún no hay héroes",
+    "emptyMessage": "Crea tu primer personaje en unos minutos con el asistente guiado.",
+    "seatedIn": "en {{campaign}}"
+  },
+  "campaigns": {
+    "title": "Partidas",
+    "create": "Crear partida",
+    "join": "Unirse con código",
+    "emptyTitle": "Ninguna mesa todavía",
+    "emptyMessage": "Crea una partida como GM o únete a la de un amigo con su código.",
+    "role": {
+      "gm": "Game Master",
+      "player": "Jugador"
+    },
+    "createTitle": "Nueva partida",
+    "createSubtitle": "Serás el GM. Tus jugadores se unirán con un código.",
+    "name": "Nombre de la partida",
+    "description": "Descripción",
+    "descriptionHint": "Opcional: tono, ambientación, horario…",
+    "gmExplainer": "Como GM verás y podrás modificar los PG, condiciones y recursos de todos, llevarás la iniciativa y tendrás notas privadas.",
+    "createCta": "Crear y ser GM",
+    "created": "¡Partida creada!",
+    "createdHint": "Comparte el código {{code}} con tu grupo.",
+    "leave": "Salir de la partida",
+    "leaveTitle": "¿Salir de «{{name}}»?",
+    "leaveMessage": "Tu personaje se conserva y podrás volver con el código.",
+    "goneTitle": "Ya no estás en esta partida",
+    "goneMessage": "Puede que el GM la haya cerrado o te haya retirado."
+  },
+  "join": {
+    "title": "Unirse a una partida",
+    "subtitle": "Escribe el código que te ha dado tu GM.",
+    "code": "Código de invitación",
+    "codeHint": "6 caracteres, por ejemplo AMBR42",
+    "notFoundHint": "Revisa el código con tu GM; puede que lo haya regenerado.",
+    "preview_one": "GM: {{gm}} · {{count}} jugador",
+    "preview_other": "GM: {{gm}} · {{count}} jugadores",
+    "youAreGm": "No puedes unirte como jugador a tu propia mesa.",
+    "openTable": "Abrir la mesa",
+    "pickCharacter": "Elige tu personaje",
+    "switchHint": "Ya estás en esta partida: elegir otro personaje lo cambiará.",
+    "noCharacters": "Necesitas un personaje",
+    "noCharactersHint": "Créalo y vuelve aquí con el código.",
+    "seatedElsewhere": "En otra partida",
+    "cta": "Sentarme a la mesa",
+    "joined": "Te has unido a {{name}}",
+    "gmName": "GM: {{name}}",
+    "changeCharacter": "Cambiar de personaje"
+  },
+  "wizard": {
+    "title": "Nuevo personaje",
+    "stepOf": "Paso {{step}} de {{total}}",
+    "progress": "Progreso",
+    "steps": {
+      "concept": {
+        "title": "Concepto",
+        "subtitle": "¿Quién es tu héroe?"
+      },
+      "ancestry": {
+        "title": "Ascendencia",
+        "subtitle": "Tu pueblo y tu herencia."
+      },
+      "background": {
+        "title": "Trasfondo",
+        "subtitle": "Lo que hacías antes de la aventura."
+      },
+      "class": {
+        "title": "Clase",
+        "subtitle": "Tu forma de enfrentarte al mundo."
+      },
+      "abilities": {
+        "title": "Características",
+        "subtitle": "Reparte tus bonos. Los totales se calculan solos."
+      },
+      "skills": {
+        "title": "Habilidades",
+        "subtitle": "Elige en qué está entrenado tu personaje."
+      },
+      "summary": {
+        "title": "Resumen",
+        "subtitle": "Revisa a tu héroe antes de darle vida."
+      }
+    },
+    "name": "Nombre",
+    "namePlaceholder": "Brunhilda Rompeyunques",
+    "deityHint": "Opcional. Importante para clérigos y campeones.",
+    "heritage": "Herencia",
+    "hpShort": "{{hp}} PG",
+    "hpPerLevel": "{{hp}} PG/nivel",
+    "speed": "{{speed}} pies",
+    "free": "libre",
+    "alternateBoosts": "Bonos alternativos",
+    "alternateBoostsHint": "Cambia los bonos fijos y el penalizador por dos bonos libres.",
+    "keyAbility": "Característica clave",
+    "keyAbilityHint": "Recibe un bono y define tu CD de clase.",
+    "anyTradition": "Según linaje",
+    "ancestryBoosts": "Bonos de ascendencia",
+    "fixedBoosts": "Fijos: {{list}}",
+    "freeBoosts": "Bonos libres",
+    "backgroundBoosts": "Bonos de trasfondo",
+    "backgroundChoice": "Uno de los dos del trasfondo",
+    "backgroundFree": "Uno libre (distinto)",
+    "classBoost": "Bono de clase",
+    "freeBoostsTitle": "Cuatro bonos libres",
+    "freeBoostsHint": "Cuatro características distintas.",
+    "picked": "{{count}}/{{max}} elegidos",
+    "classSkillChoice": "Habilidad de clase (elige una)",
+    "grantedSkills": "Entrenadas por clase y trasfondo",
+    "chooseSkills": "Habilidades adicionales",
+    "chooseSkillsHint": "Puedes entrenar {{count}} más (clase + modificador de Int).",
+    "spellSummary": "Tradición {{tradition}} · ataque {{attack}} · CD {{dc}}",
+    "afterCreate": "Después podrás añadir dotes, equipo y conjuros desde la ficha.",
+    "create": "Crear personaje",
+    "created": "{{name}} se une a la aventura",
+    "discardTitle": "¿Descartar el personaje?",
+    "discardMessage": "Perderás lo que has elegido hasta ahora.",
+    "discard": "Descartar",
+    "issues": {
+      "ancestry-free-missing": "Faltan bonos libres de ascendencia.",
+      "ancestry-duplicate": "Los bonos de ascendencia deben ser distintos.",
+      "ancestry-boosts-flawed": "Revisa los bonos de ascendencia.",
+      "background-choice-missing": "Elige uno de los bonos del trasfondo.",
+      "background-free-missing": "Falta el bono libre del trasfondo.",
+      "background-duplicate": "Los dos bonos del trasfondo deben ser distintos.",
+      "key-ability-invalid": "Elige la característica clave.",
+      "free-count": "Elige cuatro bonos libres.",
+      "free-duplicate": "Los bonos libres deben ser distintos.",
+      "level-count": "Elige cuatro bonos de nivel.",
+      "level-duplicate": "Los bonos de nivel deben ser distintos."
+    },
+    "stepIssues": {
+      "name": "Dale un nombre a tu personaje.",
+      "ancestry": "Elige una ascendencia.",
+      "heritage": "Elige una herencia.",
+      "background": "Elige un trasfondo.",
+      "class": "Elige una clase.",
+      "keyAbility": "Elige la característica clave.",
+      "boosts": "Completa todos los bonos de característica.",
+      "skills": "Completa la selección de habilidades."
+    }
+  },
+  "sheet": {
+    "tabs": {
+      "combat": "Combate",
+      "skills": "Habilidades",
+      "spells": "Conjuros",
+      "inventory": "Inventario",
+      "feats": "Dotes y acciones",
+      "profile": "Perfil y notas"
+    },
+    "hp": "PG",
+    "hpValue": "{{current}}/{{max}} PG",
+    "tempShort": "temp",
+    "hpA11y": "Puntos de golpe {{current}} de {{max}}, {{temp}} temporales",
+    "hpHint": "Abre el ajuste de puntos de golpe",
+    "damageN": "Recibir {{n}} de daño",
+    "healN": "Curar {{n}}",
+    "dying": "Moribundo",
+    "dyingValue": "Moribundo {{value}}",
+    "wounded": "Herido",
+    "dyingHint": "Moribundo {{value}}: mueres al llegar a {{max}}. Haz tu prueba de recuperación al inicio del turno.",
+    "heroPoints": "Héroe",
+    "focusPoints": "Foco",
+    "adjustHp": "Puntos de golpe",
+    "adjustMode": "Acción",
+    "amount": "Cantidad",
+    "adjust": {
+      "damage": "Aplicar daño",
+      "heal": "Curar",
+      "temp": "Fijar PG temporales",
+      "set": "Fijar PG",
+      "damageShort": "Daño",
+      "healShort": "Curar",
+      "tempShort": "Temp.",
+      "setShort": "Fijar"
+    },
+    "tempHint": "Los PG temporales no se acumulan: se queda el valor más alto. El daño los consume primero.",
+    "conditions": "Condiciones",
+    "noConditions": "Sin condiciones activas.",
+    "addCondition": "Añadir condición",
+    "impliedCondition": "Aplicada por otra condición",
+    "conditionHint": "Ver detalles y editar",
+    "conditionValue": "Valor",
+    "duration": "Duración (rondas)",
+    "durationRounds_one": "Termina en {{count}} ronda",
+    "durationRounds_other": "Termina en {{count}} rondas",
+    "durationNone": "Sin duración: se quita a mano.",
+    "roundsShort": "{{count}} r",
+    "autoDecrement": "Ricota lo reduce en 1 al final de cada uno de tus turnos en combate.",
+    "readOnAon": "Leer reglas completas en Archives of Nethys",
+    "ac": "CA",
+    "acShort": "CA",
+    "perception": "Percepción",
+    "percShort": "Perc",
+    "speed": "Velocidad",
+    "feet": "pies",
+    "classDC": "CD de clase",
+    "dcShort": "CD",
+    "dcValue": "CD {{value}}",
+    "initiative": "Iniciativa",
+    "initiativeRoll": "Iniciativa (Percepción)",
+    "fortShort": "Fort",
+    "refShort": "Ref",
+    "willShort": "Vol",
+    "saves": "Salvaciones",
+    "strikes": "Golpes",
+    "fist": "Puño",
+    "melee": "cuerpo a cuerpo",
+    "ranged": "a distancia",
+    "attackN": "Ataque {{n}}",
+    "damage": "Daño",
+    "raiseShield": "Escudo alzado",
+    "raiseShieldHint": "+{{bonus}} de circunstancia a la CA hasta tu próximo turno.",
+    "actionDelta": "Cambio de acciones este turno: {{count}}",
+    "base": "Base",
+    "itemBonus": "Objeto",
+    "total": "Total",
+    "score": "puntuación",
+    "modType": {
+      "status": "estado",
+      "circumstance": "circunstancia",
+      "item": "objeto",
+      "untyped": "sin tipo"
+    },
+    "modSource": {
+      "armor-check": "Penalizador de armadura",
+      "shield": "Escudo alzado"
+    },
+    "rollHint": "Ver desglose y tirar",
+    "editRank": "Editar rango de {{skill}}",
+    "rank": "Rango",
+    "rankHint": "Normalmente cambia al subir de nivel; úsalo para corregir.",
+    "lores": "Saberes",
+    "noLores": "Sin saberes.",
+    "addLore": "Añadir saber",
+    "loreName": "Nombre del saber",
+    "lorePlaceholder": "Saber (Absalom)",
+    "spellcasting": "Lanzamiento de conjuros",
+    "spellAttack": "Ataque de conjuro",
+    "spellDC": "CD de conjuro",
+    "tradition": "Tradición",
+    "spellSlots": "Espacios de conjuro",
+    "rankN": "Rango {{rank}}",
+    "slotsA11y": "Rango {{rank}}: {{free}} de {{total}} espacios libres",
+    "rest": "Descansar",
+    "restTitle": "¿Preparaciones diarias?",
+    "restMessage": "Recupera todos los espacios de conjuro y los puntos de foco.",
+    "noSpellcasting": "Tu clase no lanza conjuros, pero puedes anotar conjuros innatos o de objetos.",
+    "spells": "Conjuros",
+    "noSpells": "Sin conjuros",
+    "noSpellsHint": "Añade los que conoces o preparas.",
+    "cantrips": "Trucos",
+    "cantrip": "Truco",
+    "spell": "Conjuro",
+    "focus": "Foco",
+    "prepared": "Preparado",
+    "addSpell": "Añadir conjuro",
+    "spellKind": "Tipo",
+    "actionCost": {
+      "1": "1 acción",
+      "2": "2 acciones",
+      "3": "3 acciones",
+      "free": "Libre",
+      "reaction": "Reacción",
+      "passive": "Pasiva",
+      "1-3": "1 a 3 acciones",
+      "long": "Más de un turno"
+    },
+    "currency": "Monedas",
+    "coins": {
+      "pp": "Platino",
+      "gp": "Oro",
+      "sp": "Plata",
+      "cp": "Cobre"
+    },
+    "bulk": "Impedimenta",
+    "bulkLight": "L",
+    "bulkHint": "Impedido a partir de {{at}}; máximo {{max}}.",
+    "encumberedNow": "Impedido: torpe 1 y −10 pies de velocidad.",
+    "overMax": "Por encima del máximo: no puedes cargar tanto.",
+    "invested": "{{count}}/10 objetos investidos",
+    "items": "Objetos",
+    "noItems": "Mochila vacía",
+    "noItemsHint": "Añade armas, armadura y equipo.",
+    "addItem": "Añadir objeto",
+    "worn": "Equipado",
+    "investedShort": "Investido",
+    "investedHint": "Los objetos mágicos llevados necesitan investirse (máx. 10).",
+    "itemKinds": {
+      "weapon": "Arma",
+      "armor": "Armadura",
+      "shield": "Escudo",
+      "gear": "Equipo",
+      "consumable": "Consumible",
+      "treasure": "Tesoro"
+    },
+    "quantity": "Cantidad",
+    "acPlus": "CA +{{value}}",
+    "weapon": "Arma",
+    "armor": "Armadura",
+    "shield": "Escudo",
+    "category": "Categoría",
+    "damageDie": "Dado de daño",
+    "damageType": "Tipo de daño",
+    "damageTypes": {
+      "B": "Contundente",
+      "P": "Perforante",
+      "S": "Cortante"
+    },
+    "traits": "Rasgos",
+    "traitsHint": "Separados por comas: finesse, agile, thrown-20, propulsive…",
+    "rangeFt": "Incremento de rango (pies, 0 = cuerpo a cuerpo)",
+    "potency": "Runa de potencia",
+    "striking": "Runa de golpe",
+    "damageBonus": "Bono de daño extra",
+    "acBonus": "Bono a la CA",
+    "dexCap": "Límite de Destreza",
+    "checkPenalty": "Penalizador a pruebas",
+    "speedPenalty": "Penalizador a velocidad",
+    "strengthReq": "Fuerza requerida (puntuación)",
+    "hardness": "Dureza",
+    "shieldHp": "PG del escudo",
+    "actions": "Acciones y reacciones",
+    "noActions": "Sin acciones especiales anotadas.",
+    "addAction": "Añadir acción",
+    "feats": "Dotes",
+    "noFeats": "Sin dotes",
+    "noFeatsHint": "Anota tus dotes de ascendencia, clase, habilidad y generales.",
+    "addFeat": "Añadir dote",
+    "classFeatures": "Rasgos de clase",
+    "featTypes": {
+      "ancestry": "Ascendencia",
+      "class": "Clase",
+      "skill": "Habilidad",
+      "general": "General",
+      "archetype": "Arquetipo",
+      "bonus": "Extra"
+    },
+    "notes": "Notas",
+    "autosaveHint": "Se guarda automáticamente.",
+    "build": "Construcción",
+    "identity": "Identidad",
+    "size": "Tamaño",
+    "vision": "Visión",
+    "pronouns": "Pronombres",
+    "age": "Edad",
+    "deity": "Deidad",
+    "languages": "Idiomas",
+    "languagesHint": "Separados por comas.",
+    "appearance": "Apariencia",
+    "personality": "Personalidad",
+    "backstory": "Historia",
+    "rulesAdjustments": "Ajustes de reglas",
+    "rulesAdjustmentsHint": "Para dotes u objetos que Ricota no calcula por sí sola.",
+    "hpMaxBonus": "PG máximos extra",
+    "hpMaxBonusHint": "Por ejemplo, la dote Dureza suma tu nivel.",
+    "focusMax": "Reserva de foco",
+    "experience": "Experiencia (PX)",
+    "rankOverrides": "Corregir rangos de competencia",
+    "auto": "Auto",
+    "overrideAuto": "Automático: {{rank}}",
+    "overrideManual": "Fijado a mano",
+    "overrideKeys": {
+      "perception": "Percepción",
+      "fortitude": "Fortaleza",
+      "reflex": "Reflejos",
+      "will": "Voluntad",
+      "classDC": "CD de clase",
+      "spellcasting": "Conjuros",
+      "unarmored": "Sin armadura",
+      "light": "Armadura ligera",
+      "medium": "Armadura intermedia",
+      "heavy": "Armadura pesada",
+      "unarmed": "Ataques sin armas",
+      "simple": "Armas sencillas",
+      "martial": "Armas marciales",
+      "advanced": "Armas avanzadas"
+    },
+    "deleteCharacter": "Eliminar personaje",
+    "deleteTitle": "¿Eliminar a {{name}}?",
+    "deleteMessage": "Se borrará la ficha para siempre y dejará su asiento en la partida.",
+    "deleted": "{{name}} ha sido eliminado",
+    "gmEditing": "Modo GM: puedes cambiar PG, condiciones y recursos"
+  },
+  "levelUp": {
+    "title": "Subir de nivel",
+    "cta": "Subir a nivel {{level}}",
+    "reached": "Has alcanzado el nivel {{level}}",
+    "congrats": "¡Nuevo nivel!",
+    "start": "Elegir mejoras",
+    "hpAfter": "{{max}} PG máximos",
+    "newRank": "Nuevo rango de conjuros",
+    "features": "Rasgos que desbloqueas",
+    "proficiencies": "Competencias que mejoran",
+    "choices": "Decisiones de este nivel",
+    "choice": {
+      "abilityBoosts": "Cuatro bonos de característica",
+      "skillIncrease": "Aumento de habilidad",
+      "ancestryFeat": "Dote de ascendencia",
+      "classFeat": "Dote de clase",
+      "skillFeat": "Dote de habilidad",
+      "generalFeat": "Dote general",
+      "spells": "Conjuros nuevos"
+    },
+    "rankKeys": {
+      "perception": "Percepción",
+      "fortitude": "Fortaleza",
+      "reflex": "Reflejos",
+      "will": "Voluntad",
+      "classDC": "CD de clase",
+      "spellcasting": "Conjuros",
+      "weapon": {
+        "unarmed": "Ataques sin armas",
+        "simple": "Armas sencillas",
+        "martial": "Armas marciales",
+        "advanced": "Armas avanzadas"
+      },
+      "armor": {
+        "unarmored": "Defensa sin armadura",
+        "light": "Armadura ligera",
+        "medium": "Armadura intermedia",
+        "heavy": "Armadura pesada"
+      }
+    },
+    "boostsHint": "Cuatro características distintas. Por encima de 18 el bono suma +1.",
+    "skillHint": "Sube un rango una habilidad. Maestro desde nivel 7, legendario desde 15.",
+    "skillResult": "{{skill}} quedará en {{total}}",
+    "featsTitle": "Dotes nuevas",
+    "featsHint": "Escribe las dotes que elijas (consulta Archives of Nethys). Puedes dejarlas para luego.",
+    "featPlaceholder": "Nombre de la dote",
+    "spellsTitle": "Conjuros",
+    "spellsNewRank": "Ya puedes lanzar conjuros de rango {{rank}}. Añade los que aprendas o prepares.",
+    "spellsHint": "Añade conjuros nuevos si tu clase los aprende este nivel.",
+    "slotChange": "Rango {{rank}}: {{from}} → {{to}} espacios",
+    "spellN": "Conjuro {{n}}",
+    "review": "Así queda tu personaje",
+    "reviewHint": "Los PG ganados se suman a tus PG actuales.",
+    "apply": "Confirmar nivel {{level}}",
+    "done": "{{name}} ya es nivel {{level}}"
+  },
+  "gm": {
+    "tabs": {
+      "table": "Mesa",
+      "party": "Grupo",
+      "initiative": "Iniciativa",
+      "dice": "Dados",
+      "log": "Registro",
+      "notes": "Notas",
+      "settings": "Gestión",
+      "info": "Partida"
+    },
+    "cardA11y": "{{name}}: {{hp}} de {{max}} PG, CA {{ac}}",
+    "openSheet": "Abre la ficha completa",
+    "heroPoints": "{{count}} héroe",
+    "emptyTable": "La mesa está vacía",
+    "emptyTableHint": "Comparte el código para que tus jugadores elijan su personaje.",
+    "inviteCode": "Código de invitación",
+    "inviteCodeA11y": "Código de invitación: {{code}}",
+    "copy": "Copiar",
+    "copied": "Código copiado",
+    "share": "Compartir",
+    "shareMessage": "¡Únete a «{{name}}» en Ricota! Código: {{code}} · {{link}}",
+    "regenerate": "Nuevo código",
+    "regenerateTitle": "¿Generar un código nuevo?",
+    "regenerateMessage": "El código actual dejará de funcionar. Quien ya esté dentro no se verá afectado.",
+    "players": "Jugadores",
+    "noPlayers": "Todavía no hay jugadores.",
+    "noCharacter": "Sin personaje",
+    "removePlayer": "Retirar a {{name}}",
+    "removePlayerTitle": "¿Retirar a {{name}}?",
+    "removePlayerMessage": "Saldrá de la partida; su personaje se conserva en su cuenta.",
+    "campaign": "Partida",
+    "shareDice": "Compartir tiradas por defecto",
+    "shareDiceHint": "Propuesta inicial para la mesa; cada jugador puede cambiarla al tirar.",
+    "deleteCampaign": "Eliminar partida",
+    "deleteTitle": "¿Eliminar «{{name}}»?",
+    "deleteMessage": "Se borran encuentros, registro y notas. Los personajes de los jugadores se conservan.",
+    "notes": "Notas privadas del GM",
+    "notesHint": "Solo tú puedes verlas. Se guardan solas."
+  },
+  "combat": {
+    "startTitle": "Preparar un encuentro",
+    "startHint": "Crea el encuentro, añade al grupo y a los enemigos y empieza.",
+    "encounterName": "Nombre del encuentro",
+    "encounterPlaceholder": "Emboscada en el puente",
+    "start": "Crear encuentro",
+    "noEncounter": "No hay combate en curso",
+    "noEncounterHint": "Cuando el GM empiece un encuentro verás aquí el orden de turnos.",
+    "round": "Ronda {{round}}",
+    "preparing": "Preparando",
+    "encounter": "Encuentro",
+    "turnOf": "Turno de {{name}}",
+    "yourTurn": "¡Es tu turno!",
+    "yourTurnHint": "Ronda {{round}}. Tienes 3 acciones y 1 reacción.",
+    "begin": "Empezar combate",
+    "next": "Siguiente turno",
+    "end": "Terminar combate",
+    "endTitle": "¿Terminar el combate?",
+    "endMessage": "El orden de iniciativa se cerrará para todos.",
+    "addParty": "Añadir grupo",
+    "addNpc": "Añadir enemigo/PNJ",
+    "editNpc": "Editar enemigo",
+    "empty": "Nadie en combate todavía",
+    "emptyGm": "Añade al grupo y a los enemigos.",
+    "emptyPlayer": "Espera a que el GM prepare el encuentro.",
+    "pc": "PJ",
+    "npc": "PNJ",
+    "delayed": "Retrasado",
+    "hidden": "Oculto",
+    "status": {
+      "unknown": "Estado oculto",
+      "unhurt": "Ileso",
+      "hurt": "Herido",
+      "bloodied": "Ensangrentado",
+      "critical": "Al borde",
+      "down": "Caído"
+    },
+    "rollInitiative": "Tirar iniciativa",
+    "setInitiative": "Iniciativa",
+    "setInitiativeFor": "Iniciativa de {{name}}",
+    "initiative": "Iniciativa",
+    "initiativeRolled": "{{name}}: iniciativa {{total}}",
+    "moveUp": "Subir en el orden",
+    "moveDown": "Bajar en el orden",
+    "makeCurrent": "Darle el turno",
+    "delay": "Retrasar",
+    "resume": "Volver al orden",
+    "removeTitle": "¿Quitar a {{name}} del combate?",
+    "rowA11y": "Posición {{position}}: {{name}}, iniciativa {{initiative}}",
+    "currentTurn": "turno actual",
+    "npcStats": "PG {{hp}}/{{max}} · CA {{ac}}",
+    "hpMax": "PG máximos",
+    "howMany": "Cuántos",
+    "visible": "Visible para los jugadores",
+    "visibleHint": "Desactívalo para enemigos emboscados.",
+    "showStatus": "Mostrar estado general",
+    "showStatusHint": "Los jugadores verán «herido», «ensangrentado»… nunca los números.",
+    "gmNotes": "Notas del GM",
+    "inCombat": "En combate · ronda {{round}}"
+  },
+  "dice": {
+    "title": "Dados",
+    "subtitle": "Toca los dados para construir la tirada. Con CD verás el grado de éxito.",
+    "addDie": "Añadir d{{sides}}",
+    "expression": "Tirada",
+    "modifierUp": "Modificador +1",
+    "modifierDown": "Modificador −1",
+    "dc": "CD",
+    "label": "Etiqueta",
+    "labelPlaceholder": "Atletismo, Golpe…",
+    "roll": "Tirar",
+    "share": "Compartir con la mesa",
+    "shareHint": "Aparecerá en el historial de la partida.",
+    "secret": "Tirada secreta",
+    "secretHint": "Solo tú la verás en el historial.",
+    "shareWith": "Compartir en",
+    "onlyMe": "Solo yo",
+    "nat20": "¡20 natural!",
+    "nat1": "1 natural",
+    "vsDc": "vs CD {{dc}}",
+    "resultA11y": "Resultado {{total}} con {{expression}}",
+    "degrees": {
+      "critical_success": "Éxito crítico",
+      "success": "Éxito",
+      "failure": "Fallo",
+      "critical_failure": "Fallo crítico"
+    },
+    "degreesShort": {
+      "critical_success": "Crítico",
+      "success": "Éxito",
+      "failure": "Fallo",
+      "critical_failure": "Pifia"
+    },
+    "errors": {
+      "empty": "Escribe una tirada",
+      "syntax": "Formato: 1d20+5, 2d6+1d4-1",
+      "tooMany": "Máximo 50 dados",
+      "sides": "Dados de 2 a 1000 caras"
+    },
+    "history": "Tus últimas tiradas",
+    "historyEmpty": "Nada tirado aún",
+    "historyEmptyLocal": "Tus tiradas de esta sesión aparecerán aquí.",
+    "historyEmptyTable": "Las tiradas compartidas de la mesa aparecerán aquí.",
+    "tableHistory": "Historial de la mesa",
+    "clear": "Limpiar"
+  },
+  "log": {
+    "empty": "Sin eventos todavía",
+    "emptyHint": "Aquí verás daños, condiciones, turnos y entradas de jugadores.",
+    "damage": "{{name}} recibe {{amount}} de daño ({{hp}} PG)",
+    "heal": "{{name}} recupera {{amount}} PG ({{hp}} PG)",
+    "conditions": "{{name}}: {{list}}",
+    "resources": "{{name}} cambia sus recursos",
+    "npcConditionSet": "{{name}}: {{condition}} {{value}}",
+    "npcConditionRemoved": "{{name}} ya no está {{condition}}",
+    "turn": "Turno de {{name}} (ronda {{round}})",
+    "round": "Empieza la ronda {{round}}",
+    "level": "{{name}} sube a nivel {{level}}",
+    "member_joined": "{{name}} se sienta a la mesa",
+    "member_left": "Un jugador ha salido",
+    "member_removed": "El GM ha retirado a un jugador",
+    "character_assigned": "{{name}} entra en juego",
+    "encounter_started": "Encuentro preparado: {{name}}",
+    "encounter_ended": "Combate terminado tras {{rounds}} rondas",
+    "combat_started": "¡Empieza el combate!",
+    "combatant_added": "{{name}} entra en combate",
+    "combatant_removed": "{{name}} sale del combate",
+    "combatant_delayed": "{{name}} retrasa su turno",
+    "combatant_resumed": "{{name}} vuelve al orden",
+    "initiative_changed": "Iniciativa de {{name}} actualizada",
+    "hp_changed": "{{name}} cambia sus PG",
+    "conditions_changed": "{{name}} cambia sus condiciones",
+    "resources_changed": "{{name}} cambia sus recursos",
+    "level_changed": "{{name}} sube de nivel",
+    "turn_started": "Nuevo turno",
+    "round_started": "Nueva ronda",
+    "npc_hp_changed": "{{name}} cambia sus PG",
+    "npc_conditions_changed": "{{name}} cambia sus condiciones"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "profile": "Perfil",
+    "signedInAs": "Sesión iniciada como {{email}}",
+    "saved": "Guardado",
+    "appearance": "Apariencia",
+    "theme": "Tema",
+    "themeDark": "Oscuro",
+    "themeLight": "Claro",
+    "system": "Sistema",
+    "language": "Idioma",
+    "play": "En la mesa",
+    "haptics": "Vibración",
+    "hapticsHint": "Respuesta táctil al tirar dados y cambiar PG.",
+    "reduceMotion": "Reducir animaciones",
+    "reduceMotionHint": "También respeta el ajuste del sistema.",
+    "shareRolls": "Compartir tiradas por defecto",
+    "shareRollsHint": "Al tirar dentro de una partida.",
+    "about": "Acerca de",
+    "aboutText": "Compañero de mesa para Pathfinder 2ª edición. Hecho con cariño para jugar con amigos.",
+    "aon": "Reglas en Archives of Nethys",
+    "license": "Pathfinder es una marca de Paizo Inc. Ricota no está afiliada a Paizo. Los resúmenes de reglas son redacción propia.",
+    "signOut": "Cerrar sesión",
+    "signOutTitle": "¿Cerrar sesión?",
+    "signOutMessage": "Tus datos siguen en la nube; podrás volver a entrar cuando quieras."
+  },
+  "rules": {
+    "ancestries": {
+      "human": {
+        "name": "Humano",
+        "summary": "Versátiles y ambiciosos; se adaptan a cualquier camino."
+      },
+      "dwarf": {
+        "name": "Enano",
+        "summary": "Tenaces y robustos, forjados en la piedra y la tradición."
+      },
+      "elf": {
+        "name": "Elfo",
+        "summary": "Longevos y ágiles, de mente aguda y sentidos finos."
+      },
+      "gnome": {
+        "name": "Gnomo",
+        "summary": "Curiosos incansables con un vínculo feérico."
+      },
+      "goblin": {
+        "name": "Goblin",
+        "summary": "Ingeniosos, caóticos y sorprendentemente resistentes."
+      },
+      "halfling": {
+        "name": "Mediano",
+        "summary": "Pequeños, optimistas y con una suerte proverbial."
+      },
+      "leshy": {
+        "name": "Leshy",
+        "summary": "Espíritus de la naturaleza con cuerpo vegetal."
+      },
+      "orc": {
+        "name": "Orco",
+        "summary": "Fuertes y orgullosos, endurecidos por la adversidad."
+      }
+    },
+    "heritages": {
+      "versatile-human": "Humano versátil",
+      "skilled-human": "Humano hábil",
+      "aiuvarin": "Aiuvarin (semielfo)",
+      "dromaar": "Dromaar (semiorco)",
+      "rock-dwarf": "Enano de roca",
+      "forge-dwarf": "Enano de forja",
+      "strong-blooded-dwarf": "Enano de sangre fuerte",
+      "death-warden-dwarf": "Enano guardián de la muerte",
+      "ancient-blooded-dwarf": "Enano de sangre antigua",
+      "woodland-elf": "Elfo silvano",
+      "arctic-elf": "Elfo ártico",
+      "cavern-elf": "Elfo de las cavernas",
+      "seer-elf": "Elfo vidente",
+      "whisper-elf": "Elfo susurrante",
+      "sensate-gnome": "Gnomo sensitivo",
+      "umbral-gnome": "Gnomo umbrío",
+      "fey-touched-gnome": "Gnomo tocado por las hadas",
+      "chameleon-gnome": "Gnomo camaleón",
+      "wellspring-gnome": "Gnomo de manantial",
+      "unbreakable-goblin": "Goblin irrompible",
+      "irongut-goblin": "Goblin tripahierro",
+      "razortooth-goblin": "Goblin dientesierra",
+      "charhide-goblin": "Goblin pielchamuscada",
+      "snow-goblin": "Goblin de las nieves",
+      "gutsy-halfling": "Mediano valeroso",
+      "hillock-halfling": "Mediano de las colinas",
+      "nomadic-halfling": "Mediano nómada",
+      "twilight-halfling": "Mediano crepuscular",
+      "wildwood-halfling": "Mediano del bosque salvaje",
+      "leaf-leshy": "Leshy de hoja",
+      "vine-leshy": "Leshy de enredadera",
+      "fungus-leshy": "Leshy fúngico",
+      "gourd-leshy": "Leshy calabaza",
+      "cactus-leshy": "Leshy cactus",
+      "badlands-orc": "Orco de las tierras yermas",
+      "battle-ready-orc": "Orco curtido en batalla",
+      "deep-orc": "Orco de las profundidades",
+      "hold-scarred-orc": "Orco marcado por el clan",
+      "winter-orc": "Orco invernal"
+    },
+    "backgrounds": {
+      "acolyte": "Acólito",
+      "acrobat": "Acróbata",
+      "animal-whisperer": "Susurrador de animales",
+      "artisan": "Artesano",
+      "artist": "Artista",
+      "barkeep": "Tabernero",
+      "criminal": "Criminal",
+      "entertainer": "Artista ambulante",
+      "farmhand": "Granjero",
+      "field-medic": "Médico de campaña",
+      "guard": "Guardia",
+      "hunter": "Cazador",
+      "merchant": "Mercader",
+      "noble": "Noble",
+      "sailor": "Marinero",
+      "scholar": "Erudito",
+      "warrior": "Guerrero de leva"
+    },
+    "lores": {
+      "scribing": "Saber (escritura)",
+      "circus": "Saber (circo)",
+      "terrain": "Saber (terreno)",
+      "guild": "Saber (gremios)",
+      "art": "Saber (arte)",
+      "alcohol": "Saber (licores)",
+      "underworld": "Saber (bajos fondos)",
+      "theater": "Saber (teatro)",
+      "farming": "Saber (agricultura)",
+      "warfare": "Saber (guerra)",
+      "legal": "Saber (leyes)",
+      "tanning": "Saber (curtido)",
+      "mercantile": "Saber (comercio)",
+      "genealogy": "Saber (genealogía)",
+      "sailing": "Saber (navegación)",
+      "academia": "Saber (academia)"
+    },
+    "classes": {
+      "alchemist": {
+        "name": "Alquimista",
+        "summary": "Mezcla bombas, elixires y venenos con ciencia precisa."
+      },
+      "barbarian": {
+        "name": "Bárbaro",
+        "summary": "Canaliza una furia primaria que lo vuelve imparable."
+      },
+      "bard": {
+        "name": "Bardo",
+        "summary": "Artista y lanzador ocultista que inspira a sus aliados."
+      },
+      "champion": {
+        "name": "Campeón",
+        "summary": "Guerrero sagrado que protege a otros con su causa."
+      },
+      "cleric": {
+        "name": "Clérigo",
+        "summary": "Vehículo del poder divino de su dios."
+      },
+      "druid": {
+        "name": "Druida",
+        "summary": "Guardián de la naturaleza con magia primigenia."
+      },
+      "fighter": {
+        "name": "Guerrero",
+        "summary": "Maestro de las armas y las tácticas de combate."
+      },
+      "monk": {
+        "name": "Monje",
+        "summary": "Convierte su cuerpo en un arma perfeccionada."
+      },
+      "ranger": {
+        "name": "Explorador",
+        "summary": "Cazador experto que acecha a su presa."
+      },
+      "rogue": {
+        "name": "Pícaro",
+        "summary": "Hábil, astuto y letal cuando el enemigo baja la guardia."
+      },
+      "sorcerer": {
+        "name": "Hechicero",
+        "summary": "La magia corre por su sangre."
+      },
+      "wizard": {
+        "name": "Mago",
+        "summary": "Estudioso arcano con un libro de conjuros."
+      }
+    },
+    "features": {
+      "alchemy": "Alquimia",
+      "research-field": "Campo de investigación",
+      "field-discovery": "Descubrimiento de campo",
+      "alchemical-weapon-expertise": "Pericia en armas alquímicas",
+      "iron-will": "Voluntad de hierro",
+      "alchemical-expertise": "Pericia alquímica",
+      "double-brew": "Doble preparación",
+      "juggernaut": "Imparable",
+      "weapon-specialization": "Especialización en armas",
+      "evasion": "Evasión",
+      "alchemical-mastery": "Maestría alquímica",
+      "perpetual-perfection": "Perfección perpetua",
+      "rage": "Furia",
+      "instinct": "Instinto",
+      "furious-footfalls": "Pasos furiosos",
+      "brutality": "Brutalidad",
+      "raging-resistance": "Resistencia furiosa",
+      "mighty-rage": "Furia poderosa",
+      "weapon-fury": "Furia de armas",
+      "indomitable-will": "Voluntad indomable",
+      "greater-weapon-specialization": "Especialización mayor en armas",
+      "quick-rage": "Furia rápida",
+      "devastator": "Devastador",
+      "muse": "Musa",
+      "composition-spells": "Conjuros de composición",
+      "signature-spells": "Conjuros distintivos",
+      "expert-spellcaster": "Lanzador experto",
+      "performers-heart": "Corazón de artista",
+      "bard-weapon-expertise": "Pericia en armas de bardo",
+      "master-spellcaster": "Lanzador maestro",
+      "greater-resolve": "Resolución mayor",
+      "legendary-spellcaster": "Lanzador legendario",
+      "magnum-opus": "Obra maestra",
+      "champions-cause": "Causa del campeón",
+      "devotion-spells": "Conjuros de devoción",
+      "shield-block": "Bloqueo con escudo",
+      "divine-ally": "Aliado divino",
+      "weapon-expertise": "Pericia en armas",
+      "armor-expertise": "Pericia en armaduras",
+      "champion-expertise": "Pericia del campeón",
+      "divine-smite": "Castigo divino",
+      "exalted-reaction": "Reacción exaltada",
+      "armor-mastery": "Maestría en armaduras",
+      "legendary-armor": "Armadura legendaria",
+      "heros-defiance": "Desafío del héroe",
+      "deity": "Deidad",
+      "divine-font": "Fuente divina",
+      "doctrine": "Doctrina",
+      "second-doctrine": "Segunda doctrina",
+      "alertness": "Alerta",
+      "resolute-faith": "Fe inquebrantable",
+      "lightning-reflexes": "Reflejos rápidos",
+      "divine-defense": "Defensa divina",
+      "miraculous-spell": "Conjuro milagroso",
+      "druidic-order": "Orden druídica",
+      "anathema": "Anatema",
+      "wild-empathy": "Empatía salvaje",
+      "fortitude-expertise": "Pericia en Fortaleza",
+      "druid-weapon-expertise": "Pericia en armas de druida",
+      "wild-willpower": "Voluntad salvaje",
+      "primal-hierophant": "Hierofante primigenio",
+      "attack-of-opportunity": "Ataque de oportunidad",
+      "bravery": "Valentía",
+      "fighter-weapon-mastery": "Maestría en armas de guerrero",
+      "battlefield-surveyor": "Vigía del campo de batalla",
+      "combat-flexibility": "Flexibilidad de combate",
+      "fighter-expertise": "Pericia de guerrero",
+      "weapon-legend": "Leyenda de las armas",
+      "improved-flexibility": "Flexibilidad mejorada",
+      "versatile-legend": "Leyenda versátil",
+      "flurry-of-blows": "Ráfaga de golpes",
+      "powerful-fist": "Puño poderoso",
+      "mystic-strikes": "Golpes místicos",
+      "incredible-movement": "Movimiento increíble",
+      "expert-strikes": "Golpes expertos",
+      "path-to-perfection": "Camino a la perfección",
+      "metal-strikes": "Golpes metálicos",
+      "monk-expertise": "Pericia de monje",
+      "second-path-to-perfection": "Segundo camino a la perfección",
+      "graceful-mastery": "Maestría grácil",
+      "master-strikes": "Golpes maestros",
+      "third-path-to-perfection": "Tercer camino a la perfección",
+      "graceful-legend": "Leyenda grácil",
+      "adamantine-strikes": "Golpes de adamantina",
+      "perfected-form": "Forma perfecta",
+      "hunt-prey": "Cazar presa",
+      "hunters-edge": "Ventaja del cazador",
+      "will-expertise": "Pericia en Voluntad",
+      "ranger-weapon-expertise": "Pericia en armas de explorador",
+      "trackless-journey": "Viaje sin rastro",
+      "natures-edge": "Ventaja de la naturaleza",
+      "ranger-expertise": "Pericia de explorador",
+      "medium-armor-expertise": "Pericia en armadura intermedia",
+      "weapon-mastery": "Maestría en armas",
+      "improved-evasion": "Evasión mejorada",
+      "masterful-hunter": "Cazador magistral",
+      "swift-prey": "Presa veloz",
+      "racket": "Especialidad",
+      "sneak-attack": "Ataque furtivo",
+      "surprise-attack": "Ataque sorpresa",
+      "deny-advantage": "Negar ventaja",
+      "weapon-tricks": "Trucos con armas",
+      "evasive-reflexes": "Reflejos evasivos",
+      "debilitating-strike": "Golpe debilitante",
+      "rogue-expertise": "Pericia de pícaro",
+      "master-tricks": "Trucos maestros",
+      "double-debilitation": "Doble debilitación",
+      "agile-mind": "Mente ágil",
+      "master-strike": "Golpe maestro",
+      "bloodline": "Linaje",
+      "sorcerous-potency": "Potencia hechicera",
+      "magical-fortitude": "Fortaleza mágica",
+      "defensive-robes": "Túnicas defensivas",
+      "majestic-will": "Voluntad majestuosa",
+      "bloodline-paragon": "Paragón del linaje",
+      "arcane-school": "Escuela arcana",
+      "arcane-bond": "Vínculo arcano",
+      "arcane-thesis": "Tesis arcana",
+      "reflex-expertise": "Pericia en Reflejos",
+      "wizard-weapon-expertise": "Pericia en armas de mago",
+      "prodigious-will": "Voluntad prodigiosa",
+      "archwizards-spellcraft": "Arte del archimago"
+    },
+    "skills": {
+      "acrobatics": "Acrobacias",
+      "arcana": "Arcanos",
+      "athletics": "Atletismo",
+      "crafting": "Artesanía",
+      "deception": "Engaño",
+      "diplomacy": "Diplomacia",
+      "intimidation": "Intimidación",
+      "medicine": "Medicina",
+      "nature": "Naturaleza",
+      "occultism": "Ocultismo",
+      "performance": "Interpretación",
+      "religion": "Religión",
+      "society": "Sociedad",
+      "stealth": "Sigilo",
+      "survival": "Supervivencia",
+      "thievery": "Latrocinio"
+    },
+    "abilities": {
+      "str": {
+        "name": "Fuerza",
+        "short": "FUE"
+      },
+      "dex": {
+        "name": "Destreza",
+        "short": "DES"
+      },
+      "con": {
+        "name": "Constitución",
+        "short": "CON"
+      },
+      "int": {
+        "name": "Inteligencia",
+        "short": "INT"
+      },
+      "wis": {
+        "name": "Sabiduría",
+        "short": "SAB"
+      },
+      "cha": {
+        "name": "Carisma",
+        "short": "CAR"
+      }
+    },
+    "conditions": {
+      "blinded": {
+        "name": "Cegado",
+        "summary": "No ves nada: todo terreno es difícil, fallas lo que dependa de la vista y −4 a Percepción."
+      },
+      "clumsy": {
+        "name": "Torpe",
+        "summary": "Tus movimientos pierden precisión: penalizador a todo lo basado en Destreza, CA y Reflejos incluidos."
+      },
+      "concealed": {
+        "name": "Oculto",
+        "summary": "Niebla, oscuridad o similar te difuminan: quien te ataca debe superar una prueba plana CD 5."
+      },
+      "confused": {
+        "name": "Confundido",
+        "summary": "No distingues aliados de enemigos y actúas de forma errática. Quedas desprevenido."
+      },
+      "controlled": {
+        "name": "Controlado",
+        "summary": "Otra criatura decide tus acciones."
+      },
+      "dazzled": {
+        "name": "Deslumbrado",
+        "summary": "Tu vista falla: todo lo que ves te resulta oculto."
+      },
+      "deafened": {
+        "name": "Ensordecido",
+        "summary": "No oyes: −2 a Percepción y riesgo al usar efectos auditivos."
+      },
+      "doomed": {
+        "name": "Condenado",
+        "summary": "La muerte te acecha: el valor de moribundo con el que mueres baja en ese valor."
+      },
+      "drained": {
+        "name": "Drenado",
+        "summary": "Pierdes vitalidad: penalizador a lo basado en Constitución y pierdes PG máximos (nivel × valor)."
+      },
+      "encumbered": {
+        "name": "Impedido",
+        "summary": "Cargas demasiado: quedas torpe 1 y tu velocidad baja 10 pies."
+      },
+      "enfeebled": {
+        "name": "Debilitado",
+        "summary": "Pierdes fuerza: penalizador a ataques, daño y pruebas basadas en Fuerza."
+      },
+      "fascinated": {
+        "name": "Fascinado",
+        "summary": "Algo acapara tu atención: −2 a Percepción y habilidades."
+      },
+      "fatigued": {
+        "name": "Fatigado",
+        "summary": "Estás agotado: −1 a CA y salvaciones y no puedes explorar con actividades."
+      },
+      "fleeing": {
+        "name": "Huyendo",
+        "summary": "Debes gastar tus acciones en alejarte de la fuente del efecto."
+      },
+      "frightened": {
+        "name": "Asustado",
+        "summary": "El miedo te atenaza: penalizador a todas tus pruebas y CD. Baja 1 al final de cada uno de tus turnos."
+      },
+      "grabbed": {
+        "name": "Agarrado",
+        "summary": "Te sujetan: quedas desprevenido e inmovilizado."
+      },
+      "hidden": {
+        "name": "Escondido",
+        "summary": "Saben dónde estás pero no te ven: deben superar una prueba plana CD 11 para afectarte."
+      },
+      "immobilized": {
+        "name": "Inmovilizado",
+        "summary": "No puedes usar acciones de movimiento."
+      },
+      "invisible": {
+        "name": "Invisible",
+        "summary": "No te pueden ver; estás como mínimo escondido para todos."
+      },
+      "off-guard": {
+        "name": "Desprevenido",
+        "summary": "No puedes defenderte bien: −2 de circunstancia a la CA."
+      },
+      "paralyzed": {
+        "name": "Paralizado",
+        "summary": "No puedes actuar salvo acciones mentales. Quedas desprevenido."
+      },
+      "persistent-damage": {
+        "name": "Daño persistente",
+        "summary": "Sufres el daño al final de tu turno; luego una prueba plana CD 15 para que termine."
+      },
+      "petrified": {
+        "name": "Petrificado",
+        "summary": "Te conviertes en piedra y no puedes actuar ni percibir."
+      },
+      "prone": {
+        "name": "Tumbado",
+        "summary": "Estás en el suelo: desprevenido y −2 a tus ataques."
+      },
+      "quickened": {
+        "name": "Acelerado",
+        "summary": "Ganas 1 acción extra por turno (con restricciones del efecto)."
+      },
+      "restrained": {
+        "name": "Neutralizado",
+        "summary": "Te atan o inmovilizan por completo: desprevenido e inmovilizado, solo puedes intentar escapar."
+      },
+      "sickened": {
+        "name": "Indispuesto",
+        "summary": "Las náuseas te afectan: penalizador a todas las pruebas y CD; puedes vomitar para reducirlo."
+      },
+      "slowed": {
+        "name": "Ralentizado",
+        "summary": "Pierdes tantas acciones al inicio de tu turno como el valor."
+      },
+      "stunned": {
+        "name": "Aturdido",
+        "summary": "No puedes actuar: pierdes acciones hasta consumir el valor."
+      },
+      "stupefied": {
+        "name": "Anonadado",
+        "summary": "Tu mente se nubla: penalizador a lo basado en Int, Sab y Car, incluidos conjuros y Voluntad."
+      },
+      "unconscious": {
+        "name": "Inconsciente",
+        "summary": "Estás fuera de combate: −4 a CA, Percepción y Reflejos; cegado, desprevenido y tumbado."
+      },
+      "undetected": {
+        "name": "No detectado",
+        "summary": "No saben siquiera dónde estás."
+      }
+    },
+    "saves": {
+      "fortitude": "Fortaleza",
+      "reflex": "Reflejos",
+      "will": "Voluntad"
+    },
+    "ranks": {
+      "untrained": {
+        "name": "Sin entrenar",
+        "short": "S"
+      },
+      "trained": {
+        "name": "Entrenado",
+        "short": "E"
+      },
+      "expert": {
+        "name": "Experto",
+        "short": "X"
+      },
+      "master": {
+        "name": "Maestro",
+        "short": "M"
+      },
+      "legendary": {
+        "name": "Legendario",
+        "short": "L"
+      }
+    },
+    "traditions": {
+      "arcane": "Arcana",
+      "divine": "Divina",
+      "occult": "Ocultista",
+      "primal": "Primigenia"
+    },
+    "weaponCategories": {
+      "unarmed": "Sin armas",
+      "simple": "Sencillas",
+      "martial": "Marciales",
+      "advanced": "Avanzadas"
+    },
+    "armorCategories": {
+      "unarmored": "Sin armadura",
+      "light": "Ligera",
+      "medium": "Intermedia",
+      "heavy": "Pesada"
+    },
+    "conditionGroups": {
+      "combat": "Combate",
+      "senses": "Sentidos",
+      "mind": "Mente",
+      "body": "Cuerpo",
+      "detection": "Detección",
+      "other": "Otras"
+    },
+    "vision": {
+      "normal": "Normal",
+      "low-light": "Visión en penumbra",
+      "darkvision": "Visión en la oscuridad"
+    },
+    "sizes": {
+      "small": "Pequeño",
+      "medium": "Mediano"
+    }
+  }
+}

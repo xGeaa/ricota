@@ -10,6 +10,7 @@ module.exports = defineConfig([
     ignores: ['dist/*', '.expo/*', 'node_modules/*', 'src/lib/database.types.ts', 'scripts/*', 'coverage/*'],
   },
   {
+    files: ['**/*.ts', '**/*.tsx'],
     rules: {
       'no-console': ['error', { allow: ['warn', 'error'] }],
       '@typescript-eslint/no-explicit-any': 'error',

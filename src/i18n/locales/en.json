@@ -1,0 +1,1301 @@
+{
+  "nav": {
+    "home": "Home",
+    "characters": "Characters",
+    "campaigns": "Campaigns",
+    "dice": "Dice",
+    "settings": "Settings"
+  },
+  "common": {
+    "add": "Add",
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "goHome": "Go home",
+    "level": "Level",
+    "levelShort": "Lv {{level}}",
+    "name": "Name",
+    "next": "Next",
+    "remove": "Remove",
+    "removeItem": "Remove “{{name}}”?",
+    "retry": "Retry",
+    "save": "Save",
+    "saved": "Saved",
+    "saving": "Saving…",
+    "search": "Search",
+    "unsaved": "Unsaved changes",
+    "you": "you"
+  },
+  "a11y": {
+    "decrease": "Decrease {{label}}",
+    "increase": "Increase {{label}}"
+  },
+  "config": {
+    "title": "Supabase is not configured",
+    "message": "Create a .env file with your project URL and publishable key, then restart Expo.",
+    "hint": "See the README: “Create the Supabase project”."
+  },
+  "connection": {
+    "idle": "Not syncing",
+    "connecting": "Connecting…",
+    "live": "Live",
+    "reconnecting": "Reconnecting…",
+    "offline": "Offline: changes will sync when you are back",
+    "label": "Connection status: {{status}}"
+  },
+  "validation": {
+    "required": "This field is required",
+    "tooLong": "Too long",
+    "invalid": "Invalid value",
+    "inviteCode": "Codes have 6 characters (no I, O, 0 or 1)",
+    "email": "Enter a valid email",
+    "passwordShort": "At least 8 characters"
+  },
+  "errors": {
+    "loadFailed": "Could not load",
+    "saveFailed": "Could not save",
+    "unknown": "Something went wrong. Please try again.",
+    "network": "Can’t reach the server. Check your connection.",
+    "forbidden": "You don’t have permission to do that.",
+    "invalidData": "Some values are out of range.",
+    "notFound": "Not found.",
+    "crashTitle": "A die rolled under the table",
+    "crashMessage": "This screen crashed. Try reloading it.",
+    "notFoundTitle": "Page not found",
+    "notFoundMessage": "This passage leads nowhere.",
+    "invalidCredentials": "Wrong email or password.",
+    "emailNotConfirmed": "Confirm your email before signing in.",
+    "userExists": "An account with that email already exists.",
+    "weakPassword": "That password is too weak.",
+    "rateLimited": "Too many attempts. Wait a minute.",
+    "samePassword": "The new password must be different.",
+    "sessionExpired": "Your session expired. Please sign in again.",
+    "resetLinkExpired": "The link expired or was already used",
+    "not_authenticated": "You need to sign in.",
+    "not_gm": "Only the GM can do that.",
+    "invalid_name": "That name is not valid.",
+    "invalid_amount": "Amount out of range.",
+    "invalid_condition": "Invalid condition.",
+    "invalid_combatant": "Check the combatant’s values.",
+    "campaign_not_found": "No campaign uses that code",
+    "gm_cannot_join_as_player": "You are the GM of this campaign",
+    "gm_cannot_leave": "The GM can’t leave: delete the campaign to close it.",
+    "character_not_owned": "That character isn’t yours.",
+    "character_in_other_campaign": "That character is already in another campaign.",
+    "character_not_in_campaign": "That character isn’t in this campaign.",
+    "not_a_member": "You are not part of this campaign.",
+    "encounter_not_found": "That encounter no longer exists.",
+    "encounter_already_active": "There is already an active fight.",
+    "encounter_ended": "The fight is over.",
+    "combatant_not_found": "That combatant is gone.",
+    "no_combatants": "Add combatants first.",
+    "invite_code_exhausted": "Could not generate a code. Try again."
+  },
+  "auth": {
+    "signInTitle": "Welcome back",
+    "signInSubtitle": "Your table awaits.",
+    "signUpTitle": "Create your account",
+    "signUpSubtitle": "One profile for all your campaigns.",
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password",
+    "displayName": "Display name",
+    "displayNameHint": "How the GM and your party will see you.",
+    "passwordHint": "At least 8 characters.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "signIn": "Sign in",
+    "createAccount": "Create account",
+    "noAccount": "No account yet?",
+    "haveAccount": "I already have an account",
+    "forgotPassword": "Forgot my password",
+    "forgotTitle": "Reset password",
+    "forgotSubtitle": "We’ll email you a link to choose a new one.",
+    "sendResetLink": "Send link",
+    "backToSignIn": "Back to sign in",
+    "resetSentTitle": "Check your inbox",
+    "resetSentMessage": "If {{email}} has an account, a link is on its way. Open it on this device.",
+    "checkInboxTitle": "Confirm your email",
+    "checkInboxMessage": "We sent a confirmation link to {{email}}.",
+    "resetTitle": "New password",
+    "resetSubtitle": "Pick a password you’ll remember.",
+    "resetInvalidMessage": "Request a new link and open it on the same device.",
+    "savePassword": "Save password",
+    "passwordUpdated": "Password updated"
+  },
+  "characters": {
+    "title": "Your characters",
+    "greeting": "Hi, {{name}}",
+    "new": "New character",
+    "emptyTitle": "No heroes yet",
+    "emptyMessage": "Create your first character in minutes with the guided builder.",
+    "seatedIn": "in {{campaign}}"
+  },
+  "campaigns": {
+    "title": "Campaigns",
+    "create": "New campaign",
+    "join": "Join with code",
+    "emptyTitle": "No tables yet",
+    "emptyMessage": "Start one as GM or join a friend’s with their code.",
+    "role": {
+      "gm": "Game Master",
+      "player": "Player"
+    },
+    "createTitle": "New campaign",
+    "createSubtitle": "You’ll be the GM. Players join with a code.",
+    "name": "Campaign name",
+    "description": "Description",
+    "descriptionHint": "Optional: tone, setting, schedule…",
+    "gmExplainer": "As GM you’ll see and edit everyone’s HP, conditions and resources, run initiative and keep private notes.",
+    "createCta": "Create as GM",
+    "created": "Campaign created!",
+    "createdHint": "Share code {{code}} with your group.",
+    "leave": "Leave campaign",
+    "leaveTitle": "Leave “{{name}}”?",
+    "leaveMessage": "Your character is kept and you can come back with the code.",
+    "goneTitle": "You’re no longer at this table",
+    "goneMessage": "The GM may have closed it or removed you."
+  },
+  "join": {
+    "title": "Join a campaign",
+    "subtitle": "Enter the code your GM gave you.",
+    "code": "Invite code",
+    "codeHint": "6 characters, e.g. AMBR42",
+    "notFoundHint": "Double-check with your GM; they may have regenerated it.",
+    "preview_one": "GM: {{gm}} · {{count}} player",
+    "preview_other": "GM: {{gm}} · {{count}} players",
+    "youAreGm": "You can’t join your own table as a player.",
+    "openTable": "Open the table",
+    "pickCharacter": "Choose your character",
+    "switchHint": "You’re already here: picking another character swaps it.",
+    "noCharacters": "You need a character",
+    "noCharactersHint": "Create one and come back with the code.",
+    "seatedElsewhere": "In another campaign",
+    "cta": "Take my seat",
+    "joined": "You joined {{name}}",
+    "gmName": "GM: {{name}}",
+    "changeCharacter": "Switch character"
+  },
+  "wizard": {
+    "title": "New character",
+    "stepOf": "Step {{step}} of {{total}}",
+    "progress": "Progress",
+    "steps": {
+      "concept": {
+        "title": "Concept",
+        "subtitle": "Who is your hero?"
+      },
+      "ancestry": {
+        "title": "Ancestry",
+        "subtitle": "Your people and heritage."
+      },
+      "background": {
+        "title": "Background",
+        "subtitle": "What you did before adventuring."
+      },
+      "class": {
+        "title": "Class",
+        "subtitle": "How you face the world."
+      },
+      "abilities": {
+        "title": "Attributes",
+        "subtitle": "Assign your boosts. Totals update automatically."
+      },
+      "skills": {
+        "title": "Skills",
+        "subtitle": "Pick what your character is trained in."
+      },
+      "summary": {
+        "title": "Summary",
+        "subtitle": "Review your hero before bringing them to life."
+      }
+    },
+    "name": "Name",
+    "namePlaceholder": "Brunhilda Anvilbreaker",
+    "deityHint": "Optional. Matters for clerics and champions.",
+    "heritage": "Heritage",
+    "hpShort": "{{hp}} HP",
+    "hpPerLevel": "{{hp}} HP/level",
+    "speed": "{{speed}} ft",
+    "free": "free",
+    "alternateBoosts": "Alternate boosts",
+    "alternateBoostsHint": "Swap the fixed boosts and flaw for two free boosts.",
+    "keyAbility": "Key attribute",
+    "keyAbilityHint": "Gets a boost and sets your class DC.",
+    "anyTradition": "By bloodline",
+    "ancestryBoosts": "Ancestry boosts",
+    "fixedBoosts": "Fixed: {{list}}",
+    "freeBoosts": "Free boosts",
+    "backgroundBoosts": "Background boosts",
+    "backgroundChoice": "One of the background’s two",
+    "backgroundFree": "One free (different)",
+    "classBoost": "Class boost",
+    "freeBoostsTitle": "Four free boosts",
+    "freeBoostsHint": "Four different attributes.",
+    "picked": "{{count}}/{{max}} picked",
+    "classSkillChoice": "Class skill (pick one)",
+    "grantedSkills": "Trained by class and background",
+    "chooseSkills": "Additional skills",
+    "chooseSkillsHint": "You can train {{count}} more (class + Int modifier).",
+    "spellSummary": "{{tradition}} tradition · attack {{attack}} · DC {{dc}}",
+    "afterCreate": "You can add feats, gear and spells from the sheet afterwards.",
+    "create": "Create character",
+    "created": "{{name}} joins the adventure",
+    "discardTitle": "Discard this character?",
+    "discardMessage": "You’ll lose your choices so far.",
+    "discard": "Discard",
+    "issues": {
+      "ancestry-free-missing": "Ancestry free boosts are missing.",
+      "ancestry-duplicate": "Ancestry boosts must be different.",
+      "ancestry-boosts-flawed": "Check the ancestry boosts.",
+      "background-choice-missing": "Pick one of the background’s boosts.",
+      "background-free-missing": "The background free boost is missing.",
+      "background-duplicate": "Background boosts must be different.",
+      "key-ability-invalid": "Pick the key attribute.",
+      "free-count": "Pick four free boosts.",
+      "free-duplicate": "Free boosts must be different.",
+      "level-count": "Pick four level boosts.",
+      "level-duplicate": "Level boosts must be different."
+    },
+    "stepIssues": {
+      "name": "Give your character a name.",
+      "ancestry": "Pick an ancestry.",
+      "heritage": "Pick a heritage.",
+      "background": "Pick a background.",
+      "class": "Pick a class.",
+      "keyAbility": "Pick the key attribute.",
+      "boosts": "Complete all attribute boosts.",
+      "skills": "Finish choosing skills."
+    }
+  },
+  "sheet": {
+    "tabs": {
+      "combat": "Combat",
+      "skills": "Skills",
+      "spells": "Spells",
+      "inventory": "Inventory",
+      "feats": "Feats & actions",
+      "profile": "Profile & notes"
+    },
+    "hp": "HP",
+    "hpValue": "{{current}}/{{max}} HP",
+    "tempShort": "temp",
+    "hpA11y": "Hit points {{current}} of {{max}}, {{temp}} temporary",
+    "hpHint": "Opens the hit point editor",
+    "damageN": "Take {{n}} damage",
+    "healN": "Heal {{n}}",
+    "dying": "Dying",
+    "dyingValue": "Dying {{value}}",
+    "wounded": "Wounded",
+    "dyingHint": "Dying {{value}}: you die at {{max}}. Make your recovery check at the start of your turn.",
+    "heroPoints": "Hero",
+    "focusPoints": "Focus",
+    "adjustHp": "Hit points",
+    "adjustMode": "Action",
+    "amount": "Amount",
+    "adjust": {
+      "damage": "Apply damage",
+      "heal": "Heal",
+      "temp": "Set temporary HP",
+      "set": "Set HP",
+      "damageShort": "Damage",
+      "healShort": "Heal",
+      "tempShort": "Temp",
+      "setShort": "Set"
+    },
+    "tempHint": "Temporary HP don’t stack: keep the higher value. Damage uses them first.",
+    "conditions": "Conditions",
+    "noConditions": "No active conditions.",
+    "addCondition": "Add condition",
+    "impliedCondition": "Granted by another condition",
+    "conditionHint": "View details and edit",
+    "conditionValue": "Value",
+    "duration": "Duration (rounds)",
+    "durationRounds_one": "Ends in {{count}} round",
+    "durationRounds_other": "Ends in {{count}} rounds",
+    "durationNone": "No duration: remove it manually.",
+    "roundsShort": "{{count}} rd",
+    "autoDecrement": "Ricota lowers it by 1 at the end of each of your turns in combat.",
+    "readOnAon": "Read full rules on Archives of Nethys",
+    "ac": "AC",
+    "acShort": "AC",
+    "perception": "Perception",
+    "percShort": "Perc",
+    "speed": "Speed",
+    "feet": "feet",
+    "classDC": "Class DC",
+    "dcShort": "DC",
+    "dcValue": "DC {{value}}",
+    "initiative": "Initiative",
+    "initiativeRoll": "Initiative (Perception)",
+    "fortShort": "Fort",
+    "refShort": "Ref",
+    "willShort": "Will",
+    "saves": "Saving throws",
+    "strikes": "Strikes",
+    "fist": "Fist",
+    "melee": "melee",
+    "ranged": "ranged",
+    "attackN": "Attack {{n}}",
+    "damage": "Damage",
+    "raiseShield": "Shield raised",
+    "raiseShieldHint": "+{{bonus}} circumstance to AC until your next turn.",
+    "actionDelta": "Action change this turn: {{count}}",
+    "base": "Base",
+    "itemBonus": "Item",
+    "total": "Total",
+    "score": "score",
+    "modType": {
+      "status": "status",
+      "circumstance": "circumstance",
+      "item": "item",
+      "untyped": "untyped"
+    },
+    "modSource": {
+      "armor-check": "Armor check penalty",
+      "shield": "Raised shield"
+    },
+    "rollHint": "View breakdown and roll",
+    "editRank": "Edit {{skill}} rank",
+    "rank": "Rank",
+    "rankHint": "Usually changes on level up; use it to correct.",
+    "lores": "Lores",
+    "noLores": "No lores.",
+    "addLore": "Add lore",
+    "loreName": "Lore name",
+    "lorePlaceholder": "Absalom Lore",
+    "spellcasting": "Spellcasting",
+    "spellAttack": "Spell attack",
+    "spellDC": "Spell DC",
+    "tradition": "Tradition",
+    "spellSlots": "Spell slots",
+    "rankN": "Rank {{rank}}",
+    "slotsA11y": "Rank {{rank}}: {{free}} of {{total}} slots free",
+    "rest": "Rest",
+    "restTitle": "Daily preparations?",
+    "restMessage": "Restores all spell slots and focus points.",
+    "noSpellcasting": "Your class doesn’t cast spells, but you can note innate or item spells.",
+    "spells": "Spells",
+    "noSpells": "No spells",
+    "noSpellsHint": "Add the ones you know or prepare.",
+    "cantrips": "Cantrips",
+    "cantrip": "Cantrip",
+    "spell": "Spell",
+    "focus": "Focus",
+    "prepared": "Prepared",
+    "addSpell": "Add spell",
+    "spellKind": "Type",
+    "actionCost": {
+      "1": "1 action",
+      "2": "2 actions",
+      "3": "3 actions",
+      "free": "Free",
+      "reaction": "Reaction",
+      "passive": "Passive",
+      "1-3": "1 to 3 actions",
+      "long": "Longer"
+    },
+    "currency": "Coins",
+    "coins": {
+      "pp": "Platinum",
+      "gp": "Gold",
+      "sp": "Silver",
+      "cp": "Copper"
+    },
+    "bulk": "Bulk",
+    "bulkLight": "L",
+    "bulkHint": "Encumbered from {{at}}; maximum {{max}}.",
+    "encumberedNow": "Encumbered: clumsy 1 and −10 ft Speed.",
+    "overMax": "Above the maximum: you can’t carry this much.",
+    "invested": "{{count}}/10 invested items",
+    "items": "Items",
+    "noItems": "Empty pack",
+    "noItemsHint": "Add weapons, armor and gear.",
+    "addItem": "Add item",
+    "worn": "Worn",
+    "investedShort": "Invested",
+    "investedHint": "Worn magic items must be invested (max 10).",
+    "itemKinds": {
+      "weapon": "Weapon",
+      "armor": "Armor",
+      "shield": "Shield",
+      "gear": "Gear",
+      "consumable": "Consumable",
+      "treasure": "Treasure"
+    },
+    "quantity": "Quantity",
+    "acPlus": "AC +{{value}}",
+    "weapon": "Weapon",
+    "armor": "Armor",
+    "shield": "Shield",
+    "category": "Category",
+    "damageDie": "Damage die",
+    "damageType": "Damage type",
+    "damageTypes": {
+      "B": "Bludgeoning",
+      "P": "Piercing",
+      "S": "Slashing"
+    },
+    "traits": "Traits",
+    "traitsHint": "Comma separated: finesse, agile, thrown-20, propulsive…",
+    "rangeFt": "Range increment (ft, 0 = melee)",
+    "potency": "Potency rune",
+    "striking": "Striking rune",
+    "damageBonus": "Extra damage bonus",
+    "acBonus": "AC bonus",
+    "dexCap": "Dex cap",
+    "checkPenalty": "Check penalty",
+    "speedPenalty": "Speed penalty",
+    "strengthReq": "Strength required (score)",
+    "hardness": "Hardness",
+    "shieldHp": "Shield HP",
+    "actions": "Actions & reactions",
+    "noActions": "No special actions noted.",
+    "addAction": "Add action",
+    "feats": "Feats",
+    "noFeats": "No feats",
+    "noFeatsHint": "Track your ancestry, class, skill and general feats.",
+    "addFeat": "Add feat",
+    "classFeatures": "Class features",
+    "featTypes": {
+      "ancestry": "Ancestry",
+      "class": "Class",
+      "skill": "Skill",
+      "general": "General",
+      "archetype": "Archetype",
+      "bonus": "Bonus"
+    },
+    "notes": "Notes",
+    "autosaveHint": "Saves automatically.",
+    "build": "Build",
+    "identity": "Identity",
+    "size": "Size",
+    "vision": "Vision",
+    "pronouns": "Pronouns",
+    "age": "Age",
+    "deity": "Deity",
+    "languages": "Languages",
+    "languagesHint": "Comma separated.",
+    "appearance": "Appearance",
+    "personality": "Personality",
+    "backstory": "Backstory",
+    "rulesAdjustments": "Rules adjustments",
+    "rulesAdjustmentsHint": "For feats or items Ricota doesn’t calculate on its own.",
+    "hpMaxBonus": "Extra max HP",
+    "hpMaxBonusHint": "For example, the Toughness feat adds your level.",
+    "focusMax": "Focus pool",
+    "experience": "Experience (XP)",
+    "rankOverrides": "Correct proficiency ranks",
+    "auto": "Auto",
+    "overrideAuto": "Automatic: {{rank}}",
+    "overrideManual": "Set manually",
+    "overrideKeys": {
+      "perception": "Perception",
+      "fortitude": "Fortitude",
+      "reflex": "Reflex",
+      "will": "Will",
+      "classDC": "Class DC",
+      "spellcasting": "Spellcasting",
+      "unarmored": "Unarmored",
+      "light": "Light armor",
+      "medium": "Medium armor",
+      "heavy": "Heavy armor",
+      "unarmed": "Unarmed attacks",
+      "simple": "Simple weapons",
+      "martial": "Martial weapons",
+      "advanced": "Advanced weapons"
+    },
+    "deleteCharacter": "Delete character",
+    "deleteTitle": "Delete {{name}}?",
+    "deleteMessage": "The sheet will be erased forever and leave its campaign seat.",
+    "deleted": "{{name}} was deleted",
+    "gmEditing": "GM mode: you can change HP, conditions and resources"
+  },
+  "levelUp": {
+    "title": "Level up",
+    "cta": "Level up to {{level}}",
+    "reached": "You reached level {{level}}",
+    "congrats": "Level up!",
+    "start": "Choose upgrades",
+    "hpAfter": "{{max}} max HP",
+    "newRank": "New spell rank",
+    "features": "Features unlocked",
+    "proficiencies": "Proficiencies that improve",
+    "choices": "Choices this level",
+    "choice": {
+      "abilityBoosts": "Four attribute boosts",
+      "skillIncrease": "Skill increase",
+      "ancestryFeat": "Ancestry feat",
+      "classFeat": "Class feat",
+      "skillFeat": "Skill feat",
+      "generalFeat": "General feat",
+      "spells": "New spells"
+    },
+    "rankKeys": {
+      "perception": "Perception",
+      "fortitude": "Fortitude",
+      "reflex": "Reflex",
+      "will": "Will",
+      "classDC": "Class DC",
+      "spellcasting": "Spellcasting",
+      "weapon": {
+        "unarmed": "Unarmed attacks",
+        "simple": "Simple weapons",
+        "martial": "Martial weapons",
+        "advanced": "Advanced weapons"
+      },
+      "armor": {
+        "unarmored": "Unarmored defense",
+        "light": "Light armor",
+        "medium": "Medium armor",
+        "heavy": "Heavy armor"
+      }
+    },
+    "boostsHint": "Four different attributes. Above 18 a boost adds +1.",
+    "skillHint": "Raise one skill by a rank. Master from level 7, legendary from 15.",
+    "skillResult": "{{skill}} becomes {{total}}",
+    "featsTitle": "New feats",
+    "featsHint": "Type the feats you pick (see Archives of Nethys). You can leave them for later.",
+    "featPlaceholder": "Feat name",
+    "spellsTitle": "Spells",
+    "spellsNewRank": "You can now cast rank {{rank}} spells. Add the ones you learn or prepare.",
+    "spellsHint": "Add new spells if your class learns any this level.",
+    "slotChange": "Rank {{rank}}: {{from}} → {{to}} slots",
+    "spellN": "Spell {{n}}",
+    "review": "Your character after leveling",
+    "reviewHint": "HP gained are added to your current HP.",
+    "apply": "Confirm level {{level}}",
+    "done": "{{name}} is now level {{level}}"
+  },
+  "gm": {
+    "tabs": {
+      "table": "Table",
+      "party": "Party",
+      "initiative": "Initiative",
+      "dice": "Dice",
+      "log": "Log",
+      "notes": "Notes",
+      "settings": "Manage",
+      "info": "Campaign"
+    },
+    "cardA11y": "{{name}}: {{hp}} of {{max}} HP, AC {{ac}}",
+    "openSheet": "Opens the full sheet",
+    "heroPoints": "{{count}} hero",
+    "emptyTable": "The table is empty",
+    "emptyTableHint": "Share the code so players can pick their characters.",
+    "inviteCode": "Invite code",
+    "inviteCodeA11y": "Invite code: {{code}}",
+    "copy": "Copy",
+    "copied": "Code copied",
+    "share": "Share",
+    "shareMessage": "Join “{{name}}” on Ricota! Code: {{code}} · {{link}}",
+    "regenerate": "New code",
+    "regenerateTitle": "Generate a new code?",
+    "regenerateMessage": "The current code will stop working. Current members are not affected.",
+    "players": "Players",
+    "noPlayers": "No players yet.",
+    "noCharacter": "No character",
+    "removePlayer": "Remove {{name}}",
+    "removePlayerTitle": "Remove {{name}}?",
+    "removePlayerMessage": "They’ll leave the campaign; their character stays in their account.",
+    "campaign": "Campaign",
+    "shareDice": "Share rolls by default",
+    "shareDiceHint": "Default for the table; each player can change it when rolling.",
+    "deleteCampaign": "Delete campaign",
+    "deleteTitle": "Delete “{{name}}”?",
+    "deleteMessage": "Encounters, log and notes are erased. Players keep their characters.",
+    "notes": "Private GM notes",
+    "notesHint": "Only you can see them. They save automatically."
+  },
+  "combat": {
+    "startTitle": "Set up an encounter",
+    "startHint": "Create the encounter, add the party and enemies, then begin.",
+    "encounterName": "Encounter name",
+    "encounterPlaceholder": "Ambush at the bridge",
+    "start": "Create encounter",
+    "noEncounter": "No fight in progress",
+    "noEncounterHint": "When the GM starts an encounter you’ll see the turn order here.",
+    "round": "Round {{round}}",
+    "preparing": "Setting up",
+    "encounter": "Encounter",
+    "turnOf": "{{name}}’s turn",
+    "yourTurn": "It’s your turn!",
+    "yourTurnHint": "Round {{round}}. You have 3 actions and 1 reaction.",
+    "begin": "Begin combat",
+    "next": "Next turn",
+    "end": "End combat",
+    "endTitle": "End the fight?",
+    "endMessage": "Initiative closes for everyone.",
+    "addParty": "Add party",
+    "addNpc": "Add enemy/NPC",
+    "editNpc": "Edit enemy",
+    "empty": "Nobody in the fight yet",
+    "emptyGm": "Add the party and enemies.",
+    "emptyPlayer": "Wait for the GM to set up the encounter.",
+    "pc": "PC",
+    "npc": "NPC",
+    "delayed": "Delayed",
+    "hidden": "Hidden",
+    "status": {
+      "unknown": "Hidden state",
+      "unhurt": "Unhurt",
+      "hurt": "Hurt",
+      "bloodied": "Bloodied",
+      "critical": "Near death",
+      "down": "Down"
+    },
+    "rollInitiative": "Roll initiative",
+    "setInitiative": "Initiative",
+    "setInitiativeFor": "{{name}}’s initiative",
+    "initiative": "Initiative",
+    "initiativeRolled": "{{name}}: initiative {{total}}",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "makeCurrent": "Give the turn",
+    "delay": "Delay",
+    "resume": "Return to order",
+    "removeTitle": "Remove {{name}} from the fight?",
+    "rowA11y": "Position {{position}}: {{name}}, initiative {{initiative}}",
+    "currentTurn": "current turn",
+    "npcStats": "HP {{hp}}/{{max}} · AC {{ac}}",
+    "hpMax": "Max HP",
+    "howMany": "How many",
+    "visible": "Visible to players",
+    "visibleHint": "Turn off for ambushers.",
+    "showStatus": "Show general state",
+    "showStatusHint": "Players see “hurt”, “bloodied”… never numbers.",
+    "gmNotes": "GM notes",
+    "inCombat": "In combat · round {{round}}"
+  },
+  "dice": {
+    "title": "Dice",
+    "subtitle": "Tap dice to build a roll. Add a DC to see the degree of success.",
+    "addDie": "Add d{{sides}}",
+    "expression": "Roll",
+    "modifierUp": "Modifier +1",
+    "modifierDown": "Modifier −1",
+    "dc": "DC",
+    "label": "Label",
+    "labelPlaceholder": "Athletics, Strike…",
+    "roll": "Roll",
+    "share": "Share with the table",
+    "shareHint": "Appears in the campaign history.",
+    "secret": "Secret roll",
+    "secretHint": "Only you will see it in the history.",
+    "shareWith": "Share to",
+    "onlyMe": "Only me",
+    "nat20": "Natural 20!",
+    "nat1": "Natural 1",
+    "vsDc": "vs DC {{dc}}",
+    "resultA11y": "Result {{total}} from {{expression}}",
+    "degrees": {
+      "critical_success": "Critical success",
+      "success": "Success",
+      "failure": "Failure",
+      "critical_failure": "Critical failure"
+    },
+    "degreesShort": {
+      "critical_success": "Crit",
+      "success": "Success",
+      "failure": "Fail",
+      "critical_failure": "Crit fail"
+    },
+    "errors": {
+      "empty": "Type a roll",
+      "syntax": "Format: 1d20+5, 2d6+1d4-1",
+      "tooMany": "Up to 50 dice",
+      "sides": "Dice from 2 to 1000 sides"
+    },
+    "history": "Your recent rolls",
+    "historyEmpty": "Nothing rolled yet",
+    "historyEmptyLocal": "Your rolls this session will show up here.",
+    "historyEmptyTable": "Shared table rolls will show up here.",
+    "tableHistory": "Table history",
+    "clear": "Clear"
+  },
+  "log": {
+    "empty": "No events yet",
+    "emptyHint": "Damage, conditions, turns and players joining show up here.",
+    "damage": "{{name}} takes {{amount}} damage ({{hp}} HP)",
+    "heal": "{{name}} regains {{amount}} HP ({{hp}} HP)",
+    "conditions": "{{name}}: {{list}}",
+    "resources": "{{name}} updates resources",
+    "npcConditionSet": "{{name}}: {{condition}} {{value}}",
+    "npcConditionRemoved": "{{name}} is no longer {{condition}}",
+    "turn": "{{name}}’s turn (round {{round}})",
+    "round": "Round {{round}} begins",
+    "level": "{{name}} reaches level {{level}}",
+    "member_joined": "{{name}} takes a seat",
+    "member_left": "A player left",
+    "member_removed": "The GM removed a player",
+    "character_assigned": "{{name}} enters play",
+    "encounter_started": "Encounter set up: {{name}}",
+    "encounter_ended": "Fight ended after {{rounds}} rounds",
+    "combat_started": "Combat begins!",
+    "combatant_added": "{{name}} joins the fight",
+    "combatant_removed": "{{name}} leaves the fight",
+    "combatant_delayed": "{{name}} delays",
+    "combatant_resumed": "{{name}} returns to the order",
+    "initiative_changed": "{{name}}’s initiative updated",
+    "hp_changed": "{{name}} HP changed",
+    "conditions_changed": "{{name}} conditions changed",
+    "resources_changed": "{{name}} resources changed",
+    "level_changed": "{{name}} leveled up",
+    "turn_started": "New turn",
+    "round_started": "New round",
+    "npc_hp_changed": "{{name}} HP changed",
+    "npc_conditions_changed": "{{name}} conditions changed"
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "signedInAs": "Signed in as {{email}}",
+    "saved": "Saved",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "themeDark": "Dark",
+    "themeLight": "Light",
+    "system": "System",
+    "language": "Language",
+    "play": "At the table",
+    "haptics": "Haptics",
+    "hapticsHint": "Tactile feedback for dice and HP changes.",
+    "reduceMotion": "Reduce motion",
+    "reduceMotionHint": "Also follows the system setting.",
+    "shareRolls": "Share rolls by default",
+    "shareRollsHint": "When rolling inside a campaign.",
+    "about": "About",
+    "aboutText": "A table companion for Pathfinder 2nd Edition. Made with love for playing with friends.",
+    "aon": "Rules on Archives of Nethys",
+    "license": "Pathfinder is a trademark of Paizo Inc. Ricota is not affiliated with Paizo. Rules summaries are original wording.",
+    "signOut": "Sign out",
+    "signOutTitle": "Sign out?",
+    "signOutMessage": "Your data stays in the cloud; sign back in anytime."
+  },
+  "rules": {
+    "ancestries": {
+      "human": {
+        "name": "Human",
+        "summary": "Versatile and ambitious; they adapt to any path."
+      },
+      "dwarf": {
+        "name": "Dwarf",
+        "summary": "Stubborn and sturdy, forged by stone and tradition."
+      },
+      "elf": {
+        "name": "Elf",
+        "summary": "Long-lived and graceful, with keen minds and senses."
+      },
+      "gnome": {
+        "name": "Gnome",
+        "summary": "Restless seekers of novelty with a fey bond."
+      },
+      "goblin": {
+        "name": "Goblin",
+        "summary": "Inventive, chaotic and surprisingly hardy."
+      },
+      "halfling": {
+        "name": "Halfling",
+        "summary": "Small, optimistic and famously lucky."
+      },
+      "leshy": {
+        "name": "Leshy",
+        "summary": "Nature spirits wearing plant bodies."
+      },
+      "orc": {
+        "name": "Orc",
+        "summary": "Strong and proud, toughened by hardship."
+      }
+    },
+    "heritages": {
+      "versatile-human": "Versatile human",
+      "skilled-human": "Skilled human",
+      "aiuvarin": "Aiuvarin (half-elf)",
+      "dromaar": "Dromaar (half-orc)",
+      "rock-dwarf": "Rock dwarf",
+      "forge-dwarf": "Forge dwarf",
+      "strong-blooded-dwarf": "Strong-blooded dwarf",
+      "death-warden-dwarf": "Death warden dwarf",
+      "ancient-blooded-dwarf": "Ancient-blooded dwarf",
+      "woodland-elf": "Woodland elf",
+      "arctic-elf": "Arctic elf",
+      "cavern-elf": "Cavern elf",
+      "seer-elf": "Seer elf",
+      "whisper-elf": "Whisper elf",
+      "sensate-gnome": "Sensate gnome",
+      "umbral-gnome": "Umbral gnome",
+      "fey-touched-gnome": "Fey-touched gnome",
+      "chameleon-gnome": "Chameleon gnome",
+      "wellspring-gnome": "Wellspring gnome",
+      "unbreakable-goblin": "Unbreakable goblin",
+      "irongut-goblin": "Irongut goblin",
+      "razortooth-goblin": "Razortooth goblin",
+      "charhide-goblin": "Charhide goblin",
+      "snow-goblin": "Snow goblin",
+      "gutsy-halfling": "Gutsy halfling",
+      "hillock-halfling": "Hillock halfling",
+      "nomadic-halfling": "Nomadic halfling",
+      "twilight-halfling": "Twilight halfling",
+      "wildwood-halfling": "Wildwood halfling",
+      "leaf-leshy": "Leaf leshy",
+      "vine-leshy": "Vine leshy",
+      "fungus-leshy": "Fungus leshy",
+      "gourd-leshy": "Gourd leshy",
+      "cactus-leshy": "Cactus leshy",
+      "badlands-orc": "Badlands orc",
+      "battle-ready-orc": "Battle-ready orc",
+      "deep-orc": "Deep orc",
+      "hold-scarred-orc": "Hold-scarred orc",
+      "winter-orc": "Winter orc"
+    },
+    "backgrounds": {
+      "acolyte": "Acolyte",
+      "acrobat": "Acrobat",
+      "animal-whisperer": "Animal whisperer",
+      "artisan": "Artisan",
+      "artist": "Artist",
+      "barkeep": "Barkeep",
+      "criminal": "Criminal",
+      "entertainer": "Entertainer",
+      "farmhand": "Farmhand",
+      "field-medic": "Field medic",
+      "guard": "Guard",
+      "hunter": "Hunter",
+      "merchant": "Merchant",
+      "noble": "Noble",
+      "sailor": "Sailor",
+      "scholar": "Scholar",
+      "warrior": "Warrior"
+    },
+    "lores": {
+      "scribing": "Scribing Lore",
+      "circus": "Circus Lore",
+      "terrain": "Terrain Lore",
+      "guild": "Guild Lore",
+      "art": "Art Lore",
+      "alcohol": "Alcohol Lore",
+      "underworld": "Underworld Lore",
+      "theater": "Theater Lore",
+      "farming": "Farming Lore",
+      "warfare": "Warfare Lore",
+      "legal": "Legal Lore",
+      "tanning": "Tanning Lore",
+      "mercantile": "Mercantile Lore",
+      "genealogy": "Genealogy Lore",
+      "sailing": "Sailing Lore",
+      "academia": "Academia Lore"
+    },
+    "classes": {
+      "alchemist": {
+        "name": "Alchemist",
+        "summary": "Brews bombs, elixirs and poisons with precise science."
+      },
+      "barbarian": {
+        "name": "Barbarian",
+        "summary": "Channels primal rage that makes them unstoppable."
+      },
+      "bard": {
+        "name": "Bard",
+        "summary": "Performer and occult caster who inspires allies."
+      },
+      "champion": {
+        "name": "Champion",
+        "summary": "Holy warrior who shields others in the name of a cause."
+      },
+      "cleric": {
+        "name": "Cleric",
+        "summary": "A conduit for the divine power of their deity."
+      },
+      "druid": {
+        "name": "Druid",
+        "summary": "Guardian of nature wielding primal magic."
+      },
+      "fighter": {
+        "name": "Fighter",
+        "summary": "Master of weapons and battlefield tactics."
+      },
+      "monk": {
+        "name": "Monk",
+        "summary": "Turns their body into a perfected weapon."
+      },
+      "ranger": {
+        "name": "Ranger",
+        "summary": "Expert hunter who stalks their chosen prey."
+      },
+      "rogue": {
+        "name": "Rogue",
+        "summary": "Skilled, cunning and deadly against an off-guard foe."
+      },
+      "sorcerer": {
+        "name": "Sorcerer",
+        "summary": "Magic runs through their bloodline."
+      },
+      "wizard": {
+        "name": "Wizard",
+        "summary": "Arcane scholar with a spellbook."
+      }
+    },
+    "features": {
+      "alchemy": "Alchemy",
+      "research-field": "Research field",
+      "field-discovery": "Field discovery",
+      "alchemical-weapon-expertise": "Alchemical weapon expertise",
+      "iron-will": "Iron will",
+      "alchemical-expertise": "Alchemical expertise",
+      "double-brew": "Double brew",
+      "juggernaut": "Juggernaut",
+      "weapon-specialization": "Weapon specialization",
+      "evasion": "Evasion",
+      "alchemical-mastery": "Alchemical mastery",
+      "perpetual-perfection": "Perpetual perfection",
+      "rage": "Rage",
+      "instinct": "Instinct",
+      "furious-footfalls": "Furious footfalls",
+      "brutality": "Brutality",
+      "raging-resistance": "Raging resistance",
+      "mighty-rage": "Mighty rage",
+      "weapon-fury": "Weapon fury",
+      "indomitable-will": "Indomitable will",
+      "greater-weapon-specialization": "Greater weapon specialization",
+      "quick-rage": "Quick rage",
+      "devastator": "Devastator",
+      "muse": "Muse",
+      "composition-spells": "Composition spells",
+      "signature-spells": "Signature spells",
+      "expert-spellcaster": "Expert spellcaster",
+      "performers-heart": "Performer's heart",
+      "bard-weapon-expertise": "Bard weapon expertise",
+      "master-spellcaster": "Master spellcaster",
+      "greater-resolve": "Greater resolve",
+      "legendary-spellcaster": "Legendary spellcaster",
+      "magnum-opus": "Magnum opus",
+      "champions-cause": "Champion's cause",
+      "devotion-spells": "Devotion spells",
+      "shield-block": "Shield block",
+      "divine-ally": "Divine ally",
+      "weapon-expertise": "Weapon expertise",
+      "armor-expertise": "Armor expertise",
+      "champion-expertise": "Champion expertise",
+      "divine-smite": "Divine smite",
+      "exalted-reaction": "Exalted reaction",
+      "armor-mastery": "Armor mastery",
+      "legendary-armor": "Legendary armor",
+      "heros-defiance": "Hero's defiance",
+      "deity": "Deity",
+      "divine-font": "Divine font",
+      "doctrine": "Doctrine",
+      "second-doctrine": "Second doctrine",
+      "alertness": "Alertness",
+      "resolute-faith": "Resolute faith",
+      "lightning-reflexes": "Lightning reflexes",
+      "divine-defense": "Divine defense",
+      "miraculous-spell": "Miraculous spell",
+      "druidic-order": "Druidic order",
+      "anathema": "Anathema",
+      "wild-empathy": "Wild empathy",
+      "fortitude-expertise": "Fortitude expertise",
+      "druid-weapon-expertise": "Druid weapon expertise",
+      "wild-willpower": "Wild willpower",
+      "primal-hierophant": "Primal hierophant",
+      "attack-of-opportunity": "Attack of opportunity",
+      "bravery": "Bravery",
+      "fighter-weapon-mastery": "Fighter weapon mastery",
+      "battlefield-surveyor": "Battlefield surveyor",
+      "combat-flexibility": "Combat flexibility",
+      "fighter-expertise": "Fighter expertise",
+      "weapon-legend": "Weapon legend",
+      "improved-flexibility": "Improved flexibility",
+      "versatile-legend": "Versatile legend",
+      "flurry-of-blows": "Flurry of blows",
+      "powerful-fist": "Powerful fist",
+      "mystic-strikes": "Mystic strikes",
+      "incredible-movement": "Incredible movement",
+      "expert-strikes": "Expert strikes",
+      "path-to-perfection": "Path to perfection",
+      "metal-strikes": "Metal strikes",
+      "monk-expertise": "Monk expertise",
+      "second-path-to-perfection": "Second path to perfection",
+      "graceful-mastery": "Graceful mastery",
+      "master-strikes": "Master strikes",
+      "third-path-to-perfection": "Third path to perfection",
+      "graceful-legend": "Graceful legend",
+      "adamantine-strikes": "Adamantine strikes",
+      "perfected-form": "Perfected form",
+      "hunt-prey": "Hunt prey",
+      "hunters-edge": "Hunter's edge",
+      "will-expertise": "Will expertise",
+      "ranger-weapon-expertise": "Ranger weapon expertise",
+      "trackless-journey": "Trackless journey",
+      "natures-edge": "Nature's edge",
+      "ranger-expertise": "Ranger expertise",
+      "medium-armor-expertise": "Medium armor expertise",
+      "weapon-mastery": "Weapon mastery",
+      "improved-evasion": "Improved evasion",
+      "masterful-hunter": "Masterful hunter",
+      "swift-prey": "Swift prey",
+      "racket": "Racket",
+      "sneak-attack": "Sneak attack",
+      "surprise-attack": "Surprise attack",
+      "deny-advantage": "Deny advantage",
+      "weapon-tricks": "Weapon tricks",
+      "evasive-reflexes": "Evasive reflexes",
+      "debilitating-strike": "Debilitating strike",
+      "rogue-expertise": "Rogue expertise",
+      "master-tricks": "Master tricks",
+      "double-debilitation": "Double debilitation",
+      "agile-mind": "Agile mind",
+      "master-strike": "Master strike",
+      "bloodline": "Bloodline",
+      "sorcerous-potency": "Sorcerous potency",
+      "magical-fortitude": "Magical fortitude",
+      "defensive-robes": "Defensive robes",
+      "majestic-will": "Majestic will",
+      "bloodline-paragon": "Bloodline paragon",
+      "arcane-school": "Arcane school",
+      "arcane-bond": "Arcane bond",
+      "arcane-thesis": "Arcane thesis",
+      "reflex-expertise": "Reflex expertise",
+      "wizard-weapon-expertise": "Wizard weapon expertise",
+      "prodigious-will": "Prodigious will",
+      "archwizards-spellcraft": "Archwizard's spellcraft"
+    },
+    "skills": {
+      "acrobatics": "Acrobatics",
+      "arcana": "Arcana",
+      "athletics": "Athletics",
+      "crafting": "Crafting",
+      "deception": "Deception",
+      "diplomacy": "Diplomacy",
+      "intimidation": "Intimidation",
+      "medicine": "Medicine",
+      "nature": "Nature",
+      "occultism": "Occultism",
+      "performance": "Performance",
+      "religion": "Religion",
+      "society": "Society",
+      "stealth": "Stealth",
+      "survival": "Survival",
+      "thievery": "Thievery"
+    },
+    "abilities": {
+      "str": {
+        "name": "Strength",
+        "short": "STR"
+      },
+      "dex": {
+        "name": "Dexterity",
+        "short": "DEX"
+      },
+      "con": {
+        "name": "Constitution",
+        "short": "CON"
+      },
+      "int": {
+        "name": "Intelligence",
+        "short": "INT"
+      },
+      "wis": {
+        "name": "Wisdom",
+        "short": "WIS"
+      },
+      "cha": {
+        "name": "Charisma",
+        "short": "CHA"
+      }
+    },
+    "conditions": {
+      "blinded": {
+        "name": "Blinded",
+        "summary": "You can't see: all terrain is difficult, sight-based checks fail and you take −4 to Perception."
+      },
+      "clumsy": {
+        "name": "Clumsy",
+        "summary": "Your movements lose precision: penalty to everything Dexterity-based, including AC and Reflex."
+      },
+      "concealed": {
+        "name": "Concealed",
+        "summary": "Fog, dim light or similar blurs you: attackers must succeed at a DC 5 flat check."
+      },
+      "confused": {
+        "name": "Confused",
+        "summary": "You can't tell friend from foe and act erratically. You are off-guard."
+      },
+      "controlled": {
+        "name": "Controlled",
+        "summary": "Another creature decides your actions."
+      },
+      "dazzled": {
+        "name": "Dazzled",
+        "summary": "Your sight falters: everything you see is concealed to you."
+      },
+      "deafened": {
+        "name": "Deafened",
+        "summary": "You can't hear: −2 to Perception and auditory actions may fail."
+      },
+      "doomed": {
+        "name": "Doomed",
+        "summary": "Death stalks you: the dying value that kills you drops by this value."
+      },
+      "drained": {
+        "name": "Drained",
+        "summary": "Your vitality is sapped: penalty to Constitution-based checks and max HP drops by level × value."
+      },
+      "encumbered": {
+        "name": "Encumbered",
+        "summary": "You carry too much: you are clumsy 1 and your Speed drops by 10 feet."
+      },
+      "enfeebled": {
+        "name": "Enfeebled",
+        "summary": "Your strength fails: penalty to Strength-based attacks, damage and checks."
+      },
+      "fascinated": {
+        "name": "Fascinated",
+        "summary": "Something holds your attention: −2 to Perception and skill checks."
+      },
+      "fatigued": {
+        "name": "Fatigued",
+        "summary": "You are exhausted: −1 to AC and saves and you can't use exploration activities."
+      },
+      "fleeing": {
+        "name": "Fleeing",
+        "summary": "You must spend your actions getting away from the source."
+      },
+      "frightened": {
+        "name": "Frightened",
+        "summary": "Fear grips you: penalty to all checks and DCs. Drops by 1 at the end of each of your turns."
+      },
+      "grabbed": {
+        "name": "Grabbed",
+        "summary": "You are held: you are off-guard and immobilized."
+      },
+      "hidden": {
+        "name": "Hidden",
+        "summary": "They know your square but can't see you: DC 11 flat check to target you."
+      },
+      "immobilized": {
+        "name": "Immobilized",
+        "summary": "You can't use move actions."
+      },
+      "invisible": {
+        "name": "Invisible",
+        "summary": "You can't be seen; you are at least hidden to everyone."
+      },
+      "off-guard": {
+        "name": "Off-guard",
+        "summary": "You can't defend properly: −2 circumstance penalty to AC."
+      },
+      "paralyzed": {
+        "name": "Paralyzed",
+        "summary": "You can't act except for mental actions. You are off-guard."
+      },
+      "persistent-damage": {
+        "name": "Persistent damage",
+        "summary": "You take the damage at the end of your turn, then attempt a DC 15 flat check to end it."
+      },
+      "petrified": {
+        "name": "Petrified",
+        "summary": "You turn to stone and can't act or sense anything."
+      },
+      "prone": {
+        "name": "Prone",
+        "summary": "You are on the ground: off-guard and −2 to your attacks."
+      },
+      "quickened": {
+        "name": "Quickened",
+        "summary": "You gain 1 extra action each turn (limited by the effect)."
+      },
+      "restrained": {
+        "name": "Restrained",
+        "summary": "You are tied up: off-guard and immobilized, you can only try to escape."
+      },
+      "sickened": {
+        "name": "Sickened",
+        "summary": "Nausea hits you: penalty to all checks and DCs; you can retch to reduce it."
+      },
+      "slowed": {
+        "name": "Slowed",
+        "summary": "You lose that many actions at the start of your turn."
+      },
+      "stunned": {
+        "name": "Stunned",
+        "summary": "You can't act: you lose actions until the value is used up."
+      },
+      "stupefied": {
+        "name": "Stupefied",
+        "summary": "Your mind clouds: penalty to Int, Wis and Cha-based checks, spells and Will included."
+      },
+      "unconscious": {
+        "name": "Unconscious",
+        "summary": "You are out: −4 to AC, Perception and Reflex; blinded, off-guard and prone."
+      },
+      "undetected": {
+        "name": "Undetected",
+        "summary": "They don't even know where you are."
+      }
+    },
+    "saves": {
+      "fortitude": "Fortitude",
+      "reflex": "Reflex",
+      "will": "Will"
+    },
+    "ranks": {
+      "untrained": {
+        "name": "Untrained",
+        "short": "U"
+      },
+      "trained": {
+        "name": "Trained",
+        "short": "T"
+      },
+      "expert": {
+        "name": "Expert",
+        "short": "E"
+      },
+      "master": {
+        "name": "Master",
+        "short": "M"
+      },
+      "legendary": {
+        "name": "Legendary",
+        "short": "L"
+      }
+    },
+    "traditions": {
+      "arcane": "Arcane",
+      "divine": "Divine",
+      "occult": "Occult",
+      "primal": "Primal"
+    },
+    "weaponCategories": {
+      "unarmed": "Unarmed",
+      "simple": "Simple",
+      "martial": "Martial",
+      "advanced": "Advanced"
+    },
+    "armorCategories": {
+      "unarmored": "Unarmored",
+      "light": "Light",
+      "medium": "Medium",
+      "heavy": "Heavy"
+    },
+    "conditionGroups": {
+      "combat": "Combat",
+      "senses": "Senses",
+      "mind": "Mind",
+      "body": "Body",
+      "detection": "Detection",
+      "other": "Other"
+    },
+    "vision": {
+      "normal": "Normal",
+      "low-light": "Low-light vision",
+      "darkvision": "Darkvision"
+    },
+    "sizes": {
+      "small": "Small",
+      "medium": "Medium"
+    }
+  }
+}
