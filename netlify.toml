@@ -1,0 +1,13 @@
+# Netlify: build the Expo web app and serve it as a single-page app.
+[build]
+  command = "pnpm exec expo export --platform web --output-dir dist"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Every route (e.g. /campaign/<id>) is handled by the app itself.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
