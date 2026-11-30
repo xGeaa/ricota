@@ -1,0 +1,10 @@
+// Cloudflare Worker that serves the Expo web export as a single-page app.
+{
+  "name": "ricota",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths (/campaign/<id>, /reset-password…) load index.html.
+    "not_found_handling": "single-page-application"
+  }
+}
