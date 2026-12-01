@@ -43,10 +43,10 @@ La base de datos guarda **solo decisiones y estado vivo**: elecciones de bonos (
 
 ## Tiempo real
 
-- Un canal por partida abierta (`campaign:<id>`) con `postgres_changes` sobre `characters` (filtro `id=in.(…)`), `campaign_members`, `campaigns`, `encounters`, `combatants`, `dice_rolls` y, solo para el GM, `npc_secrets` y `event_log`. Realtime aplica RLS por suscriptor: un jugador nunca recibe filas de PNJ ocultos ni secretos.
+- Un canal por partida abierta (`campaign:<id>`) con `postgres_changes` sobre `characters` (filtro `id=in.(…)`), `campaign_members`, `campaigns`, `gm_entries`, `dice_rolls` y, solo para el GM, `gm_notes` y `event_log`. Realtime aplica RLS por suscriptor: un jugador solo recibe las entradas del cuaderno que el máster comparte.
+- El compendio no usa Supabase: son ficheros estáticos (`public/pf2e-data/v1`) que `features/compendium/api.ts` descarga bajo demanda y guarda en la caché de TanStack Query.
 - Un canal por ficha abierta (`character:<id>`) para sincronizar entre dispositivos del mismo jugador.
 - Las filas de personaje se escriben directamente en la caché (`putCharacter`) y disparan un destello dorado en la tarjeta. Las tablas estructurales invalidan sus queries.
-- Cada RPC de combate «toca» la fila del encuentro: un único evento sirve para reconciliar, incluso cuando una fila deja de ser visible para un jugador.
 - **Reconexión**: el cliente de Supabase reintenta solo; `useRealtimeChannel` refleja el estado (`connecting / live / reconnecting / offline`) en un indicador y, al volver a `SUBSCRIBED`, al pasar la app a primer plano o al recuperar red, invalida las queries del canal (reconciliación). Si el canal no está sano en primer plano, se reconstruye. No hay polling.
 - **Sin conexión**: NetInfo alimenta `onlineManager` de TanStack Query (las mutaciones esperan) y un banner global.
 

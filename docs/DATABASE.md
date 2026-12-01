@@ -69,8 +69,9 @@ Migraciones (`supabase/migrations/`, en orden):
 - Fin del turno de una criatura ⇒ asustado −1.
 - Inicio de ronda ⇒ las condiciones con duración restan una ronda y desaparecen al llegar a 0.
 - Empates de iniciativa ⇒ los enemigos actúan antes que los PJ.
-- Avanzar turno (`advance_turn`, interna) lo usan `next_turn` (solo GM) y `end_my_turn` (solo el dueño del personaje que está actuando). Ambos aplican los mismos efectos de fin de turno y de ronda.
+- Nivel y experiencia de un personaje sentado: solo el GM (trigger `tg_guard_progress`, error `ricota:gm_only_progress`). `award_xp(campaign, amount, ids?)` suma PX y sube de nivel cada 1000 (máx. 20, sin bajar de 0 ni de nivel) y lo registra en `event_log`.
+- (Sin uso desde la 2.2) Avanzar turno (`advance_turn`, interna) lo usan `next_turn` (solo GM) y `end_my_turn` (solo el dueño del personaje que está actuando). Ambos aplican los mismos efectos de fin de turno y de ronda.
 
 ## Tests de integración
 
-`supabase/tests/10_rls_and_rpcs.test.sql` (71 aserciones) y `20_player_turns.test.sql` (7: terminar el propio turno, no el ajeno ni el del enemigo) sobre el seed: alcance de lectura, protección de columnas, CHECK, RPC de PG y condiciones (GM vs. jugador), unirse/salir, combate completo con PNJ ocultos y secretos, dados secretos y borrado de personajes.
+`supabase/tests/10_rls_and_rpcs.test.sql` (71 aserciones) `20_player_turns.test.sql` (7) y `30_reference_mode.test.sql` (20: edición del GM, nivel/PX solo del GM, `award_xp`, cuaderno compartido) sobre el seed: alcance de lectura, protección de columnas, CHECK, RPC de PG y condiciones (GM vs. jugador), unirse/salir, combate completo con PNJ ocultos y secretos, dados secretos y borrado de personajes.

@@ -1,13 +1,13 @@
 # Ricota
 
-Compañero de mesa para **Pathfinder 2ª edición**. Cada jugador lleva su ficha en el móvil, el Game Master ve y controla la mesa en tiempo real, y todo se sincroniza al instante.
+Compañero de mesa para **Pathfinder 2ª edición**. No simula la partida: sirve para **consultar** (un compendio tipo Archives of Nethys dentro de la app), **llevar la ficha** de tu personaje a mano y **tomar notas**. Las tiradas y los combates se hacen en la mesa.
 
-- Fichas completas con valores derivados calculados (CA, salvaciones, golpes, habilidades, impedimenta…) y condiciones que aplican sus penalizadores solas.
-- Catálogo PF2e completo: 54 ascendencias (de comunes a raras, tanuki incluido), herencias versátiles, más de 500 trasfondos, unas 3.100 dotes y el equipo básico, con buscador y filtro de rareza.
-- Asistente de creación guiado: opciones de clase (instinto, doctrina, linaje, especialidad…), dotes elegidas de la lista, compra del equipo inicial con las 15 po y **modo libre** para saltarse las reglas. Subida de nivel con pantalla de celebración.
-- Tiradas desde la ficha en un toque: ataques con penalizador por ataque múltiple, CA del objetivo, críticos con daño doble (y rasgos _deadly_/_fatal_), pruebas y salvaciones contra una CD.
-- Combate guiado: el GM prepara el encuentro con una lista de pasos, cada jugador tira su iniciativa y **termina su propio turno**, y todos ven de quién es el turno y quién va después.
-- Panel del GM: mesa en directo, enemigos ocultos y estado general visible para la mesa, registro de eventos, notas privadas y dados compartidos o secretos.
+- **Compendio** con el contenido abierto de PF2e: unas 2.300 criaturas con su ficha completa, 2.000 conjuros, 6.500 dotes, 6.000 objetos, ascendencias, herencias, trasfondos, deidades y acciones, con búsqueda, filtros y enlaces entre entradas. Cualquier dote, conjuro u objeto se añade a una ficha con un toque.
+- **Fichas** completas con valores derivados calculados (CA, salvaciones, golpes, habilidades, impedimenta…), condiciones que aplican sus penalizadores, y dotes, conjuros y equipo elegidos de la lista con su descripción a mano.
+- **Asistente de creación**: 54 ascendencias (tanuki incluido), herencias versátiles, opciones de clase, dotes, equipo inicial con las 15 po y **modo libre**.
+- **Nivel y experiencia** con barra (1000 PX por nivel, como en PF2e). En una partida solo el máster da PX y sube niveles; el jugador completa después las elecciones de cada nivel.
+- **Cuaderno del máster** con pestañas (PNJ, tramas, misiones, enemigos, lugares, objetos y las que cree), enlaces al bestiario y entradas que puede compartir con los jugadores. El máster puede editar cualquier ficha de su mesa.
+- Dados opcionales para tiradas sueltas, compartidas con la mesa o secretas.
 - ES/EN, tema oscuro por defecto (claro opcional), iOS, Android y web.
 
 Stack: Expo SDK 58 · React Native 0.88 · TypeScript estricto · expo-router · Supabase (Auth, Postgres + RLS, Realtime) · TanStack Query · Zustand · Zod · i18next · Reanimated 4.
@@ -111,10 +111,10 @@ scripts/          tests de BD, generación de tipos y assets, chequeo i18n
 
 Clases y condiciones viven en `src/rules/data/*.ts` (solo identificadores y números); sus nombres y descripciones están en `src/i18n/locales/{es,en}.json` bajo `rules.*`. Para añadir una clase: entrada en `classes.ts` + textos en ambos idiomas; `pnpm check:i18n` avisa si falta alguno.
 
-Ascendencias, herencias, trasfondos, dotes, opciones de clase y equipo se **generan** desde los datos del sistema PF2e de Foundry VTT con `scripts/import-pf2e.mjs` (instrucciones dentro del script) y se guardan en `src/rules/data/pf2e/*.json`. Para actualizarlos tras un libro nuevo, vuelve a ejecutar el script. Los nombres salen en inglés; si existe una traducción en `rules.ancestries.<id>.name`, `rules.heritages.<id>`, `rules.backgrounds.<id>` u `rules.options.<id>`, se usa esa.
+Las tablas pequeñas que usa el asistente (ascendencias, herencias, trasfondos, opciones de clase) se generan con `scripts/import-pf2e.mjs` en `src/rules/data/pf2e/*.json`. El **compendio** (bestiario, conjuros, dotes, objetos, deidades, acciones…) se genera con `scripts/build-compendium.mjs` en `public/pf2e-data/v1/` (≈26 MB en ficheros estáticos que se publican con la web). Los dos scripts leen una copia de los datos abiertos del sistema PF2e de Foundry VTT; las instrucciones están al principio de cada script. Para incorporar un libro nuevo, actualiza esa copia y vuelve a ejecutarlos.
 
 ## Licencia y créditos
 
 Pathfinder es marca de Paizo Inc.; Ricota no está afiliada a Paizo. Las descripciones de condiciones son redacción propia y enlazan a [Archives of Nethys](https://2e.aonprd.com/) para el texto completo.
 
-Las mecánicas de juego del catálogo (nombres, números, rasgos y requisitos) proceden de material publicado por Paizo bajo la [ORC License](https://paizo.com/orclicense) y la Open Game License 1.0a, a través de los datos abiertos del [sistema PF2e para Foundry VTT](https://github.com/foundryvtt/pf2e). Ricota no reproduce el texto de reglas: cada dote u objeto enlaza a Archives of Nethys.
+El contenido del compendio (mecánicas y texto de reglas) procede de material publicado por Paizo bajo la [ORC License](https://paizo.com/orclicense) y la [Open Game License 1.0a](https://opengamingfoundation.org/ogl.html), a través de los datos abiertos del [sistema PF2e para Foundry VTT](https://github.com/foundryvtt/pf2e). Solo se incluyen entradas publicadas bajo esas licencias, cada una indica su libro de origen y `public/pf2e-data/v1/NOTICE.txt` recoge el aviso de atribución. Si publicas Ricota fuera de tu grupo, añade también el texto completo de la OGL 1.0a con su sección 15.
