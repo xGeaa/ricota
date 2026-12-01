@@ -1,13 +1,12 @@
 import type { TFunction } from 'i18next';
-import * as WebBrowser from 'expo-web-browser';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { Card, Chip, EmptyState, IconButton, Text } from '@/components/ui';
+import { InlineEntry } from '@/components/compendium/InlineEntry';
 import { useEquipmentCatalog } from '@/features/catalog/api';
 import {
-  aonSearchUrl,
   formatPrice,
   type CatalogArmor,
   type CatalogGear,
@@ -26,10 +25,12 @@ interface EquipmentPickerProps {
   onAdd: (kind: EquipmentKind, item: CatalogItem) => void;
   /** Money left in copper pieces; items above it are marked. Null = no budget. */
   budgetLeft?: number | null;
+  /** Hide items above this level (starting gear). */
+  maxLevel?: number;
 }
 
 /** Searchable list of base weapons, armor, shields and gear. */
-export function EquipmentPicker({ onAdd, budgetLeft = null }: EquipmentPickerProps) {
+export function EquipmentPicker({ onAdd, budgetLeft = null, maxLevel }: EquipmentPickerProps) {
   const { t } = useTranslation();
   const { spacing } = useTheme();
   const catalog = useEquipmentCatalog();
@@ -40,6 +41,7 @@ export function EquipmentPicker({ onAdd, budgetLeft = null }: EquipmentPickerPro
   const filtered = useMemo(() => {
     const list = (catalog.data?.[kind] ?? []) as readonly CatalogItem[];
     return list.filter((item) => {
+      if (maxLevel !== undefined && item.level > maxLevel) return false;
       if (!passesRarity(rarity, item.rarity)) return false;
       if (!query) return true;
       const extra =
@@ -50,7 +52,7 @@ export function EquipmentPicker({ onAdd, budgetLeft = null }: EquipmentPickerPro
             : '';
       return matches(query, item.name, extra);
     });
-  }, [catalog.data, kind, rarity, query]);
+  }, [catalog.data, kind, rarity, query, maxLevel]);
   const { visible, more, reset } = usePaged(filtered, 25);
 
   return (
@@ -176,6 +178,7 @@ function ItemRow({
   const { t } = useTranslation();
   const { spacing } = useTheme();
   const price = usePriceLabel();
+  const [open, setOpen] = useState(false);
   const traits =
     kind === 'weapons'
       ? (item as CatalogWeapon).traits
@@ -206,9 +209,9 @@ function ItemRow({
           </View>
         </View>
         <IconButton
-          icon="book-open-variant"
           label={t('catalog.readRules', { name: item.name })}
-          onPress={() => void WebBrowser.openBrowserAsync(aonSearchUrl(item.name))}
+          icon={open ? 'book-open-variant' : 'book-outline'}
+          onPress={() => setOpen((o) => !o)}
         />
         <IconButton
           icon="plus"
@@ -217,6 +220,7 @@ function ItemRow({
           onPress={onAdd}
         />
       </View>
+      {open ? <InlineEntry kind="items" id={item.id} /> : null}
     </Card>
   );
 }

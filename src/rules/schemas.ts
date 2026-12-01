@@ -104,6 +104,8 @@ export const inventoryItemSchema = z.object({
   weapon: weaponSchema.optional(),
   armor: armorSchema.optional(),
   shield: shieldSchema.optional(),
+  /** Compendium id when added from the list. */
+  ref: z.string().max(80).optional(),
 });
 export const inventorySchema = z.array(inventoryItemSchema).max(300);
 
@@ -115,7 +117,7 @@ export const featSchema = z.object({
   level: z.number().int().min(1).max(20),
   notes: shortText(1000).default(''),
   /** Catalogue id when picked from the feat list. */
-  ref: z.string().max(40).optional(),
+  ref: z.string().max(80).optional(),
 });
 export const featsSchema = z.array(featSchema).max(120);
 
@@ -138,6 +140,8 @@ export const spellSchema = z.object({
   actions: z.enum(['1', '2', '3', 'reaction', 'free', '1-3', 'long']).default('2'),
   prepared: z.boolean().default(false),
   notes: shortText(1000).default(''),
+  /** Compendium id when picked from the list. */
+  ref: z.string().max(80).optional(),
 });
 export const spellsSchema = z.array(spellSchema).max(200);
 
@@ -166,6 +170,8 @@ export const detailsSchema = z.object({
   options: z.record(z.string().max(40), z.string().max(40)).optional(),
   /** Created in free mode: the wizard did not enforce the rules. */
   freeMode: z.boolean().optional(),
+  /** Highest level whose level-up choices are done (the GM may raise the level first). */
+  choicesLevel: z.number().int().min(1).max(20).optional(),
 });
 
 export type InventoryItem = z.infer<typeof inventoryItemSchema>;

@@ -4,7 +4,8 @@
     "characters": "Personajes",
     "campaigns": "Partidas",
     "dice": "Dados",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "compendium": "Compendio"
   },
   "common": {
     "add": "Añadir",
@@ -94,7 +95,8 @@
     "combatant_not_found": "Ese combatiente ya no está.",
     "no_combatants": "Añade combatientes primero.",
     "invite_code_exhausted": "No se pudo generar un código. Reinténtalo.",
-    "not_your_turn": "No es tu turno."
+    "not_your_turn": "No es tu turno.",
+    "gm_only_progress": "El nivel y la experiencia los controla el máster de tu partida."
   },
   "auth": {
     "signInTitle": "Bienvenido de nuevo",
@@ -634,7 +636,8 @@
     "review": "Así queda tu personaje",
     "reviewHint": "Los PG ganados se suman a tus PG actuales.",
     "apply": "Confirmar nivel {{level}}",
-    "done": "{{name}} ya es nivel {{level}}"
+    "done": "{{name}} ya es nivel {{level}}",
+    "completeCta": "Completar nivel {{level}}"
   },
   "gm": {
     "tabs": {
@@ -645,7 +648,9 @@
       "log": "Registro",
       "notes": "Notas",
       "settings": "Gestión",
-      "info": "Partida"
+      "info": "Partida",
+      "notebook": "Cuaderno",
+      "sharedNotes": "Notas"
     },
     "cardA11y": "{{name}}: {{hp}} de {{max}} PG, CA {{ac}}",
     "openSheet": "Abre la ficha completa",
@@ -1639,7 +1644,9 @@
       "small": "Pequeño",
       "medium": "Mediano",
       "tiny": "Diminuto",
-      "large": "Grande"
+      "large": "Grande",
+      "huge": "Enorme",
+      "gargantuan": "Gargantuesco"
     },
     "rarity": {
       "common": "Común",
@@ -1799,5 +1806,156 @@
     "payHint": "Descuenta el precio de las monedas.",
     "added": "«{{name}}» añadido",
     "notEnoughMoney": "No hay dinero suficiente"
+  },
+  "compendium": {
+    "title": "Compendio",
+    "subtitle": "Bestiario, conjuros, dotes, equipo y más. El contenido está en inglés, como en los libros.",
+    "searchAll": "Buscar en todo",
+    "searchPlaceholder": "Nombre o rasgo: goblin, fireball, fire…",
+    "seeAll": "Ver todos",
+    "kinds": {
+      "creatures": "Bestiario",
+      "spells": "Conjuros",
+      "feats": "Dotes",
+      "items": "Equipo",
+      "ancestries": "Ascendencias",
+      "heritages": "Herencias",
+      "backgrounds": "Trasfondos",
+      "deities": "Deidades",
+      "actions": "Acciones"
+    },
+    "kindHints": {
+      "creatures": "Monstruos y PNJ con su ficha completa",
+      "spells": "Todos los conjuros por rango y tradición",
+      "feats": "De ascendencia, clase, habilidad y arquetipo",
+      "items": "Armas, armaduras, objetos mágicos…",
+      "ancestries": "Pueblos jugables",
+      "heritages": "Incluye las versátiles",
+      "backgrounds": "Orígenes del personaje",
+      "deities": "Dioses y filosofías",
+      "actions": "Acciones básicas y de habilidad"
+    },
+    "placeholders": {
+      "creatures": "Goblin, dragón, no muerto…",
+      "spells": "Fireball, heal, fuego…",
+      "feats": "Power Attack, shield…",
+      "items": "Longsword, potion, cloak…",
+      "ancestries": "Tanuki, elf…",
+      "heritages": "Changeling, rock dwarf…",
+      "backgrounds": "Acolyte, criminal…",
+      "deities": "Iomedae, Desna…",
+      "actions": "Strike, Seek, Demoralize…"
+    },
+    "credits": "Contenido de Paizo publicado bajo la ORC License y la OGL 1.0a, vía los datos abiertos del sistema PF2e de Foundry VTT.",
+    "creatureLevel": "Criatura {{level}}",
+    "cantripRank": "Truco {{rank}}",
+    "focusRank": "Foco {{rank}}",
+    "ritualRank": "Ritual {{rank}}",
+    "spellRank": "Conjuro {{rank}}",
+    "featLevel": "Dote {{level}} · {{type}}",
+    "itemLevel": "Objeto {{level}} · {{type}}",
+    "featTypes": {
+      "ancestry": "ascendencia",
+      "class": "clase",
+      "skill": "habilidad",
+      "general": "general",
+      "archetype": "arquetipo",
+      "other": "otras",
+      "bonus": "adicional",
+      "classfeature": "rasgo de clase",
+      "ancestryfeature": "rasgo de ascendencia",
+      "pfsboon": "bendición PFS",
+      "deityboon": "don divino",
+      "curse": "maldición",
+      "calling": "llamada"
+    },
+    "itemTypes": {
+      "weapon": "arma",
+      "armor": "armadura",
+      "shield": "escudo",
+      "consumable": "consumible",
+      "equipment": "equipo",
+      "other": "otros",
+      "treasure": "tesoro",
+      "backpack": "contenedor",
+      "kit": "kit",
+      "ammo": "munición"
+    },
+    "rank": {
+      "cantrip": "Trucos",
+      "focus": "Foco"
+    },
+    "minLevel": "Nivel mínimo",
+    "maxLevel": "Nivel máximo",
+    "loadFailed": "No se pudo cargar el compendio. Revisa la conexión.",
+    "notFound": "Esta entrada ya no existe",
+    "addToCharacter": "Añadir a un personaje",
+    "addToNotebook": "Añadir al cuaderno",
+    "pickCampaign": "¿A qué cuaderno?",
+    "pickCharacter": "¿A qué personaje?",
+    "added": "«{{name}}» añadido a {{to}}",
+    "showRules": "Leer descripción",
+    "hideRules": "Ocultar descripción"
+  },
+  "notebook": {
+    "defaultTabs": {
+      "npcs": "PNJ",
+      "plots": "Tramas",
+      "quests": "Misiones",
+      "enemies": "Enemigos",
+      "places": "Lugares",
+      "items": "Objetos"
+    },
+    "nothingShared": "El máster aún no ha compartido notas",
+    "nothingSharedHint": "Aquí verás las misiones, PNJ o pistas que el máster decida enseñaros.",
+    "loose": "Notas sueltas",
+    "newTab": "Nueva pestaña",
+    "search": "Buscar en el cuaderno",
+    "searchPlaceholder": "Título o texto…",
+    "newEntry": "Nueva entrada en {{tab}}",
+    "emptyTab": "Esta pestaña está vacía.",
+    "removeTab": "Quitar esta pestaña",
+    "shared": "Compartida",
+    "privacy": "Solo tú ves el cuaderno. Las entradas marcadas como compartidas las ven también los jugadores.",
+    "openInCompendium": "Abrir {{name}} en el compendio",
+    "tabName": "Nombre de la pestaña",
+    "tabNamePlaceholder": "Facciones, Dioses, Pistas…",
+    "untitled": "Sin título",
+    "editEntry": "Editar entrada",
+    "newEntryTitle": "Nueva entrada",
+    "deleteTitle": "¿Borrar «{{title}}»?",
+    "title": "Título",
+    "body": "Notas",
+    "bodyPlaceholder": "Quién es, qué quiere, qué sabe…",
+    "tab": "Pestaña",
+    "shareToggle": "Compartir con los jugadores",
+    "shareHint": "La verán en su pestaña «Notas». Puedes dejar de compartirla cuando quieras.",
+    "pin": "Fijar arriba",
+    "unlink": "Quitar enlace",
+    "link": "Enlazar con el compendio",
+    "linkSearch": "Buscar en el compendio"
+  },
+  "xp": {
+    "level": "Nivel {{level}}",
+    "max": "Nivel máximo",
+    "progress": "{{xp}} / {{max}} PX",
+    "a11y": "Nivel {{level}}, {{xp}} de {{max}} puntos de experiencia",
+    "awardTitle": "Dar experiencia",
+    "awardHint": "Cada 1000 PX se sube un nivel y lo que sobra se guarda. Sin seleccionar a nadie, va para todo el grupo.",
+    "amount": "PX",
+    "giveSome_one": "Dar a 1",
+    "giveSome_other": "Dar a {{count}}",
+    "giveAll": "Dar a todos",
+    "awarded_one": "+{{amount}} PX",
+    "awarded_other": "+{{amount}} PX para {{count}} personajes",
+    "awardedLevelUp": "+{{amount}} PX. ¡Suben de nivel: {{names}}!",
+    "title": "Experiencia",
+    "rule": "PF2e: 1000 PX por nivel; lo que sobra pasa al siguiente.",
+    "apply": "Aplicar",
+    "direct": "O ajústalo a mano",
+    "experience": "Experiencia",
+    "levelUpToast": "¡{{name}} sube a nivel {{level}}!",
+    "edit": "Editar nivel y experiencia",
+    "gmControls": "El máster controla tu nivel y tu experiencia."
   }
 }

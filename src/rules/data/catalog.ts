@@ -5,9 +5,13 @@
  */
 import type { InventoryItem } from '../schemas';
 import type { Rarity, WeaponCategory } from '../types';
-import { importEquipment, importFeats } from './catalogSources';
+import { loadIndex } from '@/features/compendium/api';
+import type { FeatRow, ItemRow } from '@/features/compendium/types';
 
-export type FeatType = 'ancestry' | 'class' | 'skill' | 'general';
+import { ANCESTRIES, VERSATILE_HERITAGES } from './ancestries';
+import { CLASSES } from './classes';
+
+export type FeatType = 'ancestry' | 'class' | 'skill' | 'general' | 'archetype';
 export type ActionCost = '1' | '2' | '3' | 'reaction' | 'free' | null;
 
 export interface CatalogFeat {
@@ -25,6 +29,7 @@ export interface CatalogFeat {
 
 export interface CatalogWeapon {
   id: string;
+  level: number;
   name: string;
   category: WeaponCategory;
   group: string;
@@ -41,6 +46,7 @@ export interface CatalogWeapon {
 
 export interface CatalogArmor {
   id: string;
+  level: number;
   name: string;
   category: 'light' | 'medium' | 'heavy';
   ac: number;
@@ -58,6 +64,7 @@ export interface CatalogArmor {
 
 export interface CatalogShield {
   id: string;
+  level: number;
   name: string;
   ac: number;
   hardness: number;
@@ -91,13 +98,101 @@ export type CatalogItem = CatalogWeapon | CatalogArmor | CatalogShield | Catalog
 let feats: Promise<readonly CatalogFeat[]> | null = null;
 let equipment: Promise<EquipmentCatalog> | null = null;
 
+const OWNERS = new Set<string>([
+  ...ANCESTRIES.map((a) => a.id),
+  ...VERSATILE_HERITAGES.map((h) => h.id),
+  ...CLASSES.map((c) => c.id),
+]);
+const ACTION_COSTS = new Set(['1', '2', '3', 'reaction', 'free']);
+
+export function featFromRow(row: FeatRow): CatalogFeat | null {
+  const traits = row.t ?? [];
+  const type: FeatType | null =
+    row.ty === 'class' && traits.includes('archetype')
+      ? 'archetype'
+      : row.ty === 'ancestry' || row.ty === 'class' || row.ty === 'skill' || row.ty === 'general'
+        ? row.ty
+        : null;
+  if (!type) return null;
+  const owners = type === 'ancestry' || type === 'class' ? traits.filter((t) => OWNERS.has(t)) : [];
+  return {
+    id: row.id,
+    name: row.n,
+    level: row.l,
+    type,
+    owners,
+    traits: traits.filter((t) => !owners.includes(t)),
+    actions: row.a && ACTION_COSTS.has(row.a) ? (row.a as ActionCost) : null,
+    prereqs: row.pr ?? [],
+    rarity: row.r ?? 'common',
+  };
+}
+
+/** Feats from the compendium, shaped for the pickers. */
 export function loadFeats(): Promise<readonly CatalogFeat[]> {
-  feats ??= importFeats().then((m) => (m.default ?? m) as unknown as readonly CatalogFeat[]);
+  feats ??= loadIndex('feats').then((rows) => rows.flatMap((r) => featFromRow(r) ?? []));
+  feats.catch(() => (feats = null));
   return feats;
 }
 
+const DIES = new Set([4, 6, 8, 10, 12]);
+const WEAPON_CATEGORIES = new Set(['unarmed', 'simple', 'martial', 'advanced']);
+
+export function equipmentFromRows(rows: readonly ItemRow[]): EquipmentCatalog {
+  const weapons: CatalogWeapon[] = [];
+  const armor: CatalogArmor[] = [];
+  const shields: CatalogShield[] = [];
+  const gear: CatalogGear[] = [];
+  for (const r of rows) {
+    const common = {
+      id: r.id,
+      name: r.n,
+      level: r.l,
+      price: r.p ?? 0,
+      bulk: r.b ?? 0,
+      rarity: r.r ?? 'common',
+    };
+    if (r.ty === 'weapon' && r.w) {
+      const die = r.w.die ?? 0;
+      const type = r.w.dt;
+      if (!DIES.has(die) || (type !== 'B' && type !== 'P' && type !== 'S') || !WEAPON_CATEGORIES.has(r.w.c))
+        continue;
+      weapons.push({
+        ...common,
+        category: r.w.c as WeaponCategory,
+        group: r.w.g ?? '',
+        die: die as CatalogWeapon['die'],
+        type,
+        traits: r.t ?? [],
+        range: r.w.rg ?? null,
+        hands: r.w.h === 2 ? 2 : 1,
+      });
+    } else if (r.ty === 'armor' && r.ar) {
+      if (r.ar.c !== 'light' && r.ar.c !== 'medium' && r.ar.c !== 'heavy') continue;
+      armor.push({
+        ...common,
+        category: r.ar.c,
+        ac: r.ar.ac,
+        dexCap: r.ar.dx ?? null,
+        checkPenalty: r.ar.cp ?? 0,
+        speedPenalty: r.ar.sp ?? 0,
+        strength: r.ar.st ?? null,
+        group: r.ar.g ?? '',
+        traits: r.t ?? [],
+      });
+    } else if (r.ty === 'shield' && r.sh) {
+      shields.push({ ...common, ac: r.sh.ac, hardness: r.sh.hd, hp: r.sh.hp, speedPenalty: r.sh.sp ?? 0 });
+    } else if (r.ty !== 'weapon' && r.ty !== 'armor' && r.ty !== 'shield') {
+      gear.push({ ...common, kind: r.ty === 'consumable' || r.ty === 'ammo' ? 'consumable' : 'gear' });
+    }
+  }
+  return { weapons, armor, shields, gear };
+}
+
+/** Every item in the compendium, split the way the inventory needs it. */
 export function loadEquipment(): Promise<EquipmentCatalog> {
-  equipment ??= importEquipment().then((m) => (m.default ?? m) as unknown as EquipmentCatalog);
+  equipment ??= loadIndex('items').then(equipmentFromRows);
+  equipment.catch(() => (equipment = null));
   return equipment;
 }
 
@@ -119,6 +214,7 @@ export function inventoryFromCatalog(
 ): InventoryItem {
   const base = {
     id,
+    ref: item.id,
     name: item.name.slice(0, 60),
     quantity,
     bulk: item.bulk,

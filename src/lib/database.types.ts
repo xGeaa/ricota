@@ -455,21 +455,71 @@ export type Database = {
           },
         ]
       }
+      gm_entries: {
+        Row: {
+          id: string
+          campaign_id: string
+          tab: string
+          title: string
+          body: string
+          ref: Json | null
+          shared: boolean
+          pinned: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          campaign_id: string
+          tab: string
+          title: string
+          body?: string
+          ref?: Json | null
+          shared?: boolean
+          pinned?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          campaign_id?: string
+          tab?: string
+          title?: string
+          body?: string
+          ref?: Json | null
+          shared?: boolean
+          pinned?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gm_entries_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       gm_notes: {
         Row: {
           campaign_id: string
           body: string
           updated_at: string
+          tabs: string[]
         }
         Insert: {
           campaign_id: string
           body?: string
           updated_at?: string
+          tabs?: string[]
         }
         Update: {
           campaign_id?: string
           body?: string
           updated_at?: string
+          tabs?: string[]
         }
         Relationships: [
           {
@@ -599,6 +649,19 @@ export type Database = {
           p_delta: number
         }
         Returns: Database["public"]["Tables"]["npc_secrets"]["Row"]
+      }
+      award_xp: {
+        Args: {
+          p_campaign_id: string
+          p_amount: number
+          p_character_ids?: string[]
+        }
+        Returns: {
+          character_id: string
+          name: string
+          level: number
+          experience: number
+        }[]
       }
       begin_combat: {
         Args: {

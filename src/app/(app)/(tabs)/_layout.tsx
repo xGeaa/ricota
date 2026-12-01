@@ -8,7 +8,12 @@ import { useTheme } from '@/theme/ThemeProvider';
 const TABS: { name: string; icon: IconName; activeIcon: IconName; label: string }[] = [
   { name: 'index', icon: 'account-group-outline', activeIcon: 'account-group', label: 'nav.characters' },
   { name: 'campaigns', icon: 'castle', activeIcon: 'castle', label: 'nav.campaigns' },
-  { name: 'dice', icon: 'dice-d20-outline', activeIcon: 'dice-d20', label: 'nav.dice' },
+  {
+    name: 'compendium',
+    icon: 'book-open-page-variant-outline',
+    activeIcon: 'book-open-page-variant',
+    label: 'nav.compendium',
+  },
   { name: 'settings', icon: 'cog-outline', activeIcon: 'cog', label: 'nav.settings' },
 ];
 

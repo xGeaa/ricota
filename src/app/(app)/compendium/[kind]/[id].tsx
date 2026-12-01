@@ -1,0 +1,175 @@
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+
+import { EntryView } from '@/components/compendium/EntryView';
+import { BottomSheet, Button, Card, EmptyState, Icon, Screen, Text } from '@/components/ui';
+import { useMyCampaigns } from '@/features/campaigns/api';
+import { useMyCharacters } from '@/features/characters/api';
+import { ADDABLE_TO_SHEET, useAddToCharacter } from '@/features/compendium/addTo';
+import { useCompendiumEntry } from '@/features/compendium/api';
+import { isCompendiumKind, type CompendiumKind } from '@/features/compendium/types';
+import { useAddToNotebook } from '@/features/notebook/api';
+import { useRuleNames } from '@/i18n/names';
+import { toast } from '@/stores/feedback';
+import { useTheme } from '@/theme/ThemeProvider';
+
+/** Notebook tab each kind lands in when the GM saves it. */
+const NOTEBOOK_TAB: Partial<Record<CompendiumKind, string>> = {
+  creatures: 'enemies',
+  items: 'items',
+  deities: 'npcs',
+};
+
+export default function CompendiumEntryScreen() {
+  const params = useLocalSearchParams<{ kind: string; id: string }>();
+  const kind: CompendiumKind = isCompendiumKind(params.kind) ? params.kind : 'creatures';
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { spacing } = useTheme();
+  const names = useRuleNames();
+  const entry = useCompendiumEntry(kind, params.id);
+  const characters = useMyCharacters();
+  const campaigns = useMyCampaigns();
+  const addToCharacter = useAddToCharacter();
+  const addToNotebook = useAddToNotebook();
+  const [picking, setPicking] = useState<'character' | 'notebook' | null>(null);
+
+  const gmCampaigns = (campaigns.data ?? []).filter((c) => c.role === 'gm');
+  const canAddToSheet = ADDABLE_TO_SHEET.includes(kind) && (characters.data?.length ?? 0) > 0;
+  const canAddToNotebook = !!NOTEBOOK_TAB[kind] && gmCampaigns.length > 0;
+  const openLink = (k: CompendiumKind, id: string) =>
+    router.push({ pathname: '/compendium/[kind]/[id]', params: { kind: k, id } });
+
+  if (entry.isPending) {
+    return (
+      <Screen>
+        <ActivityIndicator accessibilityLabel={t('common.loading')} />
+      </Screen>
+    );
+  }
+  if (entry.isError || !entry.data) {
+    return (
+      <Screen>
+        <EmptyState
+          tone="danger"
+          icon={entry.isError ? 'cloud-alert' : 'book-remove-outline'}
+          title={entry.isError ? t('compendium.loadFailed') : t('compendium.notFound')}
+          action={{ label: t('common.back'), icon: 'arrow-left', onPress: () => router.back() }}
+        />
+      </Screen>
+    );
+  }
+  const data = entry.data;
+
+  return (
+    <Screen>
+      <Stack.Screen options={{ title: data.n }} />
+      {canAddToSheet || canAddToNotebook ? (
+        <View style={[styles.row, { gap: spacing.sm }]}>
+          {canAddToSheet ? (
+            <Button
+              icon="account-plus-outline"
+              label={t('compendium.addToCharacter')}
+              onPress={() => setPicking('character')}
+              style={styles.grow}
+              testID="add-to-character"
+            />
+          ) : null}
+          {canAddToNotebook ? (
+            <Button
+              variant="secondary"
+              icon="notebook-plus-outline"
+              label={t('compendium.addToNotebook')}
+              onPress={() => setPicking('notebook')}
+              style={styles.grow}
+            />
+          ) : null}
+        </View>
+      ) : null}
+
+      <EntryView kind={kind} entry={data} onLink={openLink} />
+
+      <BottomSheet
+        visible={picking !== null}
+        onClose={() => setPicking(null)}
+        title={picking === 'notebook' ? t('compendium.pickCampaign') : t('compendium.pickCharacter')}
+        subtitle={data.n}>
+        <View style={{ gap: spacing.sm }}>
+          {picking === 'character'
+            ? (characters.data ?? []).map((c) => (
+                <Card
+                  key={c.id}
+                  padding={spacing.md}
+                  onPress={() =>
+                    addToCharacter.mutate(
+                      { kind, row: data, character: c },
+                      {
+                        onSuccess: () => {
+                          setPicking(null);
+                          toast(t('compendium.added', { name: data.n, to: c.name }), {
+                            tone: 'success',
+                            icon: 'check',
+                          });
+                        },
+                        onError: () => toast(t('errors.saveFailed'), { tone: 'danger' }),
+                      },
+                    )
+                  }>
+                  <View style={[styles.row, { gap: spacing.sm }]}>
+                    <Icon name="account-circle-outline" color="accentStrong" />
+                    <View style={styles.grow}>
+                      <Text variant="bodyStrong">{c.name}</Text>
+                      <Text variant="caption" color="textMuted">
+                        {[
+                          names.ancestry(c.ancestry_id),
+                          t(`rules.classes.${c.class_id}.name`),
+                          t('common.levelShort', { level: c.level }),
+                        ].join(' · ')}
+                      </Text>
+                    </View>
+                  </View>
+                </Card>
+              ))
+            : gmCampaigns.map((c) => (
+                <Card
+                  key={c.id}
+                  padding={spacing.md}
+                  onPress={() =>
+                    addToNotebook.mutate(
+                      {
+                        campaignId: c.id,
+                        tab: NOTEBOOK_TAB[kind] ?? 'plots',
+                        ref: { kind, id: data.id, name: data.n },
+                      },
+                      {
+                        onSuccess: () => {
+                          setPicking(null);
+                          toast(t('compendium.added', { name: data.n, to: c.name }), {
+                            tone: 'success',
+                            icon: 'notebook-check-outline',
+                          });
+                        },
+                        onError: () => toast(t('errors.saveFailed'), { tone: 'danger' }),
+                      },
+                    )
+                  }>
+                  <View style={[styles.row, { gap: spacing.sm }]}>
+                    <Icon name="castle" color="accentStrong" />
+                    <Text variant="bodyStrong" style={styles.grow}>
+                      {c.name}
+                    </Text>
+                  </View>
+                </Card>
+              ))}
+        </View>
+      </BottomSheet>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
+  grow: { flex: 1 },
+});

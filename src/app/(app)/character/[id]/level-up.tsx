@@ -165,8 +165,16 @@ function LevelUpFlow({ character }: { character: Character }) {
   const still = useMotionReduced();
   const update = useUpdateCharacter(character.id);
   const state = useCharacterState(character.id);
-  const level = character.level + 1;
-  const before = useMemo(() => computeSheet(character), [character]);
+  // When the GM already raised the level (XP), the player completes the
+  // choices of each pending level one at a time without changing the level.
+  const choicesDone = character.details.choicesLevel ?? character.level;
+  const pending = choicesDone < character.level;
+  const level = pending ? choicesDone + 1 : character.level + 1;
+  const base = useMemo(
+    () => (pending ? { ...character, level: level - 1 } : character),
+    [character, pending, level],
+  );
+  const before = useMemo(() => computeSheet(base), [base]);
   const classData = before.classData;
   const plan = useMemo(() => (classData ? planLevelUp(classData, level) : null), [classData, level]);
 
@@ -191,14 +199,14 @@ function LevelUpFlow({ character }: { character: Character }) {
     const skillRanks = { ...character.skillRanks };
     if (skill) skillRanks[skill] = Math.min(4, (skillRanks[skill] ?? 0) + 1) as Rank;
     return {
-      ...character,
+      ...base,
       level,
       boosts: boosts.length
         ? { ...character.boosts, levels: { ...character.boosts.levels, [String(level)]: boosts } }
         : character.boosts,
       skillRanks,
     };
-  }, [character, level, boosts, skill]);
+  }, [character, base, level, boosts, skill]);
   const after = useMemo(() => computeSheet(next), [next]);
   const hpGain = after.hp.max - before.hp.max;
 
@@ -244,7 +252,8 @@ function LevelUpFlow({ character }: { character: Character }) {
 
     update.mutate(
       {
-        level,
+        ...(pending ? {} : { level }),
+        details: toJson({ ...character.details, choicesLevel: level }),
         ability_boosts: toJson(next.boosts),
         skill_ranks: toJson(next.skillRanks),
         feats: toJson([...character.feats, ...newFeats]),

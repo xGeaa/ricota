@@ -86,7 +86,7 @@
       "^@/(.*)$": "<rootDir>/src/$1"
     },
     "setupFilesAfterEnv": [
-      "<rootDir>/jest.setup.ts"
+      "<rootDir>/jest.setup.js"
     ]
   },
   "packageManager": "pnpm@10.28.0",

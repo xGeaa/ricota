@@ -14,6 +14,7 @@ import {
   SkeletonCard,
   Tabs,
   Text,
+  PressableScale,
   useMotionReduced,
   type TabItem,
 } from '@/components/ui';
@@ -44,6 +45,8 @@ import { SkillsTab } from './SkillsTab';
 import { SpellsTab } from './SpellsTab';
 import { StatSheet, type StatTarget } from './StatSheet';
 import { StrikeSheet } from './StrikeSheet';
+import { XpBar } from '@/components/character/XpBar';
+import { XpSheet } from '@/components/character/XpSheet';
 import type { StrikeData } from '@/rules/sheet';
 import { ruleNames } from '@/i18n/names';
 
@@ -74,12 +77,17 @@ export function CharacterSheet({ characterId, campaignId, isGm = false }: Charac
   const [tab, setTab] = useState<TabKey>('combat');
   const [stat, setStat] = useState<StatTarget | null>(null);
   const [strike, setStrike] = useState<{ strike: StrikeData; name: string } | null>(null);
+  const [xpOpen, setXpOpen] = useState(false);
   useCharacterRealtime(characterId);
 
   const isOwner = !!model && model.row.owner_id === userId;
-  const canEditSheet = isOwner;
+  // The GM of the table can edit every sheet seated there.
+  const canEditSheet = isOwner || isGm;
   const canEditState = isOwner || isGm;
   const rollCampaign = campaignId ?? seats.data?.[characterId]?.campaignId;
+  const seated = !!rollCampaign;
+  // Level and XP of a seated character belong to the GM.
+  const canEditProgress = isGm || (isOwner && !seated);
   const wide = width >= breakpoints.tablet;
 
   if (query.isPending) {
@@ -108,6 +116,8 @@ export function CharacterSheet({ characterId, campaignId, isGm = false }: Charac
   }
 
   const { row, sheet } = model;
+  const choicesDone = model.character.details.choicesLevel ?? row.level;
+  const pendingChoices = choicesDone < row.level;
 
   const askDelete = async () => {
     const ok = await confirm({
@@ -161,13 +171,39 @@ export function CharacterSheet({ characterId, campaignId, isGm = false }: Charac
             {t('sheet.gmEditing')}
           </Text>
         ) : null}
-        {canEditSheet && row.level < 20 ? (
+        {canEditSheet && pendingChoices ? (
           <Button
             size="sm"
+            icon="arrow-up-bold-circle-outline"
+            label={t('levelUp.completeCta', { level: choicesDone + 1 })}
+            onPress={() => router.push({ pathname: '/character/[id]/level-up', params: { id: row.id } })}
+            testID="complete-level"
+          />
+        ) : canEditProgress && row.level < 20 ? (
+          <Button
+            size="sm"
+            variant="secondary"
             icon="arrow-up-bold-circle-outline"
             label={t('levelUp.cta', { level: row.level + 1 })}
             onPress={() => router.push({ pathname: '/character/[id]/level-up', params: { id: row.id } })}
           />
+        ) : null}
+      </View>
+      <View style={{ marginTop: spacing.md }}>
+        {canEditProgress ? (
+          <PressableScale
+            onPress={() => setXpOpen(true)}
+            accessibilityRole="button"
+            accessibilityLabel={t('xp.edit')}>
+            <XpBar level={row.level} experience={row.experience} />
+          </PressableScale>
+        ) : (
+          <XpBar level={row.level} experience={row.experience} />
+        )}
+        {seated && isOwner && !isGm ? (
+          <Text variant="caption" color="textSubtle" style={{ marginTop: 4 }}>
+            {t('xp.gmControls')}
+          </Text>
         ) : null}
       </View>
     </Card>
@@ -247,6 +283,13 @@ export function CharacterSheet({ characterId, campaignId, isGm = false }: Charac
         campaignId={rollCampaign}
         characterId={isOwner ? row.id : undefined}
         isGm={isGm}
+      />
+      <XpSheet
+        row={row}
+        visible={xpOpen}
+        onClose={() => setXpOpen(false)}
+        campaignId={isGm ? campaignId : undefined}
+        update={update}
       />
       <StrikeSheet
         key={strike?.strike.itemId ?? 'none'}

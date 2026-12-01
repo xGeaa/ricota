@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Imports PF2e game data from a checkout of the Foundry VTT pf2e system
+ * Imports the small PF2e tables bundled with the app (ancestries, heritages,
+ * backgrounds, class options) from a checkout of the Foundry VTT pf2e system
  * (https://github.com/foundryvtt/pf2e) into compact JSON tables under
  * src/rules/data/pf2e/.
  *
@@ -215,7 +216,7 @@ const backgrounds = uniqueIds(
 write('backgrounds', backgrounds);
 
 // ---------------------------------------------------------------------------
-// Feats (ancestry, class, skill, general) and class options
+// Class options (feats and equipment live in the compendium: build-compendium.mjs)
 // ---------------------------------------------------------------------------
 const ACTIONS = { action: null, reaction: 'reaction', free: 'free', passive: null };
 const actionsOf = (s) => {
@@ -227,36 +228,6 @@ const actionsOf = (s) => {
 const ancestryIds = new Set(ancestries.map((a) => a.id));
 const versatileIds = new Set(heritages.filter((h) => !h.ancestry).map((h) => h.id));
 const featCategories = new Set(['ancestry', 'class', 'skill', 'general']);
-
-const feats = uniqueIds(
-  load('feats').flatMap((doc) => {
-    const s = doc.system;
-    if (!featCategories.has(s.category)) return [];
-    const traits = s.traits?.value ?? [];
-    let owners = [];
-    if (s.category === 'ancestry') {
-      owners = traits.filter((t) => ancestryIds.has(t) || versatileIds.has(t));
-      if (!owners.length) return [];
-    } else if (s.category === 'class') {
-      owners = traits.filter((t) => APP_CLASSES.includes(t));
-      if (!owners.length) return [];
-    }
-    return [
-      {
-        id: slug(doc.name),
-        name: doc.name,
-        level: s.level?.value ?? 1,
-        type: s.category,
-        owners,
-        traits: traits.filter((t) => !owners.includes(t) && t !== s.category),
-        actions: actionsOf(s),
-        prereqs: (s.prerequisites?.value ?? []).map((p) => p.value).filter(Boolean),
-        rarity: rarityOf(s),
-      },
-    ];
-  }),
-).sort((a, b) => a.level - b.level || a.name.localeCompare(b.name));
-write('feats', feats);
 
 const subclasses = uniqueIds(
   load('class-features').flatMap((doc) => {
@@ -291,129 +262,3 @@ const subclasses = uniqueIds(
   }),
 ).sort((a, b) => a.group.localeCompare(b.group) || a.name.localeCompare(b.name));
 write('subclasses', subclasses);
-
-// ---------------------------------------------------------------------------
-// Equipment: base weapons, armor, shields and low-level gear
-// ---------------------------------------------------------------------------
-const priceCp = (s) => {
-  const v = s.price?.value ?? {};
-  return (v.pp ?? 0) * 1000 + (v.gp ?? 0) * 100 + (v.sp ?? 0) * 10 + (v.cp ?? 0);
-};
-const bulkOf = (s) => {
-  const value = s.bulk?.value ?? 0;
-  return value === 0.1 || value === 'L' ? 0.1 : Number(value) || 0;
-};
-const DAMAGE = { bludgeoning: 'B', piercing: 'P', slashing: 'S' };
-// Mundane items only; heavy armor and some advanced weapons are level 1-2.
-const isBase = (s) =>
-  (s.level?.value ?? 0) <= 2 &&
-  !s.runes?.potency &&
-  !s.runes?.striking &&
-  !(s.traits?.value ?? []).some((t) => t === 'magical' || t === 'invested' || t === 'cursed') &&
-  !s.material?.type;
-
-const equipment = load('equipment');
-const weapons = uniqueIds(
-  equipment.flatMap((doc) => {
-    const s = doc.system;
-    if (doc.type !== 'weapon' || !isBase(s)) return [];
-    const die = Number(String(s.damage?.die ?? '').replace('d', ''));
-    const type = DAMAGE[s.damage?.damageType];
-    if (![4, 6, 8, 10, 12].includes(die) || !type) return [];
-    if (!['unarmed', 'simple', 'martial', 'advanced'].includes(s.category)) return [];
-    return [
-      {
-        id: slug(doc.name),
-        name: doc.name,
-        category: s.category,
-        group: s.group ?? '',
-        die,
-        type,
-        traits: s.traits?.value ?? [],
-        range: typeof s.range === 'number' ? s.range : null,
-        hands: String(s.usage?.value ?? '').includes('two-hands') ? 2 : 1,
-        price: priceCp(s),
-        bulk: bulkOf(s),
-        rarity: rarityOf(s),
-      },
-    ];
-  }),
-);
-
-const armor = uniqueIds(
-  equipment.flatMap((doc) => {
-    const s = doc.system;
-    if (doc.type !== 'armor' || !isBase(s)) return [];
-    if (!['light', 'medium', 'heavy'].includes(s.category)) return [];
-    return [
-      {
-        id: slug(doc.name),
-        name: doc.name,
-        category: s.category,
-        ac: s.acBonus ?? 0,
-        dexCap: s.dexCap ?? null,
-        checkPenalty: s.checkPenalty ?? 0,
-        speedPenalty: s.speedPenalty ?? 0,
-        // Remaster lists the Strength modifier; the sheet compares scores.
-        strength: s.strength == null ? null : 10 + 2 * s.strength,
-        group: s.group ?? '',
-        traits: s.traits?.value ?? [],
-        price: priceCp(s),
-        bulk: bulkOf(s),
-        rarity: rarityOf(s),
-      },
-    ];
-  }),
-);
-
-const shields = uniqueIds(
-  equipment.flatMap((doc) => {
-    const s = doc.system;
-    if (doc.type !== 'shield' || !isBase(s)) return [];
-    return [
-      {
-        id: slug(doc.name),
-        name: doc.name,
-        ac: s.acBonus ?? 0,
-        hardness: s.hardness ?? 0,
-        hp: s.hp?.max ?? 0,
-        speedPenalty: s.speedPenalty ?? 0,
-        price: priceCp(s),
-        bulk: bulkOf(s),
-        rarity: rarityOf(s),
-      },
-    ];
-  }),
-);
-
-const gear = uniqueIds(
-  equipment.flatMap((doc) => {
-    const s = doc.system;
-    const level = s.level?.value ?? 0;
-    const traits = s.traits?.value ?? [];
-    if (doc.type === 'consumable') {
-      if (level > 2) return [];
-    } else if (['equipment', 'backpack', 'kit', 'ammo'].includes(doc.type)) {
-      if (level > 0 || traits.includes('magical') || traits.includes('invested')) return [];
-    } else return [];
-    return [
-      {
-        id: slug(doc.name),
-        name: doc.name,
-        kind: doc.type === 'consumable' || doc.type === 'ammo' ? 'consumable' : 'gear',
-        level,
-        price: priceCp(s),
-        bulk: bulkOf(s),
-        rarity: rarityOf(s),
-      },
-    ];
-  }),
-);
-
-const sortByName = (rows) => rows.sort((a, b) => a.name.localeCompare(b.name));
-write('equipment', {
-  weapons: sortByName(weapons),
-  armor: sortByName(armor),
-  shields: sortByName(shields),
-  gear: sortByName(gear),
-});

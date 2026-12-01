@@ -3,8 +3,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { ClassEmblem } from '@/components/character/ClassEmblem';
 import { HpBar } from '@/components/character/HpBar';
-import { Button, Card, Chip, Icon, Text } from '@/components/ui';
-import { useCharacterState } from '@/features/characters/api';
+import { XpBar } from '@/components/character/XpBar';
+import { Card, Chip, Text } from '@/components/ui';
 import { sheetModelOf } from '@/features/characters/useSheet';
 import type { CharacterRow } from '@/rules/character';
 import { formatBonus } from '@/rules/sheet';
@@ -14,18 +14,16 @@ import { useTheme } from '@/theme/ThemeProvider';
 interface PartyCardProps {
   row: CharacterRow;
   playerName?: string;
-  /** GM (or owner) can apply quick HP changes from the card. */
-  editable: boolean;
-  isCurrentTurn?: boolean;
+  /** Kept for callers; the card is read-only (edits happen in the sheet). */
+  editable?: boolean;
   onOpen: () => void;
 }
 
 /** Table overview of one PC: HP, defenses, conditions and key resources. */
-export function PartyCard({ row, playerName, editable, isCurrentTurn, onOpen }: PartyCardProps) {
+export function PartyCard({ row, playerName, onOpen }: PartyCardProps) {
   const { t } = useTranslation();
-  const { spacing, shadows } = useTheme();
+  const { spacing } = useTheme();
   const flashKey = useFlashKey(row.id);
-  const state = useCharacterState(row.id);
   const { sheet } = sheetModelOf(row);
   const max = sheet.hp.max;
   const conditions = sheet.conditions.filter((c) => !c.implied);
@@ -34,8 +32,7 @@ export function PartyCard({ row, playerName, editable, isCurrentTurn, onOpen }: 
     <Card
       onPress={onOpen}
       flashKey={flashKey}
-      tone={row.hp_current === 0 ? 'danger' : isCurrentTurn ? 'accent' : 'default'}
-      style={isCurrentTurn ? shadows.glow : undefined}
+      tone={row.hp_current === 0 ? 'danger' : 'default'}
       accessibilityLabel={t('gm.cardA11y', { name: row.name, hp: row.hp_current, max, ac: sheet.ac.total })}
       accessibilityHint={t('gm.openSheet')}>
       <View style={[styles.row, { gap: spacing.md }]}>
@@ -48,26 +45,11 @@ export function PartyCard({ row, playerName, editable, isCurrentTurn, onOpen }: 
             {[playerName, t(`rules.classes.${row.class_id}.name`)].filter(Boolean).join(' · ')}
           </Text>
         </View>
-        {isCurrentTurn ? <Icon name="sword-cross" color="accentStrong" /> : null}
       </View>
 
       <View style={{ marginTop: spacing.md, gap: spacing.sm }}>
         <HpBar current={row.hp_current} max={max} temp={row.hp_temp} dying={row.dying} />
-        {editable ? (
-          <View style={[styles.row, { gap: spacing.xs }]}>
-            {[-5, -1, 1, 5].map((d) => (
-              <Button
-                key={d}
-                size="sm"
-                variant="secondary"
-                label={d > 0 ? `+${d}` : `−${-d}`}
-                accessibilityLabel={d < 0 ? t('sheet.damageN', { n: -d }) : t('sheet.healN', { n: d })}
-                onPress={() => state.mutate({ op: 'adjustHp', delta: d, maxHp: max })}
-                style={styles.flex}
-              />
-            ))}
-          </View>
-        ) : null}
+        <XpBar level={row.level} experience={row.experience} compact />
         <View style={styles.stats}>
           <Stat label={t('sheet.acShort')} value={String(sheet.ac.total)} />
           <Stat label={t('sheet.fortShort')} value={formatBonus(sheet.saves.fortitude.total)} />

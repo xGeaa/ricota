@@ -17,6 +17,7 @@ import {
   Toggle,
 } from '@/components/ui';
 import { EquipmentPicker } from '@/components/character/catalog/EquipmentPicker';
+import { RulesText } from '@/components/compendium/RulesText';
 import { toJson, type useUpdateCharacter } from '@/features/characters/api';
 import type { SheetModel } from '@/features/characters/useSheet';
 import { newEntryId } from '@/rules/character';
@@ -599,6 +600,7 @@ function ItemEditor({
         multiline
         maxLength={500}
       />
+      {draft.ref ? <RulesText kind="items" id={draft.ref} /> : null}
     </BottomSheet>
   );
 }

@@ -4,7 +4,8 @@
     "characters": "Characters",
     "campaigns": "Campaigns",
     "dice": "Dice",
-    "settings": "Settings"
+    "settings": "Settings",
+    "compendium": "Compendium"
   },
   "common": {
     "add": "Add",
@@ -94,7 +95,8 @@
     "combatant_not_found": "That combatant is gone.",
     "no_combatants": "Add combatants first.",
     "invite_code_exhausted": "Could not generate a code. Try again.",
-    "not_your_turn": "It's not your turn."
+    "not_your_turn": "It's not your turn.",
+    "gm_only_progress": "Your campaign's GM controls level and experience."
   },
   "auth": {
     "signInTitle": "Welcome back",
@@ -634,7 +636,8 @@
     "review": "Your character after leveling",
     "reviewHint": "HP gained are added to your current HP.",
     "apply": "Confirm level {{level}}",
-    "done": "{{name}} is now level {{level}}"
+    "done": "{{name}} is now level {{level}}",
+    "completeCta": "Complete level {{level}}"
   },
   "gm": {
     "tabs": {
@@ -645,7 +648,9 @@
       "log": "Log",
       "notes": "Notes",
       "settings": "Manage",
-      "info": "Campaign"
+      "info": "Campaign",
+      "notebook": "Notebook",
+      "sharedNotes": "Notes"
     },
     "cardA11y": "{{name}}: {{hp}} of {{max}} HP, AC {{ac}}",
     "openSheet": "Opens the full sheet",
@@ -1639,7 +1644,9 @@
       "small": "Small",
       "medium": "Medium",
       "tiny": "Tiny",
-      "large": "Large"
+      "large": "Large",
+      "huge": "Huge",
+      "gargantuan": "Gargantuan"
     },
     "rarity": {
       "common": "Common",
@@ -1799,5 +1806,156 @@
     "payHint": "Deducts the price from the coins.",
     "added": "“{{name}}” added",
     "notEnoughMoney": "Not enough money"
+  },
+  "compendium": {
+    "title": "Compendium",
+    "subtitle": "Bestiary, spells, feats, equipment and more.",
+    "searchAll": "Search everything",
+    "searchPlaceholder": "Name or trait: goblin, fireball, fire…",
+    "seeAll": "See all",
+    "kinds": {
+      "creatures": "Bestiary",
+      "spells": "Spells",
+      "feats": "Feats",
+      "items": "Equipment",
+      "ancestries": "Ancestries",
+      "heritages": "Heritages",
+      "backgrounds": "Backgrounds",
+      "deities": "Deities",
+      "actions": "Actions"
+    },
+    "kindHints": {
+      "creatures": "Monsters and NPCs with full stat blocks",
+      "spells": "Every spell by rank and tradition",
+      "feats": "Ancestry, class, skill and archetype",
+      "items": "Weapons, armor, magic items…",
+      "ancestries": "Playable peoples",
+      "heritages": "Versatile ones included",
+      "backgrounds": "Character origins",
+      "deities": "Gods and philosophies",
+      "actions": "Basic and skill actions"
+    },
+    "placeholders": {
+      "creatures": "Goblin, dragon, undead…",
+      "spells": "Fireball, heal, fire…",
+      "feats": "Power Attack, shield…",
+      "items": "Longsword, potion, cloak…",
+      "ancestries": "Tanuki, elf…",
+      "heritages": "Changeling, rock dwarf…",
+      "backgrounds": "Acolyte, criminal…",
+      "deities": "Iomedae, Desna…",
+      "actions": "Strike, Seek, Demoralize…"
+    },
+    "credits": "Paizo content published under the ORC License and the OGL 1.0a, via the open data of the Foundry VTT PF2e system.",
+    "creatureLevel": "Creature {{level}}",
+    "cantripRank": "Cantrip {{rank}}",
+    "focusRank": "Focus {{rank}}",
+    "ritualRank": "Ritual {{rank}}",
+    "spellRank": "Spell {{rank}}",
+    "featLevel": "Feat {{level}} · {{type}}",
+    "itemLevel": "Item {{level}} · {{type}}",
+    "featTypes": {
+      "ancestry": "ancestry",
+      "class": "class",
+      "skill": "skill",
+      "general": "general",
+      "archetype": "archetype",
+      "other": "other",
+      "bonus": "bonus",
+      "classfeature": "class feature",
+      "ancestryfeature": "ancestry feature",
+      "pfsboon": "PFS boon",
+      "deityboon": "deity boon",
+      "curse": "curse",
+      "calling": "calling"
+    },
+    "itemTypes": {
+      "weapon": "weapon",
+      "armor": "armor",
+      "shield": "shield",
+      "consumable": "consumable",
+      "equipment": "equipment",
+      "other": "other",
+      "treasure": "treasure",
+      "backpack": "container",
+      "kit": "kit",
+      "ammo": "ammunition"
+    },
+    "rank": {
+      "cantrip": "Cantrips",
+      "focus": "Focus"
+    },
+    "minLevel": "Minimum level",
+    "maxLevel": "Maximum level",
+    "loadFailed": "Couldn't load the compendium. Check your connection.",
+    "notFound": "This entry no longer exists",
+    "addToCharacter": "Add to a character",
+    "addToNotebook": "Add to notebook",
+    "pickCampaign": "Which notebook?",
+    "pickCharacter": "Which character?",
+    "added": "“{{name}}” added to {{to}}",
+    "showRules": "Read description",
+    "hideRules": "Hide description"
+  },
+  "notebook": {
+    "defaultTabs": {
+      "npcs": "NPCs",
+      "plots": "Plots",
+      "quests": "Quests",
+      "enemies": "Enemies",
+      "places": "Places",
+      "items": "Items"
+    },
+    "nothingShared": "The GM hasn't shared any notes yet",
+    "nothingSharedHint": "Quests, NPCs or clues the GM chooses to show you will appear here.",
+    "loose": "Loose notes",
+    "newTab": "New tab",
+    "search": "Search the notebook",
+    "searchPlaceholder": "Title or text…",
+    "newEntry": "New entry in {{tab}}",
+    "emptyTab": "This tab is empty.",
+    "removeTab": "Remove this tab",
+    "shared": "Shared",
+    "privacy": "Only you see the notebook. Entries marked as shared are also visible to the players.",
+    "openInCompendium": "Open {{name}} in the compendium",
+    "tabName": "Tab name",
+    "tabNamePlaceholder": "Factions, Gods, Clues…",
+    "untitled": "Untitled",
+    "editEntry": "Edit entry",
+    "newEntryTitle": "New entry",
+    "deleteTitle": "Delete “{{title}}”?",
+    "title": "Title",
+    "body": "Notes",
+    "bodyPlaceholder": "Who they are, what they want, what they know…",
+    "tab": "Tab",
+    "shareToggle": "Share with the players",
+    "shareHint": "They will see it in their “Notes” tab. You can stop sharing any time.",
+    "pin": "Pin to top",
+    "unlink": "Remove link",
+    "link": "Link to the compendium",
+    "linkSearch": "Search the compendium"
+  },
+  "xp": {
+    "level": "Level {{level}}",
+    "max": "Max level",
+    "progress": "{{xp}} / {{max}} XP",
+    "a11y": "Level {{level}}, {{xp}} of {{max}} experience points",
+    "awardTitle": "Award experience",
+    "awardHint": "Every 1000 XP is a level and the rest carries over. With nobody selected, it goes to the whole party.",
+    "amount": "XP",
+    "giveSome_one": "Give to 1",
+    "giveSome_other": "Give to {{count}}",
+    "giveAll": "Give to all",
+    "awarded_one": "+{{amount}} XP",
+    "awarded_other": "+{{amount}} XP for {{count}} characters",
+    "awardedLevelUp": "+{{amount}} XP. Level up: {{names}}!",
+    "title": "Experience",
+    "rule": "PF2e: 1000 XP per level; the rest carries over.",
+    "apply": "Apply",
+    "direct": "Or set it by hand",
+    "experience": "Experience",
+    "levelUpToast": "{{name}} reaches level {{level}}!",
+    "edit": "Edit level and experience",
+    "gmControls": "The GM controls your level and experience."
   }
 }

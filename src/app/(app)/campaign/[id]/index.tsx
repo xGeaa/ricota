@@ -7,16 +7,13 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 import { ConnectionBadge } from '@/components/app/ConnectionBadge';
 import { CampaignSettings, InviteCard, PlayerInfo } from '@/components/campaign/CampaignSettings';
 import { EventLog } from '@/components/campaign/EventLog';
-import { GmNotes } from '@/components/campaign/GmNotes';
+import { Notebook } from '@/components/campaign/Notebook';
 import { PartyCard } from '@/components/campaign/PartyCard';
-import { InitiativeTracker } from '@/components/combat/InitiativeTracker';
+import { XpAward } from '@/components/campaign/XpAward';
 import { DiceRoller } from '@/components/dice/DiceRoller';
 import { fromShared, RollHistory } from '@/components/dice/RollHistory';
 import {
-  Button,
-  Card,
   EmptyState,
-  Icon,
   Screen,
   Section,
   SkeletonCard,
@@ -27,15 +24,13 @@ import {
 } from '@/components/ui';
 import { useUserId } from '@/features/auth/session';
 import { useCampaign, useCampaignMembers } from '@/features/campaigns/api';
-import { useActiveEncounter, useCombatActions, useCombatants } from '@/features/combat/api';
 import { useCampaignRolls } from '@/features/dice/api';
 import { useCampaignRealtime } from '@/features/realtime/useCampaignRealtime';
-import { useTurnAlerts } from '@/features/realtime/useTurnAlerts';
 import { toAppError } from '@/lib/errors';
 import { useTheme } from '@/theme/ThemeProvider';
 import { breakpoints } from '@/theme/tokens';
 
-type TabKey = 'table' | 'initiative' | 'dice' | 'log' | 'notes' | 'settings' | 'info';
+type TabKey = 'table' | 'notes' | 'dice' | 'log' | 'settings' | 'info';
 
 export default function CampaignScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -47,10 +42,7 @@ export default function CampaignScreen() {
   const userId = useUserId();
   const campaign = useCampaign(id);
   const members = useCampaignMembers(id);
-  const encounter = useActiveEncounter(id);
-  const combatants = useCombatants(encounter.data?.id);
   const rolls = useCampaignRolls(id);
-  const combatActions = useCombatActions(id, encounter.data?.id);
   const isGm = !!campaign.data && campaign.data.gm_id === userId;
   const [tab, setTab] = useState<TabKey>('table');
 
@@ -64,7 +56,6 @@ export default function CampaignScreen() {
   );
 
   useCampaignRealtime({ campaignId: id, isGm, characterIds, enabled: campaign.isSuccess });
-  useTurnAlerts(encounter.data, combatants.data, myCharacterIds);
 
   if (campaign.isPending || members.isPending) {
     return (
@@ -97,31 +88,19 @@ export default function CampaignScreen() {
   const data = campaign.data;
   const memberList = members.data ?? [];
   const party = memberList.filter((m) => m.character);
-  const currentCharacter = combatants.data?.find(
-    (c) => c.id === encounter.data?.current_combatant_id,
-  )?.character_id;
-  const myTurnCharacter =
-    !isGm &&
-    encounter.data &&
-    encounter.data.round > 0 &&
-    currentCharacter &&
-    myCharacterIds.includes(currentCharacter)
-      ? currentCharacter
-      : null;
   const columns = width >= breakpoints.wide ? 3 : width >= breakpoints.tablet ? 2 : 1;
 
   const tabs: TabItem<TabKey>[] = isGm
     ? [
         { key: 'table', label: t('gm.tabs.table'), icon: 'view-grid-outline' },
-        { key: 'initiative', label: t('gm.tabs.initiative'), icon: 'sword-cross' },
+        { key: 'notes', label: t('gm.tabs.notebook'), icon: 'notebook-outline' },
         { key: 'dice', label: t('gm.tabs.dice'), icon: 'dice-d20-outline' },
         { key: 'log', label: t('gm.tabs.log'), icon: 'script-text-outline' },
-        { key: 'notes', label: t('gm.tabs.notes'), icon: 'notebook-outline' },
         { key: 'settings', label: t('gm.tabs.settings'), icon: 'cog-outline' },
       ]
     : [
         { key: 'table', label: t('gm.tabs.party'), icon: 'account-group-outline' },
-        { key: 'initiative', label: t('gm.tabs.initiative'), icon: 'sword-cross' },
+        { key: 'notes', label: t('gm.tabs.sharedNotes'), icon: 'notebook-outline' },
         { key: 'dice', label: t('gm.tabs.dice'), icon: 'dice-d20-outline' },
         { key: 'info', label: t('gm.tabs.info'), icon: 'information-outline' },
       ];
@@ -131,6 +110,9 @@ export default function CampaignScreen() {
 
   const tableView = (
     <View style={{ gap: spacing.md }}>
+      {isGm && party.length > 0 ? (
+        <XpAward campaignId={id} party={party.flatMap((m) => (m.character ? [m.character] : []))} />
+      ) : null}
       {party.length === 0 ? (
         isGm ? (
           <>
@@ -153,7 +135,6 @@ export default function CampaignScreen() {
                   row={m.character}
                   playerName={m.profile?.display_name}
                   editable={isGm || m.user_id === userId}
-                  isCurrentTurn={currentCharacter === m.character.id}
                   onOpen={() => (m.character ? openSheet(m.character.id) : undefined)}
                 />
               </View>
@@ -167,14 +148,6 @@ export default function CampaignScreen() {
   const body =
     tab === 'table' ? (
       tableView
-    ) : tab === 'initiative' ? (
-      <InitiativeTracker
-        campaignId={id}
-        encounter={encounter.data}
-        isGm={isGm}
-        myCharacterIds={myCharacterIds}
-        partySize={party.length}
-      />
     ) : tab === 'dice' ? (
       <View style={{ gap: spacing.lg }}>
         <DiceRoller campaignId={id} isGm={isGm} characterId={myCharacterIds[0] ?? null} />
@@ -188,7 +161,7 @@ export default function CampaignScreen() {
     ) : tab === 'log' ? (
       <EventLog campaignId={id} />
     ) : tab === 'notes' ? (
-      <GmNotes campaignId={id} />
+      <Notebook campaignId={id} isGm={isGm} />
     ) : tab === 'settings' ? (
       <CampaignSettings campaign={data} members={memberList} />
     ) : (
@@ -207,16 +180,12 @@ export default function CampaignScreen() {
       refreshing={members.isRefetching}
       onRefresh={() => {
         void members.refetch();
-        void encounter.refetch();
       }}>
       <Stack.Screen options={{ title: data.name }} />
       <View style={[styles.header, { gap: spacing.sm }]}>
         <View style={styles.flex}>
           <Text variant="overline" color="accentStrong" uppercase>
             {isGm ? t('campaigns.role.gm') : t('campaigns.role.player')}
-            {encounter.data
-              ? ` · ${encounter.data.round > 0 ? t('combat.inCombat', { round: encounter.data.round }) : t('combat.preparingShort')}`
-              : ''}
           </Text>
           <Text variant="title" numberOfLines={2} accessibilityRole="header">
             {data.name}
@@ -224,45 +193,6 @@ export default function CampaignScreen() {
         </View>
         <ConnectionBadge />
       </View>
-      {myTurnCharacter ? (
-        <Card tone="accent" padding={spacing.md}>
-          <View style={[styles.header, { gap: spacing.sm, alignItems: 'center' }]}>
-            <Icon name="sword-cross" color="accentStrong" />
-            <Text
-              variant="subheading"
-              color="accentStrong"
-              style={styles.flex}
-              accessibilityLiveRegion="polite">
-              {t('combat.yourTurnBig')}
-            </Text>
-          </View>
-          <View style={[styles.grid, { gap: spacing.sm, marginTop: spacing.sm }]}>
-            <Button
-              size="sm"
-              variant="secondary"
-              icon="card-account-details-outline"
-              label={t('combat.openMySheet')}
-              onPress={() => openSheet(myTurnCharacter)}
-            />
-            {tab !== 'initiative' ? (
-              <Button
-                size="sm"
-                variant="secondary"
-                icon="sword-cross"
-                label={t('combat.seeOrder')}
-                onPress={() => setTab('initiative')}
-              />
-            ) : null}
-            <Button
-              size="sm"
-              icon="check-circle-outline"
-              label={t('combat.endMyTurn')}
-              loading={combatActions.endMyTurn.isPending}
-              onPress={() => combatActions.endMyTurn.mutate(undefined)}
-            />
-          </View>
-        </Card>
-      ) : null}
       <Tabs items={tabs} value={tab} onChange={setTab} scrollable />
       <Animated.View key={tab} entering={still ? undefined : FadeIn.duration(180)}>
         {body}

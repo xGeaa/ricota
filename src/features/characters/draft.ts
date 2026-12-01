@@ -258,7 +258,7 @@ export function draftToInsert(
   const character = draftToCharacter(draft);
   const sheet = computeSheet(character);
   const classData = draftClass(draft) as ClassData;
-  const details: Record<string, unknown> = {};
+  const details: Record<string, unknown> = { choicesLevel: 1 };
   if (draft.deity.trim()) details.deity = draft.deity.trim();
   if (draft.pronouns.trim()) details.pronouns = draft.pronouns.trim();
   if (Object.keys(draft.options).length) details.options = draft.options;

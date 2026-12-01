@@ -14,6 +14,7 @@ import {
   TextField,
 } from '@/components/ui';
 import { FeatPicker } from '@/components/character/catalog/FeatPicker';
+import { RulesText } from '@/components/compendium/RulesText';
 import { toJson, type useUpdateCharacter } from '@/features/characters/api';
 import type { SheetModel } from '@/features/characters/useSheet';
 import { newEntryId } from '@/rules/character';
@@ -345,6 +346,7 @@ function FeatEditor({
         multiline
         maxLength={1000}
       />
+      {draft.ref ? <RulesText kind="feats" id={draft.ref} /> : null}
     </BottomSheet>
   );
 }

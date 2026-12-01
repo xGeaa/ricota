@@ -191,14 +191,6 @@ export function ProfileTab({ model, canEdit, update, onDelete }: ProfileTabProps
                 max={3}
                 pips
               />
-              <Stepper
-                label={t('sheet.experience')}
-                value={character.experience}
-                onChange={(v) => update.mutate({ experience: v })}
-                min={0}
-                max={999}
-                step={10}
-              />
               {optionGroupsFor(character.classId).map((group) => (
                 <View key={group} style={{ gap: 4 }}>
                   <Text variant="label">{t(`rules.optionGroups.${group}`)}</Text>

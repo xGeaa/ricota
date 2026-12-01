@@ -17,13 +17,16 @@ import {
   TextField,
   Toggle,
 } from '@/components/ui';
+import { SpellPicker } from '@/components/character/catalog/SpellPicker';
+import { RulesText } from '@/components/compendium/RulesText';
 import { toJson, type useCharacterState, type useUpdateCharacter } from '@/features/characters/api';
+import { spellToSheet } from '@/features/compendium/addTo';
 import type { SheetModel } from '@/features/characters/useSheet';
 import { newEntryId } from '@/rules/character';
 import type { Spell } from '@/rules/schemas';
 import { formatBonus } from '@/rules/sheet';
 import { maxSpellRank } from '@/rules/spells';
-import { confirm } from '@/stores/feedback';
+import { confirm, toast } from '@/stores/feedback';
 import { useTheme } from '@/theme/ThemeProvider';
 
 import type { StatTarget } from './StatSheet';
@@ -44,6 +47,7 @@ export function SpellsTab({ model, canEdit, update, state, onStat }: SpellsTabPr
   const { sheet, character } = model;
   const sc = sheet.spellcasting;
   const [editing, setEditing] = useState<Spell | null>(null);
+  const [picking, setPicking] = useState(false);
   const slotRanks = Object.entries(sc?.slots ?? {}).map(([r, n]) => [Number(r), n] as const);
   const byRank = new Map<number, Spell[]>();
   for (const spell of character.spells) byRank.set(spell.rank, [...(byRank.get(spell.rank) ?? []), spell]);
@@ -187,13 +191,22 @@ export function SpellsTab({ model, canEdit, update, state, onStat }: SpellsTabPr
         title={t('sheet.spells')}
         action={
           canEdit ? (
-            <Button
-              size="sm"
-              variant="ghost"
-              icon="plus"
-              label={t('common.add')}
-              onPress={() => setEditing(blank())}
-            />
+            <View style={styles.row}>
+              <Button
+                size="sm"
+                variant="ghost"
+                icon="format-list-bulleted"
+                label={t('catalog.fromCatalog')}
+                onPress={() => setPicking(true)}
+              />
+              <Button
+                size="sm"
+                variant="ghost"
+                icon="plus"
+                label={t('common.add')}
+                onPress={() => setEditing(blank())}
+              />
+            </View>
           ) : null
         }>
         {character.spells.length === 0 ? (
@@ -240,6 +253,24 @@ export function SpellsTab({ model, canEdit, update, state, onStat }: SpellsTabPr
         )}
       </Section>
 
+      <BottomSheet
+        visible={picking}
+        onClose={() => setPicking(false)}
+        title={t('catalog.catalogTitle')}
+        subtitle={t('sheet.spells')}
+        maxHeightRatio={0.92}>
+        {picking ? (
+          <SpellPicker
+            tradition={sc?.tradition ?? null}
+            maxRank={Math.max(1, maxSpellRank(character.level))}
+            taken={new Set(character.spells.flatMap((s) => (s.ref ? [s.ref] : [])))}
+            onPick={(row) => {
+              update.mutate({ spells: toJson([...character.spells, spellToSheet(row)]) });
+              toast(t('catalog.added', { name: row.n }), { tone: 'success', icon: 'auto-fix' });
+            }}
+          />
+        ) : null}
+      </BottomSheet>
       <SpellEditor
         spell={editing}
         maxRank={Math.max(1, maxSpellRank(character.level))}
@@ -338,6 +369,7 @@ function SpellEditor({
         ))}
       </View>
       <Toggle label={t('sheet.prepared')} value={draft.prepared} onChange={(prepared) => set({ prepared })} />
+      {draft.ref ? <RulesText kind="spells" id={draft.ref} /> : null}
       <TextField
         label={t('sheet.notes')}
         value={draft.notes}

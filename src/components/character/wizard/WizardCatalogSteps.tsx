@@ -234,7 +234,11 @@ export function EquipmentStep() {
         <Text color="textMuted">{t('wizard.cartEmpty')}</Text>
       )}
 
-      <EquipmentPicker onAdd={add} budgetLeft={draft.freeMode ? null : left} />
+      <EquipmentPicker
+        onAdd={add}
+        budgetLeft={draft.freeMode ? null : left}
+        maxLevel={draft.freeMode ? undefined : 1}
+      />
     </View>
   );
 }

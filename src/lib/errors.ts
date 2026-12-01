@@ -30,6 +30,7 @@ const RPC_CODES = new Set([
   'combatant_not_found',
   'no_combatants',
   'not_your_turn',
+  'gm_only_progress',
   'invite_code_exhausted',
 ]);
 

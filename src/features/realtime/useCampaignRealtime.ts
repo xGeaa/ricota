@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 
 import { campaignKeys, type EventLogEntry } from '@/features/campaigns/api';
 import { characterKeys, isCharacterMutating, putCharacter } from '@/features/characters/api';
-import { combatKeys } from '@/features/combat/api';
+import { notebookKeys } from '@/features/notebook/api';
 import type { Tables } from '@/lib/database.types';
 import type { CharacterRow } from '@/rules/character';
 import { useFlashes } from '@/stores/flash';
@@ -30,9 +30,7 @@ export function useCampaignRealtime({ campaignId, isGm, characterIds, enabled = 
   const reconcile = useCallback(() => {
     qc.invalidateQueries({ queryKey: campaignKeys.detail(campaignId) });
     qc.invalidateQueries({ queryKey: campaignKeys.members(campaignId) });
-    qc.invalidateQueries({ queryKey: combatKeys.active(campaignId) });
-    qc.invalidateQueries({ queryKey: ['combatants'] });
-    qc.invalidateQueries({ queryKey: ['npc-secrets'] });
+    qc.invalidateQueries({ queryKey: notebookKeys.entries(campaignId) });
     qc.invalidateQueries({ queryKey: campaignKeys.rolls(campaignId) });
     if (isGm) qc.invalidateQueries({ queryKey: campaignKeys.log(campaignId) });
   }, [qc, campaignId, isGm]);
@@ -65,29 +63,8 @@ export function useCampaignRealtime({ campaignId, isGm, characterIds, enabled = 
         )
         .on(
           'postgres_changes',
-          { event: '*', schema: 'public', table: 'encounters', filter: byCampaign },
-          (payload) => {
-            qc.invalidateQueries({ queryKey: combatKeys.active(campaignId) });
-            const encounterId =
-              (payload.new as Partial<Tables<'encounters'>>).id ??
-              (payload.old as Partial<Tables<'encounters'>>).id;
-            if (encounterId) {
-              qc.invalidateQueries({ queryKey: combatKeys.combatants(encounterId) });
-              if (isGm) qc.invalidateQueries({ queryKey: combatKeys.secrets(encounterId) });
-            }
-          },
-        )
-        .on(
-          'postgres_changes',
-          { event: '*', schema: 'public', table: 'combatants', filter: byCampaign },
-          (payload) => {
-            const row = (payload.new as Partial<Tables<'combatants'>>) ?? {};
-            const old = (payload.old as Partial<Tables<'combatants'>>) ?? {};
-            const encounterId = row.encounter_id ?? old.encounter_id;
-            if (encounterId) qc.invalidateQueries({ queryKey: combatKeys.combatants(encounterId) });
-            else qc.invalidateQueries({ queryKey: ['combatants'] });
-            if (row.id) bump(row.id);
-          },
+          { event: '*', schema: 'public', table: 'gm_entries', filter: byCampaign },
+          () => qc.invalidateQueries({ queryKey: notebookKeys.entries(campaignId) }),
         )
         .on(
           'postgres_changes',
@@ -115,10 +92,8 @@ export function useCampaignRealtime({ campaignId, isGm, characterIds, enabled = 
         ch = ch
           .on(
             'postgres_changes',
-            { event: '*', schema: 'public', table: 'npc_secrets', filter: byCampaign },
-            () => {
-              qc.invalidateQueries({ queryKey: ['npc-secrets'] });
-            },
+            { event: 'UPDATE', schema: 'public', table: 'gm_notes', filter: byCampaign },
+            () => qc.invalidateQueries({ queryKey: notebookKeys.tabs(campaignId) }),
           )
           .on(
             'postgres_changes',

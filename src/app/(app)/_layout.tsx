@@ -20,6 +20,8 @@ export default function AppLayout() {
       <Stack.Screen name="campaign/join" options={{ title: t('join.title') }} />
       <Stack.Screen name="campaign/[id]/index" options={{ title: '' }} />
       <Stack.Screen name="campaign/[id]/sheet/[characterId]" options={{ title: '' }} />
+      <Stack.Screen name="compendium/[kind]/index" options={{ title: t('compendium.title') }} />
+      <Stack.Screen name="compendium/[kind]/[id]" options={{ title: '' }} />
     </Stack>
   );
 }

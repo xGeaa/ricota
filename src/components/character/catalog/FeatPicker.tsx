@@ -1,11 +1,11 @@
-import * as WebBrowser from 'expo-web-browser';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { Card, Chip, EmptyState, IconButton, Text, Toggle } from '@/components/ui';
 import { useFeatCatalog } from '@/features/catalog/api';
-import { aonSearchUrl, type ActionCost, type CatalogFeat, type FeatType } from '@/rules/data/catalog';
+import { InlineEntry } from '@/components/compendium/InlineEntry';
+import type { ActionCost, CatalogFeat, FeatType } from '@/rules/data/catalog';
 import { useTheme } from '@/theme/ThemeProvider';
 
 import { CatalogFilters, matches, passesRarity, usePaged, type RarityFilter } from './CatalogFilters';
@@ -130,6 +130,7 @@ export function FeatPicker({
 function FeatRow({ feat, taken, onPick }: { feat: CatalogFeat; taken: boolean; onPick: () => void }) {
   const { t } = useTranslation();
   const { spacing } = useTheme();
+  const [open, setOpen] = useState(false);
   return (
     <Card
       padding={spacing.md}
@@ -161,9 +162,9 @@ function FeatRow({ feat, taken, onPick }: { feat: CatalogFeat; taken: boolean; o
           ) : null}
         </View>
         <IconButton
-          icon="book-open-variant"
+          icon={open ? 'book-open-variant' : 'book-outline'}
           label={t('catalog.readRules', { name: feat.name })}
-          onPress={() => void WebBrowser.openBrowserAsync(aonSearchUrl(feat.name))}
+          onPress={() => setOpen((o) => !o)}
         />
         <IconButton
           icon={taken ? 'check' : 'plus'}
@@ -174,6 +175,7 @@ function FeatRow({ feat, taken, onPick }: { feat: CatalogFeat; taken: boolean; o
           onPress={onPick}
         />
       </View>
+      {open ? <InlineEntry kind="feats" id={feat.id} /> : null}
     </Card>
   );
 }
