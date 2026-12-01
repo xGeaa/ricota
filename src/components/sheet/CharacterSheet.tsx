@@ -86,8 +86,8 @@ export function CharacterSheet({ characterId, campaignId, isGm = false }: Charac
   const canEditState = isOwner || isGm;
   const rollCampaign = campaignId ?? seats.data?.[characterId]?.campaignId;
   const seated = !!rollCampaign;
-  // Level and XP of a seated character belong to the GM.
-  const canEditProgress = isGm || (isOwner && !seated);
+  // Level and XP always belong to the GM of the character's table.
+  const canEditProgress = isGm;
   const wide = width >= breakpoints.tablet;
 
   if (query.isPending) {
@@ -185,7 +185,9 @@ export function CharacterSheet({ characterId, campaignId, isGm = false }: Charac
             variant="secondary"
             icon="arrow-up-bold-circle-outline"
             label={t('levelUp.cta', { level: row.level + 1 })}
-            onPress={() => router.push({ pathname: '/character/[id]/level-up', params: { id: row.id } })}
+            onPress={() =>
+              router.push({ pathname: '/character/[id]/level-up', params: { id: row.id, gm: '1' } })
+            }
           />
         ) : null}
       </View>
@@ -200,9 +202,9 @@ export function CharacterSheet({ characterId, campaignId, isGm = false }: Charac
         ) : (
           <XpBar level={row.level} experience={row.experience} />
         )}
-        {seated && isOwner && !isGm ? (
+        {isOwner && !isGm ? (
           <Text variant="caption" color="textSubtle" style={{ marginTop: 4 }}>
-            {t('xp.gmControls')}
+            {seated ? t('xp.gmControls') : t('xp.joinToLevel')}
           </Text>
         ) : null}
       </View>

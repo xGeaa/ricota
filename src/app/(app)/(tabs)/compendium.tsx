@@ -4,9 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { CompendiumRow } from '@/components/compendium/CompendiumRow';
-import { Button, Card, Icon, Screen, Section, Text, TextField, type IconName } from '@/components/ui';
+import { Button, Card, Chip, Icon, Screen, Section, Text, TextField, type IconName } from '@/components/ui';
 import { searchRows, useAllIndexes } from '@/features/compendium/api';
 import { COMPENDIUM_KINDS, type AnyRow, type CompendiumKind } from '@/features/compendium/types';
+import { useFavorites } from '@/stores/favorites';
 import { useTheme } from '@/theme/ThemeProvider';
 
 export const KIND_ICONS: Record<CompendiumKind, IconName> = {
@@ -27,6 +28,7 @@ export default function CompendiumScreen() {
   const router = useRouter();
   const { spacing } = useTheme();
   const [query, setQuery] = useState('');
+  const favorites = useFavorites((s) => s.items);
   const searching = query.trim().length >= 2;
   const indexes = useAllIndexes(searching);
   const loading = searching && indexes.some((q) => q.isPending);
@@ -92,24 +94,40 @@ export default function CompendiumScreen() {
           ))
         )
       ) : (
-        <View style={[styles.grid, { gap: spacing.sm }]}>
-          {COMPENDIUM_KINDS.map((kind) => (
-            <Card
-              key={kind}
-              padding={spacing.md}
-              style={styles.cell}
-              onPress={() => router.push({ pathname: '/compendium/[kind]', params: { kind } })}
-              accessibilityLabel={t(`compendium.kinds.${kind}`)}>
-              <View style={{ gap: spacing.xs }}>
-                <Icon name={KIND_ICONS[kind]} color="accentStrong" size={28} />
-                <Text variant="subheading">{t(`compendium.kinds.${kind}`)}</Text>
-                <Text variant="caption" color="textMuted">
-                  {t(`compendium.kindHints.${kind}`)}
-                </Text>
+        <>
+          {favorites.length ? (
+            <Section title={t('compendium.favorites')}>
+              <View style={[styles.grid, { gap: spacing.xs }]}>
+                {favorites.map((f) => (
+                  <Chip
+                    key={`${f.kind}-${f.id}`}
+                    icon={KIND_ICONS[f.kind]}
+                    label={f.name}
+                    onPress={() => open(f.kind, f.id)}
+                  />
+                ))}
               </View>
-            </Card>
-          ))}
-        </View>
+            </Section>
+          ) : null}
+          <View style={[styles.grid, { gap: spacing.sm }]}>
+            {COMPENDIUM_KINDS.map((kind) => (
+              <Card
+                key={kind}
+                padding={spacing.md}
+                style={styles.cell}
+                onPress={() => router.push({ pathname: '/compendium/[kind]', params: { kind } })}
+                accessibilityLabel={t(`compendium.kinds.${kind}`)}>
+                <View style={{ gap: spacing.xs }}>
+                  <Icon name={KIND_ICONS[kind]} color="accentStrong" size={28} />
+                  <Text variant="subheading">{t(`compendium.kinds.${kind}`)}</Text>
+                  <Text variant="caption" color="textMuted">
+                    {t(`compendium.kindHints.${kind}`)}
+                  </Text>
+                </View>
+              </Card>
+            ))}
+          </View>
+        </>
       )}
 
       <Text variant="caption" color="textSubtle" align="center">

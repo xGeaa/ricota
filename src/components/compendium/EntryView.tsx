@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -13,6 +14,7 @@ import type {
 } from '@/features/compendium/types';
 import { formatPrice } from '@/rules/data/catalog';
 import { formatBonus } from '@/rules/sheet';
+import { damageText, phrase, skillLabel, traitLabel } from '@/i18n/pf2eTerms';
 import { fonts } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -59,7 +61,7 @@ export function Traits({ traits, rarity }: { traits?: string[]; rarity?: string 
         <Chip size="sm" tone="arcane" label={t(`rules.rarity.${rarity}`)} />
       ) : null}
       {(traits ?? []).map((trait) => (
-        <Chip key={trait} size="sm" label={trait.replace(/-/g, ' ')} />
+        <Chip key={trait} size="sm" label={traitLabel(trait)} />
       ))}
     </View>
   );
@@ -86,14 +88,15 @@ function Header({ title, kicker, sub }: { title: string; kicker: string; sub?: s
 function CreatureView({ e, onLink }: { e: CreatureEntry; onLink: OnLink }) {
   const { t } = useTranslation();
   const { spacing } = useTheme();
-  const abilityNames = ['Str', 'Dex', 'Con', 'Int', 'Wis', 'Cha'];
+  const abilityNames = ['str', 'dex', 'con', 'int', 'wis', 'cha'].map((a) => t(`rules.abilities.${a}.short`));
+  const L = (key: string) => t(`compendium.labels.${key}`);
   const byCategory = (cat: string) => (e.act ?? []).filter((a) => (a.c ?? 'offensive') === cat);
   const ability = (a: NonNullable<CreatureEntry['act']>[number]) => (
     <View key={a.n} style={{ gap: 2 }}>
       <Text>
         <Text style={{ fontFamily: fonts.bodySemi }}>{a.n}</Text>
         {a.a ? <Text color="accentStrong">{`  ${ACTION_GLYPH[a.a] ?? a.a}`}</Text> : null}
-        {a.t?.length ? <Text color="textMuted">{` (${a.t.join(', ')})`}</Text> : null}
+        {a.t?.length ? <Text color="textMuted">{` (${a.t.map(traitLabel).join(', ')})`}</Text> : null}
       </Text>
       <Markdown text={a.md} onLink={onLink} muted />
     </View>
@@ -108,68 +111,70 @@ function CreatureView({ e, onLink }: { e: CreatureEntry; onLink: OnLink }) {
       <Traits traits={e.t} rarity={e.r} />
       <Card padding={spacing.md}>
         <View style={{ gap: 6 }}>
-          <Line label="Perception">
+          <Line label={L('perception')}>
             {formatBonus(e.per)}
-            {e.sen?.length ? `; ${e.sen.join(', ')}` : ''}
+            {e.sen?.length ? `; ${e.sen.map(phrase).join(', ')}` : ''}
             {e.perd ? ` (${e.perd})` : ''}
           </Line>
-          <Line label="Languages">{e.lang?.join(', ')}</Line>
-          <Line label="Skills">{e.sk?.map((s) => `${s.n} ${formatBonus(s.v)}`).join(', ')}</Line>
+          <Line label={L('languages')}>{e.lang?.join(', ')}</Line>
+          <Line label={L('skills')}>
+            {e.sk?.map((s) => `${skillLabel(s.n)} ${formatBonus(s.v)}`).join(', ')}
+          </Line>
           <Text>{e.ab.map((v, i) => `${abilityNames[i]} ${formatBonus(v)}`).join(', ')}</Text>
-          <Line label="Items">{e.gear?.join(', ')}</Line>
+          <Line label={L('items')}>{e.gear?.join(', ')}</Line>
           <Divider />
           <Text>
-            <Text style={{ fontFamily: fonts.bodySemi }}>AC </Text>
+            <Text style={{ fontFamily: fonts.bodySemi }}>{`${L('ac')} `}</Text>
             {e.ac}
             {e.acd ? ` (${e.acd})` : ''}
-            <Text style={{ fontFamily: fonts.bodySemi }}>; Fort </Text>
+            <Text style={{ fontFamily: fonts.bodySemi }}>{`; ${L('fort')} `}</Text>
             {formatBonus(e.sv[0] ?? 0)}
-            <Text style={{ fontFamily: fonts.bodySemi }}>, Ref </Text>
+            <Text style={{ fontFamily: fonts.bodySemi }}>{`, ${L('ref')} `}</Text>
             {formatBonus(e.sv[1] ?? 0)}
-            <Text style={{ fontFamily: fonts.bodySemi }}>, Will </Text>
+            <Text style={{ fontFamily: fonts.bodySemi }}>{`, ${L('will')} `}</Text>
             {formatBonus(e.sv[2] ?? 0)}
             {e.svd ? `; ${e.svd}` : ''}
           </Text>
           <Text>
-            <Text style={{ fontFamily: fonts.bodySemi }}>HP </Text>
+            <Text style={{ fontFamily: fonts.bodySemi }}>{`${L('hp')} `}</Text>
             {e.hp}
             {e.hpd ? `, ${e.hpd}` : ''}
             {e.imm?.length ? (
               <>
-                <Text style={{ fontFamily: fonts.bodySemi }}>; Immunities </Text>
-                {e.imm.join(', ')}
+                <Text style={{ fontFamily: fonts.bodySemi }}>{`; ${L('immunities')} `}</Text>
+                {e.imm.map(damageText).join(', ')}
               </>
             ) : null}
             {e.weak?.length ? (
               <>
-                <Text style={{ fontFamily: fonts.bodySemi }}>; Weaknesses </Text>
-                {e.weak.join(', ')}
+                <Text style={{ fontFamily: fonts.bodySemi }}>{`; ${L('weaknesses')} `}</Text>
+                {e.weak.map(damageText).join(', ')}
               </>
             ) : null}
             {e.res?.length ? (
               <>
-                <Text style={{ fontFamily: fonts.bodySemi }}>; Resistances </Text>
-                {e.res.join(', ')}
+                <Text style={{ fontFamily: fonts.bodySemi }}>{`; ${L('resistances')} `}</Text>
+                {e.res.map(damageText).join(', ')}
               </>
             ) : null}
           </Text>
           {byCategory('defensive').map(ability)}
           <Divider />
-          <Line label="Speed">{e.sp}</Line>
+          <Line label={L('speed')}>{phrase(e.sp)}</Line>
           {(e.st ?? []).map((s) => (
             <Text key={`${s.n}-${s.b}`}>
-              <Text style={{ fontFamily: fonts.bodySemi }}>{s.r ? 'Ranged ' : 'Melee '}</Text>
+              <Text style={{ fontFamily: fonts.bodySemi }}>{`${s.r ? L('ranged') : L('melee')} `}</Text>
               <Text color="accentStrong">◆ </Text>
               {`${s.n} ${formatBonus(s.b)}`}
               {s.t?.length || s.ri ? (
                 <Text color="textMuted">
-                  {` (${[...(s.t ?? []), s.ri ? `range increment ${s.ri} feet` : ''].filter(Boolean).join(', ')})`}
+                  {` (${[...(s.t ?? []).map(traitLabel), s.ri ? t('compendium.labels.rangeIncrement', { range: s.ri }) : ''].filter(Boolean).join(', ')})`}
                 </Text>
               ) : null}
               {s.d ? (
                 <>
-                  <Text style={{ fontFamily: fonts.bodySemi }}>, Damage </Text>
-                  {s.d}
+                  <Text style={{ fontFamily: fonts.bodySemi }}>{`, ${L('damage')} `}</Text>
+                  {damageText(s.d)}
                 </>
               ) : null}
             </Text>
@@ -178,8 +183,8 @@ function CreatureView({ e, onLink }: { e: CreatureEntry; onLink: OnLink }) {
             <View key={c.n} style={{ gap: 2 }}>
               <Text>
                 <Text style={{ fontFamily: fonts.bodySemi }}>{c.n}</Text>
-                {c.dc ? ` DC ${c.dc}` : ''}
-                {c.atk ? `, attack ${formatBonus(c.atk)}` : ''}
+                {c.dc ? ` ${L('dc')} ${c.dc}` : ''}
+                {c.atk ? `, ${L('attack')} ${formatBonus(c.atk)}` : ''}
               </Text>
               <Text color="textMuted">
                 {groupSpells(c.spells ?? []).map(([label, spells], i) => (
@@ -217,12 +222,15 @@ function CreatureView({ e, onLink }: { e: CreatureEntry; onLink: OnLink }) {
 function groupSpells(spells: NonNullable<NonNullable<CreatureEntry['cast']>[number]['spells']>) {
   const groups = new Map<string, typeof spells>();
   for (const s of spells) {
-    const label = s.c ? `Cantrips (${ordinal(s.r)})` : ordinal(s.r);
+    const label = s.c ? `${i18n.t('compendium.labels.cantrips')} (${ordinal(s.r)})` : ordinal(s.r);
     groups.set(label, [...(groups.get(label) ?? []), s]);
   }
   return [...groups.entries()];
 }
-const ordinal = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
+const ordinal = (n: number) =>
+  (i18n.language ?? '').startsWith('es')
+    ? `${n}.º`
+    : `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
 
 function SpellView({ e, onLink }: { e: SpellEntry; onLink: OnLink }) {
   const { t } = useTranslation();
@@ -240,15 +248,17 @@ function SpellView({ e, onLink }: { e: SpellEntry; onLink: OnLink }) {
       <Traits traits={e.t} rarity={e.r} />
       <Card padding={spacing.md}>
         <View style={{ gap: 4 }}>
-          <Line label="Traditions">{e.tr?.join(', ')}</Line>
-          <Line label="Cast">{e.a ? (ACTION_GLYPH[e.a] ?? e.a) : null}</Line>
-          <Line label="Cost">{e.cost}</Line>
-          <Line label="Requirements">{e.req}</Line>
-          <Line label="Range">{e.rng}</Line>
-          <Line label="Area">{e.area}</Line>
-          <Line label="Targets">{e.tgt}</Line>
-          <Line label="Defense">{e.def}</Line>
-          <Line label="Duration">{e.dur}</Line>
+          <Line label={t('compendium.labels.traditions')}>
+            {e.tr?.map((x) => t(`rules.traditions.${x}`, { defaultValue: x })).join(', ')}
+          </Line>
+          <Line label={t('compendium.labels.cast')}>{e.a ? (ACTION_GLYPH[e.a] ?? e.a) : null}</Line>
+          <Line label={t('compendium.labels.cost')}>{e.cost}</Line>
+          <Line label={t('compendium.labels.requirements')}>{e.req}</Line>
+          <Line label={t('compendium.labels.range')}>{phrase(e.rng)}</Line>
+          <Line label={t('compendium.labels.area')}>{phrase(e.area)}</Line>
+          <Line label={t('compendium.labels.targets')}>{phrase(e.tgt)}</Line>
+          <Line label={t('compendium.labels.defense')}>{phrase(e.def)}</Line>
+          <Line label={t('compendium.labels.duration')}>{phrase(e.dur)}</Line>
         </View>
       </Card>
       <Markdown text={e.md} onLink={onLink} />
@@ -273,8 +283,8 @@ function FeatView({ e, onLink }: { e: FeatEntry; onLink: OnLink }) {
       {e.pr?.length || e.freq ? (
         <Card padding={spacing.md}>
           <View style={{ gap: 4 }}>
-            <Line label="Prerequisites">{e.pr?.join('; ')}</Line>
-            <Line label="Frequency">{e.freq}</Line>
+            <Line label={t('compendium.labels.prerequisites')}>{e.pr?.join('; ')}</Line>
+            <Line label={t('compendium.labels.frequency')}>{e.freq}</Line>
           </View>
         </Card>
       ) : null}
@@ -299,37 +309,45 @@ function ItemView({ e, onLink }: { e: ItemEntry; onLink: OnLink }) {
       <Traits traits={e.t} rarity={e.r} />
       <Card padding={spacing.md}>
         <View style={{ gap: 4 }}>
-          <Line label="Price">{priceText(e.p)}</Line>
-          <Line label="Bulk">{bulkText(e.b)}</Line>
-          <Line label="Usage">{e.use}</Line>
+          <Line label={t('compendium.labels.price')}>{priceText(e.p)}</Line>
+          <Line label={t('compendium.labels.bulk')}>{bulkText(e.b)}</Line>
+          <Line label={t('compendium.labels.usage')}>{phrase(e.use)}</Line>
           {e.w ? (
-            <Line label="Weapon">
+            <Line label={t('compendium.labels.weapon')}>
               {[
-                e.w.c,
+                t(`rules.weaponCategories.${e.w.c}`, { defaultValue: e.w.c }),
                 e.w.g,
                 e.w.die ? `${e.w.dc ?? 1}d${e.w.die} ${e.w.dt ?? ''}` : '',
-                e.w.rg ? `range ${e.w.rg} ft` : '',
-                e.w.h === 2 ? 'two hands' : '',
+                e.w.rg ? t('catalog.range', { range: e.w.rg }) : '',
+                e.w.h === 2 ? t('catalog.twoHands') : '',
               ]
                 .filter(Boolean)
                 .join(' · ')}
             </Line>
           ) : null}
           {e.ar ? (
-            <Line label="Armor">
+            <Line label={t('compendium.labels.armor')}>
               {[
-                e.ar.c,
-                `+${e.ar.ac} AC`,
-                e.ar.dx !== undefined ? `Dex cap +${e.ar.dx}` : '',
-                e.ar.cp ? `check ${e.ar.cp}` : '',
-                e.ar.sp ? `speed ${e.ar.sp} ft` : '',
-                e.ar.st ? `Str ${e.ar.st}` : '',
+                t(`rules.armorCategories.${e.ar.c}`, { defaultValue: e.ar.c }),
+                t('catalog.acBonus', { value: e.ar.ac }),
+                e.ar.dx !== undefined ? t('catalog.dexCap', { value: e.ar.dx }) : '',
+                e.ar.cp ? t('compendium.labels.checkPenalty', { value: e.ar.cp }) : '',
+                e.ar.sp ? t('compendium.labels.speedPenalty', { value: e.ar.sp }) : '',
+                e.ar.st ? t('catalog.strength', { value: e.ar.st }) : '',
               ]
                 .filter(Boolean)
                 .join(' · ')}
             </Line>
           ) : null}
-          {e.sh ? <Line label="Shield">{`+${e.sh.ac} AC · Hardness ${e.sh.hd} · HP ${e.sh.hp}`}</Line> : null}
+          {e.sh ? (
+            <Line label={t('compendium.labels.shield')}>
+              {[
+                t('catalog.acBonus', { value: e.sh.ac }),
+                t('catalog.hardness', { value: e.sh.hd }),
+                t('catalog.shieldHp', { value: e.sh.hp }),
+              ].join(' · ')}
+            </Line>
+          ) : null}
         </View>
       </Card>
       <Markdown text={e.md} onLink={onLink} />
@@ -345,16 +363,20 @@ function DeityView({ e, onLink }: { e: DeityEntry; onLink: OnLink }) {
       <Header title={e.n} kicker={t('compendium.kinds.deities')} sub={e.src} />
       <Card padding={spacing.md}>
         <View style={{ gap: 4 }}>
-          <Line label="Divine font">{e.font?.join(', ')}</Line>
-          <Line label="Sanctification">{e.san?.join(', ')}</Line>
-          <Line label="Divine attribute">{e.attr?.join(', ')}</Line>
-          <Line label="Divine skill">{e.sk?.join(', ')}</Line>
-          <Line label="Favored weapon">{e.wp?.join(', ')}</Line>
-          <Line label="Domains">{e.dom?.join(', ')}</Line>
-          <Line label="Alternate domains">{e.alt?.join(', ')}</Line>
+          <Line label={t('compendium.labels.divineFont')}>{e.font?.join(', ')}</Line>
+          <Line label={t('compendium.labels.sanctification')}>{e.san?.map(traitLabel).join(', ')}</Line>
+          <Line label={t('compendium.labels.divineAttribute')}>
+            {e.attr?.map((x) => t(`rules.abilities.${x}.name`, { defaultValue: x })).join(', ')}
+          </Line>
+          <Line label={t('compendium.labels.divineSkill')}>
+            {e.sk?.map((x) => t(`rules.skills.${x}`, { defaultValue: x })).join(', ')}
+          </Line>
+          <Line label={t('compendium.labels.favoredWeapon')}>{e.wp?.join(', ')}</Line>
+          <Line label={t('compendium.labels.domains')}>{e.dom?.join(', ')}</Line>
+          <Line label={t('compendium.labels.alternateDomains')}>{e.alt?.join(', ')}</Line>
           {e.sp?.length ? (
             <Text>
-              <Text style={{ fontFamily: fonts.bodySemi }}>Cleric spells </Text>
+              <Text style={{ fontFamily: fonts.bodySemi }}>{`${t('compendium.labels.clericSpells')} `}</Text>
               {e.sp.map((s, i) => (
                 <Text key={`${s.r}-${s.n}`}>
                   {i > 0 ? ', ' : ''}

@@ -637,7 +637,10 @@
     "reviewHint": "HP gained are added to your current HP.",
     "apply": "Confirm level {{level}}",
     "done": "{{name}} is now level {{level}}",
-    "completeCta": "Complete level {{level}}"
+    "completeCta": "Complete level {{level}}",
+    "gmOnlyTitle": "Only the GM levels you up",
+    "gmOnlyMessage": "Your campaign's GM awards experience. Once you level up, you can complete your level choices here.",
+    "reviewChoices": "Your choices"
   },
   "gm": {
     "tabs": {
@@ -919,7 +922,13 @@
     "license": "Pathfinder is a trademark of Paizo Inc. Ricota is not affiliated with Paizo. Rules summaries are original wording. Catalogue mechanics (ancestries, feats, equipment…) come from Paizo material published under the ORC License and the OGL 1.0a, via the open data of the Foundry VTT PF2e system.",
     "signOut": "Sign out",
     "signOutTitle": "Sign out?",
-    "signOutMessage": "Your data stays in the cloud; sign back in anytime."
+    "signOutMessage": "Your data stays in the cloud; sign back in anytime.",
+    "reference": "Compendium",
+    "autoTranslate": "Translate automatically",
+    "autoTranslateHint": "When the app is in Spanish, English entries are machine-translated on open (shared with the table).",
+    "whatsNew": "What's new",
+    "whatsNewHint": "Notes for every version",
+    "version": "Version {{version}}"
   },
   "rules": {
     "ancestries": {
@@ -1895,7 +1904,72 @@
     "pickCharacter": "Which character?",
     "added": "“{{name}}” added to {{to}}",
     "showRules": "Read description",
-    "hideRules": "Hide description"
+    "hideRules": "Hide description",
+    "labels": {
+      "perception": "Perception",
+      "languages": "Languages",
+      "skills": "Skills",
+      "items": "Items",
+      "ac": "AC",
+      "fort": "Fort",
+      "ref": "Ref",
+      "will": "Will",
+      "hp": "HP",
+      "immunities": "Immunities",
+      "weaknesses": "Weaknesses",
+      "resistances": "Resistances",
+      "speed": "Speed",
+      "melee": "Melee",
+      "ranged": "Ranged",
+      "damage": "Damage",
+      "rangeIncrement": "range increment {{range}}",
+      "dc": "DC",
+      "attack": "attack",
+      "cantrips": "Cantrips",
+      "traditions": "Traditions",
+      "cast": "Cast",
+      "cost": "Cost",
+      "requirements": "Requirements",
+      "range": "Range",
+      "area": "Area",
+      "targets": "Targets",
+      "defense": "Defense",
+      "duration": "Duration",
+      "prerequisites": "Prerequisites",
+      "frequency": "Frequency",
+      "price": "Price",
+      "bulk": "Bulk",
+      "usage": "Usage",
+      "weapon": "Weapon",
+      "armor": "Armor",
+      "shield": "Shield",
+      "divineFont": "Divine font",
+      "sanctification": "Sanctification",
+      "divineAttribute": "Divine attribute",
+      "divineSkill": "Divine skill",
+      "favoredWeapon": "Favored weapon",
+      "domains": "Domains",
+      "alternateDomains": "Alternate domains",
+      "clericSpells": "Cleric spells",
+      "checkPenalty": "check penalty {{value}}",
+      "speedPenalty": "Speed {{value}}"
+    },
+    "favorite": "Add to favorites",
+    "unfavorite": "Remove from favorites",
+    "favorites": "Favorites",
+    "translation": {
+      "label": "Text language",
+      "spanish": "Spanish",
+      "original": "Original",
+      "machine": "Machine translation. When in doubt, the English original rules.",
+      "working": "Translating…",
+      "translate": "Translate to Spanish",
+      "errors": {
+        "not_configured": "Translation is not enabled on this server. Showing the English original.",
+        "quota": "This month's translation quota is used up. Showing the original.",
+        "failed": "Could not translate right now. Try again later."
+      }
+    }
   },
   "notebook": {
     "defaultTabs": {
@@ -1956,6 +2030,13 @@
     "experience": "Experience",
     "levelUpToast": "{{name}} reaches level {{level}}!",
     "edit": "Edit level and experience",
-    "gmControls": "The GM controls your level and experience."
+    "gmControls": "The GM controls your level and experience.",
+    "joinToLevel": "Your GM controls your level. Join a campaign to receive experience."
+  },
+  "whatsNew": {
+    "title": "What's new?",
+    "subtitle": "Ricota {{version}}",
+    "close": "Got it!",
+    "all": "See all release notes"
   }
 }

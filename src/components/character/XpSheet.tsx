@@ -13,10 +13,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 
 import { XpBar } from './XpBar';
 
-/**
- * Experience and level editor. At a table only the GM opens it (and it goes
- * through award_xp); a character outside any table edits its own.
- */
+/** Experience and level editor, for the GM of the character's table. */
 export function XpSheet({
   row,
   visible,

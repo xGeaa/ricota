@@ -2,7 +2,9 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, View } from 'react-native';
 
 import { Text } from '@/components/ui';
+import { phrase } from '@/i18n/pf2eTerms';
 import { useCompendiumEntry } from '@/features/compendium/api';
+import { useEntryTranslation } from '@/features/compendium/translation';
 import type { CompendiumKind, SpellEntry } from '@/features/compendium/types';
 
 import { Markdown } from './Markdown';
@@ -11,16 +13,17 @@ import { Markdown } from './Markdown';
 export function InlineEntry({ kind, id }: { kind: CompendiumKind; id: string }) {
   const { t } = useTranslation();
   const entry = useCompendiumEntry(kind, id);
+  const translation = useEntryTranslation(kind, id, false);
   if (entry.isPending) return <ActivityIndicator accessibilityLabel={t('common.loading')} />;
   if (!entry.data) return <Text color="textMuted">{t('compendium.loadFailed')}</Text>;
   const spell = kind === 'spells' ? (entry.data as SpellEntry) : null;
   const facts = spell
     ? [
-        spell.rng && `Range ${spell.rng}`,
-        spell.area && `Area ${spell.area}`,
-        spell.tgt && `Targets ${spell.tgt}`,
-        spell.def && `Defense ${spell.def}`,
-        spell.dur && `Duration ${spell.dur}`,
+        spell.rng && `${t('compendium.labels.range')} ${phrase(spell.rng)}`,
+        spell.area && `${t('compendium.labels.area')} ${phrase(spell.area)}`,
+        spell.tgt && `${t('compendium.labels.targets')} ${phrase(spell.tgt)}`,
+        spell.def && `${t('compendium.labels.defense')} ${phrase(spell.def)}`,
+        spell.dur && `${t('compendium.labels.duration')} ${phrase(spell.dur)}`,
       ].filter(Boolean)
     : [];
   return (
@@ -30,7 +33,7 @@ export function InlineEntry({ kind, id }: { kind: CompendiumKind; id: string }) 
           {facts.join(' · ')}
         </Text>
       ) : null}
-      <Markdown text={entry.data.md} muted />
+      <Markdown text={translation.data?.md ?? entry.data.md} muted />
     </View>
   );
 }

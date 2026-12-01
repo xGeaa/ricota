@@ -16,9 +16,12 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { FeatPicker } from '@/components/character/catalog/FeatPicker';
+import { SpellPicker } from '@/components/character/catalog/SpellPicker';
 import { AbilityPicker } from '@/components/character/wizard/AbilityPicker';
 import { AbilityTable } from '@/components/character/wizard/AbilityTable';
 import {
+  BottomSheet,
   Button,
   Card,
   Chip,
@@ -34,17 +37,27 @@ import {
   useMotionReduced,
 } from '@/components/ui';
 import { toJson, useCharacter, useCharacterState, useUpdateCharacter } from '@/features/characters/api';
+import { spellToSheet } from '@/features/compendium/addTo';
 import { haptic } from '@/lib/haptics';
 import { parseCharacter, newEntryId, type Character } from '@/rules/character';
+import { heritageById } from '@/rules/data/ancestries';
+import type { FeatType } from '@/rules/data/catalog';
 import { canIncreaseSkill, planLevelUp, type LevelChoice } from '@/rules/levelUp';
 import { rankKey } from '@/rules/proficiency';
 import type { Feat, Spell } from '@/rules/schemas';
 import { computeSheet, formatBonus } from '@/rules/sheet';
+import { maxSpellRank } from '@/rules/spells';
 import { SKILLS, type Ability, type Rank, type SkillId } from '@/rules/types';
 import { toast } from '@/stores/feedback';
 import { useTheme } from '@/theme/ThemeProvider';
 
 type FeatChoice = Extract<LevelChoice, 'ancestryFeat' | 'classFeat' | 'skillFeat' | 'generalFeat'>;
+const PICKER_TYPE: Record<FeatChoice, FeatType> = {
+  ancestryFeat: 'ancestry',
+  classFeat: 'class',
+  skillFeat: 'skill',
+  generalFeat: 'general',
+};
 const FEAT_TYPE: Record<FeatChoice, Feat['type']> = {
   ancestryFeat: 'ancestry',
   classFeat: 'class',
@@ -138,7 +151,7 @@ function Celebration({ level }: { level: number }) {
 }
 
 export default function LevelUpScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, gm } = useLocalSearchParams<{ id: string; gm?: string }>();
   const { t } = useTranslation();
   const query = useCharacter(id);
   if (query.isPending) {
@@ -155,10 +168,10 @@ export default function LevelUpScreen() {
       </Screen>
     );
   }
-  return <LevelUpFlow character={parseCharacter(query.data)} />;
+  return <LevelUpFlow character={parseCharacter(query.data)} asGm={gm === '1'} />;
 }
 
-function LevelUpFlow({ character }: { character: Character }) {
+function LevelUpFlow({ character, asGm }: { character: Character; asGm: boolean }) {
   const { t } = useTranslation();
   const router = useRouter();
   const { spacing } = useTheme();
@@ -175,12 +188,17 @@ function LevelUpFlow({ character }: { character: Character }) {
     [character, pending, level],
   );
   const before = useMemo(() => computeSheet(base), [base]);
+  const heritage = heritageById(character.heritageId);
+  const versatile = heritage && !heritage.ancestry ? heritage.id : null;
   const classData = before.classData;
   const plan = useMemo(() => (classData ? planLevelUp(classData, level) : null), [classData, level]);
 
   const [boosts, setBoosts] = useState<Ability[]>([]);
   const [skill, setSkill] = useState<SkillId | null>(null);
-  const [feats, setFeats] = useState<Partial<Record<FeatChoice, string>>>({});
+  const [feats, setFeats] = useState<Partial<Record<FeatChoice, { name: string; ref?: string }>>>({});
+  const [pickingFeat, setPickingFeat] = useState<FeatChoice | null>(null);
+  const [pickedSpells, setPickedSpells] = useState<Spell[]>([]);
+  const [pickingSpell, setPickingSpell] = useState(false);
   const [spells, setSpells] = useState<string[]>(['']);
   const [index, setIndex] = useState(0);
 
@@ -210,6 +228,19 @@ function LevelUpFlow({ character }: { character: Character }) {
   const after = useMemo(() => computeSheet(next), [next]);
   const hpGain = after.hp.max - before.hp.max;
 
+  if (!pending && !asGm) {
+    return (
+      <Screen>
+        <EmptyState
+          icon="account-lock-outline"
+          title={t('levelUp.gmOnlyTitle')}
+          message={t('levelUp.gmOnlyMessage')}
+          action={{ label: t('common.back'), icon: 'arrow-left', onPress: () => router.back() }}
+        />
+      </Screen>
+    );
+  }
+
   if (!classData || !plan) {
     return (
       <Screen>
@@ -227,14 +258,15 @@ function LevelUpFlow({ character }: { character: Character }) {
     step === 'abilityBoosts' ? boosts.length === 4 : step === 'skillIncrease' ? !!skill : true;
 
   const apply = () => {
-    const newFeats: Feat[] = (Object.entries(feats) as [FeatChoice, string][])
-      .filter(([, name]) => name.trim())
-      .map(([choice, name]) => ({
+    const newFeats: Feat[] = (Object.entries(feats) as [FeatChoice, { name: string; ref?: string }][])
+      .filter(([, f]) => f.name.trim())
+      .map(([choice, f]) => ({
         id: newEntryId('feat'),
-        name: name.trim(),
+        name: f.name.trim(),
         type: FEAT_TYPE[choice],
         level,
         notes: '',
+        ...(f.ref ? { ref: f.ref } : {}),
       }));
     const rank = plan.newSpellRank ?? Math.max(1, Math.ceil(level / 2));
     const newSpells: Spell[] = spells
@@ -257,7 +289,7 @@ function LevelUpFlow({ character }: { character: Character }) {
         ability_boosts: toJson(next.boosts),
         skill_ranks: toJson(next.skillRanks),
         feats: toJson([...character.feats, ...newFeats]),
-        spells: toJson([...character.spells, ...newSpells]),
+        spells: toJson([...character.spells, ...pickedSpells, ...newSpells]),
       },
       {
         onSuccess: () => {
@@ -421,16 +453,43 @@ function LevelUpFlow({ character }: { character: Character }) {
             {plan.choices
               .filter((c): c is FeatChoice => c in FEAT_TYPE)
               .map((c) => (
-                <TextField
-                  key={c}
-                  label={t(`levelUp.choice.${c}`)}
-                  icon="star-four-points-outline"
-                  value={feats[c] ?? ''}
-                  onChangeText={(v) => setFeats({ ...feats, [c]: v })}
-                  maxLength={60}
-                  placeholder={t('levelUp.featPlaceholder')}
-                />
+                <View key={c} style={{ gap: spacing.xs }}>
+                  <TextField
+                    label={t(`levelUp.choice.${c}`)}
+                    icon="star-four-points-outline"
+                    value={feats[c]?.name ?? ''}
+                    onChangeText={(v) => setFeats({ ...feats, [c]: { name: v } })}
+                    maxLength={60}
+                    placeholder={t('levelUp.featPlaceholder')}
+                  />
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    icon="format-list-bulleted"
+                    label={t('catalog.fromCatalog')}
+                    onPress={() => setPickingFeat(c)}
+                  />
+                </View>
               ))}
+            <BottomSheet
+              visible={pickingFeat !== null}
+              onClose={() => setPickingFeat(null)}
+              title={pickingFeat ? t(`levelUp.choice.${pickingFeat}`) : ''}
+              maxHeightRatio={0.92}>
+              {pickingFeat ? (
+                <FeatPicker
+                  types={[PICKER_TYPE[pickingFeat]]}
+                  ancestryOwners={[character.ancestryId, ...(versatile ? [versatile] : [])]}
+                  classId={character.classId}
+                  maxLevel={level}
+                  taken={new Set(character.feats.flatMap((f) => (f.ref ? [f.ref] : [])))}
+                  onPick={(f) => {
+                    setFeats({ ...feats, [pickingFeat]: { name: f.name.slice(0, 60), ref: f.id } });
+                    setPickingFeat(null);
+                  }}
+                />
+              ) : null}
+            </BottomSheet>
           </>
         ) : step === 'spells' ? (
           <>
@@ -447,6 +506,43 @@ function LevelUpFlow({ character }: { character: Character }) {
                 label={t('levelUp.slotChange', { rank: s.rank, from: s.from, to: s.to })}
               />
             ))}
+            {classData.spellcasting ? (
+              <Button
+                variant="secondary"
+                icon="format-list-bulleted"
+                label={t('catalog.fromCatalog')}
+                onPress={() => setPickingSpell(true)}
+              />
+            ) : null}
+            {pickedSpells.length ? (
+              <View style={[styles.row, styles.wrap, { gap: spacing.xs }]}>
+                {pickedSpells.map((sp) => (
+                  <Chip
+                    key={sp.id}
+                    tone="arcane"
+                    label={sp.name}
+                    onRemove={() => setPickedSpells(pickedSpells.filter((x) => x !== sp))}
+                    removeLabel={t('common.removeNamed', { name: sp.name })}
+                  />
+                ))}
+              </View>
+            ) : null}
+            <BottomSheet
+              visible={pickingSpell}
+              onClose={() => setPickingSpell(false)}
+              title={t('levelUp.spellsTitle')}
+              maxHeightRatio={0.92}>
+              {pickingSpell ? (
+                <SpellPicker
+                  tradition={after.spellcasting?.tradition ?? null}
+                  maxRank={Math.max(1, maxSpellRank(level))}
+                  taken={
+                    new Set([...character.spells, ...pickedSpells].flatMap((x) => (x.ref ? [x.ref] : [])))
+                  }
+                  onPick={(row) => setPickedSpells([...pickedSpells, spellToSheet(row)])}
+                />
+              ) : null}
+            </BottomSheet>
             {spells.map((s, i) => (
               <TextField
                 key={i}
@@ -490,14 +586,17 @@ function LevelUpFlow({ character }: { character: Character }) {
                 />
               ))}
             </View>
-            {Object.values(feats).some((f) => f?.trim()) ? (
-              <Section title={t('sheet.feats')}>
+            {Object.values(feats).some((f) => f?.name.trim()) || pickedSpells.length ? (
+              <Section title={t('levelUp.reviewChoices')}>
                 <View style={[styles.row, styles.wrap, { gap: spacing.sm }]}>
                   {Object.values(feats)
-                    .filter((f): f is string => !!f?.trim())
+                    .filter((f): f is { name: string; ref?: string } => !!f?.name.trim())
                     .map((f) => (
-                      <Chip key={f} tone="accent" label={f} />
+                      <Chip key={f.name} tone="accent" icon="star-four-points-outline" label={f.name} />
                     ))}
+                  {pickedSpells.map((sp) => (
+                    <Chip key={sp.id} tone="arcane" icon="auto-fix" label={sp.name} />
+                  ))}
                 </View>
               </Section>
             ) : null}

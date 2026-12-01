@@ -32,7 +32,9 @@ export function useRowMeta() {
             : r.ri
               ? t('compendium.ritualRank', { rank: r.l })
               : t('compendium.spellRank', { rank: r.l });
-        return [what, r.tr?.join(', ')].filter(Boolean).join(' · ');
+        return [what, r.tr?.map((x) => t(`rules.traditions.${x}`, { defaultValue: x })).join(', ')]
+          .filter(Boolean)
+          .join(' · ');
       }
       case 'feats': {
         const r = row as FeatRow;

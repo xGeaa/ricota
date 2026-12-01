@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next';
+
+import { traitLabel } from '@/i18n/pf2eTerms';
 import { StyleSheet, View } from 'react-native';
 
 import { Card, Chip, Icon, Section, StatBadge, Text, Toggle } from '@/components/ui';
@@ -141,7 +143,7 @@ function StrikeCard({
             {[
               t(`rules.weaponCategories.${strike.category}`),
               strike.ranged ? t('sheet.ranged') : t('sheet.melee'),
-              ...strike.traits,
+              ...strike.traits.map(traitLabel),
             ].join(' · ')}
           </Text>
         </View>

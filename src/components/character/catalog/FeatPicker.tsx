@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { traitLabel } from '@/i18n/pf2eTerms';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { Card, Chip, EmptyState, IconButton, Text, Toggle } from '@/components/ui';
@@ -152,7 +154,7 @@ function FeatRow({ feat, taken, onPick }: { feat: CatalogFeat; taken: boolean; o
               <Chip size="sm" tone="arcane" label={t(`rules.rarity.${feat.rarity}`)} />
             ) : null}
             {feat.traits.slice(0, 3).map((trait) => (
-              <Chip key={trait} size="sm" label={trait} />
+              <Chip key={trait} size="sm" label={traitLabel(trait)} />
             ))}
           </View>
           {feat.prereqs.length ? (

@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { traitLabel } from '@/i18n/pf2eTerms';
 import { StyleSheet, View } from 'react-native';
 
 import { RollResultCard } from '@/components/dice/DiceRoller';
@@ -92,7 +94,7 @@ export function StrikeSheet({ strike, name, onClose, campaignId, characterId, is
         {strike.traits.length ? (
           <View style={styles.chips}>
             {strike.traits.map((trait) => (
-              <Chip key={trait} size="sm" label={trait} />
+              <Chip key={trait} size="sm" label={traitLabel(trait)} />
             ))}
           </View>
         ) : null}

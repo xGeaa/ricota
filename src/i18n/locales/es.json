@@ -637,7 +637,10 @@
     "reviewHint": "Los PG ganados se suman a tus PG actuales.",
     "apply": "Confirmar nivel {{level}}",
     "done": "{{name}} ya es nivel {{level}}",
-    "completeCta": "Completar nivel {{level}}"
+    "completeCta": "Completar nivel {{level}}",
+    "gmOnlyTitle": "Solo el máster sube de nivel",
+    "gmOnlyMessage": "El máster de tu partida reparte la experiencia. Cuando subas, aquí podrás completar tus elecciones del nivel.",
+    "reviewChoices": "Tus elecciones"
   },
   "gm": {
     "tabs": {
@@ -919,7 +922,13 @@
     "license": "Pathfinder es una marca de Paizo Inc. Ricota no está afiliada a Paizo. Los resúmenes de reglas son redacción propia. Las mecánicas del catálogo (ascendencias, dotes, equipo…) proceden de material de Paizo publicado bajo la ORC License y la OGL 1.0a, vía los datos abiertos del sistema PF2e de Foundry VTT.",
     "signOut": "Cerrar sesión",
     "signOutTitle": "¿Cerrar sesión?",
-    "signOutMessage": "Tus datos siguen en la nube; podrás volver a entrar cuando quieras."
+    "signOutMessage": "Tus datos siguen en la nube; podrás volver a entrar cuando quieras.",
+    "reference": "Compendio",
+    "autoTranslate": "Traducir automáticamente",
+    "autoTranslateHint": "Al abrir una entrada en inglés, se traduce al español (traducción automática compartida con la mesa).",
+    "whatsNew": "Novedades",
+    "whatsNewHint": "Notas de cada versión",
+    "version": "Versión {{version}}"
   },
   "rules": {
     "ancestries": {
@@ -1895,7 +1904,72 @@
     "pickCharacter": "¿A qué personaje?",
     "added": "«{{name}}» añadido a {{to}}",
     "showRules": "Leer descripción",
-    "hideRules": "Ocultar descripción"
+    "hideRules": "Ocultar descripción",
+    "labels": {
+      "perception": "Percepción",
+      "languages": "Idiomas",
+      "skills": "Habilidades",
+      "items": "Objetos",
+      "ac": "CA",
+      "fort": "Fort",
+      "ref": "Ref",
+      "will": "Vol",
+      "hp": "PG",
+      "immunities": "Inmunidades",
+      "weaknesses": "Debilidades",
+      "resistances": "Resistencias",
+      "speed": "Velocidad",
+      "melee": "Cuerpo a cuerpo",
+      "ranged": "A distancia",
+      "damage": "Daño",
+      "rangeIncrement": "incremento de rango {{range}}",
+      "dc": "CD",
+      "attack": "ataque",
+      "cantrips": "Trucos",
+      "traditions": "Tradiciones",
+      "cast": "Lanzamiento",
+      "cost": "Coste",
+      "requirements": "Requisitos",
+      "range": "Rango",
+      "area": "Área",
+      "targets": "Objetivos",
+      "defense": "Defensa",
+      "duration": "Duración",
+      "prerequisites": "Prerrequisitos",
+      "frequency": "Frecuencia",
+      "price": "Precio",
+      "bulk": "Impedimenta",
+      "usage": "Uso",
+      "weapon": "Arma",
+      "armor": "Armadura",
+      "shield": "Escudo",
+      "divineFont": "Fuente divina",
+      "sanctification": "Santificación",
+      "divineAttribute": "Atributo divino",
+      "divineSkill": "Habilidad divina",
+      "favoredWeapon": "Arma predilecta",
+      "domains": "Dominios",
+      "alternateDomains": "Dominios alternativos",
+      "clericSpells": "Conjuros de clérigo",
+      "checkPenalty": "penalizador {{value}}",
+      "speedPenalty": "Velocidad {{value}}"
+    },
+    "favorite": "Añadir a favoritos",
+    "unfavorite": "Quitar de favoritos",
+    "favorites": "Favoritos",
+    "translation": {
+      "label": "Idioma del texto",
+      "spanish": "Español",
+      "original": "Original",
+      "machine": "Traducción automática. Ante la duda, manda el original en inglés.",
+      "working": "Traduciendo…",
+      "translate": "Traducir al español",
+      "errors": {
+        "not_configured": "La traducción no está activada en este servidor. Se muestra el original en inglés.",
+        "quota": "Se ha agotado el cupo de traducción de este mes. Se muestra el original.",
+        "failed": "No se pudo traducir ahora. Prueba más tarde."
+      }
+    }
   },
   "notebook": {
     "defaultTabs": {
@@ -1956,6 +2030,13 @@
     "experience": "Experiencia",
     "levelUpToast": "¡{{name}} sube a nivel {{level}}!",
     "edit": "Editar nivel y experiencia",
-    "gmControls": "El máster controla tu nivel y tu experiencia."
+    "gmControls": "El máster controla tu nivel y tu experiencia.",
+    "joinToLevel": "Tu nivel lo controla el máster. Únete a una partida para recibir experiencia."
+  },
+  "whatsNew": {
+    "title": "¿Qué hay de nuevo?",
+    "subtitle": "Ricota {{version}}",
+    "close": "¡Entendido!",
+    "all": "Ver todas las novedades"
   }
 }

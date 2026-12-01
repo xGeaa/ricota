@@ -141,7 +141,9 @@ function SpellRowCard({ spell, taken, onPick }: { spell: SpellRow; taken: boolea
             ) : null}
           </Text>
           <Text variant="caption" color="textMuted">
-            {[label, spell.tr?.join(', ')].filter(Boolean).join(' · ')}
+            {[label, spell.tr?.map((x) => t(`rules.traditions.${x}`, { defaultValue: x })).join(', ')]
+              .filter(Boolean)
+              .join(' · ')}
           </Text>
         </View>
         <IconButton

@@ -4,14 +4,26 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { EntryView } from '@/components/compendium/EntryView';
-import { BottomSheet, Button, Card, EmptyState, Icon, Screen, Text } from '@/components/ui';
+import {
+  BottomSheet,
+  Button,
+  Card,
+  EmptyState,
+  Icon,
+  IconButton,
+  Screen,
+  Segmented,
+  Text,
+} from '@/components/ui';
 import { useMyCampaigns } from '@/features/campaigns/api';
 import { useMyCharacters } from '@/features/characters/api';
 import { ADDABLE_TO_SHEET, useAddToCharacter } from '@/features/compendium/addTo';
 import { useCompendiumEntry } from '@/features/compendium/api';
-import { isCompendiumKind, type CompendiumKind } from '@/features/compendium/types';
+import { translationError, useEntryTranslation } from '@/features/compendium/translation';
+import { isCompendiumKind, type CompendiumKind, type CreatureEntry } from '@/features/compendium/types';
 import { useAddToNotebook } from '@/features/notebook/api';
 import { useRuleNames } from '@/i18n/names';
+import { useFavorites, useIsFavorite } from '@/stores/favorites';
 import { toast } from '@/stores/feedback';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -25,7 +37,7 @@ const NOTEBOOK_TAB: Partial<Record<CompendiumKind, string>> = {
 export default function CompendiumEntryScreen() {
   const params = useLocalSearchParams<{ kind: string; id: string }>();
   const kind: CompendiumKind = isCompendiumKind(params.kind) ? params.kind : 'creatures';
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const { spacing } = useTheme();
   const names = useRuleNames();
@@ -35,6 +47,12 @@ export default function CompendiumEntryScreen() {
   const addToCharacter = useAddToCharacter();
   const addToNotebook = useAddToNotebook();
   const [picking, setPicking] = useState<'character' | 'notebook' | null>(null);
+  const [requested, setRequested] = useState(false);
+  const [original, setOriginal] = useState(false);
+  const translation = useEntryTranslation(kind, params.id, requested);
+  const favorite = useIsFavorite(kind, params.id ?? '');
+  const toggleFavorite = useFavorites((s) => s.toggle);
+  const spanish = (i18n.language ?? '').startsWith('es');
 
   const gmCampaigns = (campaigns.data ?? []).filter((c) => c.role === 'gm');
   const canAddToSheet = ADDABLE_TO_SHEET.includes(kind) && (characters.data?.length ?? 0) > 0;
@@ -61,11 +79,79 @@ export default function CompendiumEntryScreen() {
       </Screen>
     );
   }
-  const data = entry.data;
+  const source = entry.data;
+  const tr = translation.data;
+  const translated = !!tr && !original;
+  const data =
+    translated && tr
+      ? {
+          ...source,
+          md: tr.md ?? source.md,
+          ...(kind === 'creatures'
+            ? {
+                act: (source as CreatureEntry).act?.map((a, i) => ({
+                  ...a,
+                  md: tr.act?.[String(i)] ?? a.md,
+                })),
+              }
+            : {}),
+        }
+      : source;
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: data.n }} />
+      <Stack.Screen
+        options={{
+          title: data.n,
+          headerRight: () => (
+            <IconButton
+              icon={favorite ? 'star' : 'star-outline'}
+              color={favorite ? 'accentStrong' : undefined}
+              label={favorite ? t('compendium.unfavorite') : t('compendium.favorite')}
+              onPress={() => toggleFavorite({ kind, id: data.id, name: data.n })}
+            />
+          ),
+        }}
+      />
+      {spanish && (source.md || (kind === 'creatures' && (source as CreatureEntry).act?.length)) ? (
+        tr ? (
+          <View style={{ gap: 4 }}>
+            <Segmented
+              label={t('compendium.translation.label')}
+              value={original ? 'en' : 'es'}
+              onChange={(v) => setOriginal(v === 'en')}
+              options={[
+                { value: 'es', label: t('compendium.translation.spanish'), icon: 'translate' },
+                { value: 'en', label: t('compendium.translation.original') },
+              ]}
+            />
+            {translated ? (
+              <Text variant="caption" color="textSubtle">
+                {t('compendium.translation.machine')}
+              </Text>
+            ) : null}
+          </View>
+        ) : translation.isFetching ? (
+          <View style={[styles.row, { gap: spacing.sm }]}>
+            <ActivityIndicator />
+            <Text variant="caption" color="textMuted">
+              {t('compendium.translation.working')}
+            </Text>
+          </View>
+        ) : translation.isError ? (
+          <Text variant="caption" color="textSubtle">
+            {t(`compendium.translation.errors.${translationError(translation.error)}`)}
+          </Text>
+        ) : (
+          <Button
+            variant="secondary"
+            size="sm"
+            icon="translate"
+            label={t('compendium.translation.translate')}
+            onPress={() => setRequested(true)}
+          />
+        )
+      ) : null}
       {canAddToSheet || canAddToNotebook ? (
         <View style={[styles.row, { gap: spacing.sm }]}>
           {canAddToSheet ? (
