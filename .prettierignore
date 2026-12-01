@@ -9,3 +9,4 @@ dist
 supabase/.temp
 src/rules/data/pf2e
 wrangler.jsonc
+public/pf2e-data

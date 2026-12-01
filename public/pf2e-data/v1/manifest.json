@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "built": "2026-12-01",
+  "kinds": {
+    "creatures": {
+      "count": 2336,
+      "shards": 59
+    },
+    "spells": {
+      "count": 2036,
+      "shards": 21
+    },
+    "feats": {
+      "count": 6486,
+      "shards": 44
+    },
+    "items": {
+      "count": 6005,
+      "shards": 51
+    },
+    "ancestries": {
+      "count": 54,
+      "shards": 1
+    },
+    "heritages": {
+      "count": 357,
+      "shards": 2
+    },
+    "backgrounds": {
+      "count": 547,
+      "shards": 3
+    },
+    "deities": {
+      "count": 483,
+      "shards": 3
+    },
+    "actions": {
+      "count": 592,
+      "shards": 3
+    }
+  }
+}

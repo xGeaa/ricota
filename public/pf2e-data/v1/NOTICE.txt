@@ -1,0 +1,10 @@
+Ricota compendium data
+=======================
+
+Game mechanics and rules text in this folder come from material published by
+Paizo Inc. under the ORC License (https://paizo.com/orclicense) and the Open
+Game License 1.0a (https://opengamingfoundation.org/ogl.html), as packaged by
+the Pathfinder Second Edition system for Foundry VTT
+(https://github.com/foundryvtt/pf2e, Apache 2.0). Each entry names its source
+book. Pathfinder is a trademark of Paizo Inc.; Ricota is not affiliated with,
+endorsed or sponsored by Paizo Inc.
