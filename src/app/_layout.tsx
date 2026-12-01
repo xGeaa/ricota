@@ -25,6 +25,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ConfigMissing } from '@/components/app/ConfigMissing';
 import { OfflineBanner } from '@/components/app/OfflineBanner';
+import { UpdateBanner } from '@/components/app/UpdateBanner';
 import { FeedbackHost } from '@/components/ui';
 import { startSessionListener, useSession } from '@/features/auth/session';
 import { isSupabaseConfigured } from '@/lib/env';
@@ -86,6 +87,7 @@ function RootNavigator() {
         <Stack.Screen name="+not-found" options={{ title: t('errors.notFoundTitle') }} />
       </Stack>
       <OfflineBanner />
+      <UpdateBanner />
       <FeedbackHost />
     </NavigationThemeProvider>
   );

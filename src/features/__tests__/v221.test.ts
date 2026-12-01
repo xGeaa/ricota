@@ -50,3 +50,16 @@ describe('favorites', () => {
     expect(useFavorites.getState().items).toEqual([]);
   });
 });
+
+describe('update detection', () => {
+  it('spots a new build and ignores screen bundles loaded later', () => {
+    const { bundlesIn, isNewBuild } = jest.requireActual('@/lib/appUpdate');
+    const page = (entry: string) =>
+      `<script src="/_expo/static/js/web/__common-b.js" defer></script><script src="/_expo/static/js/web/${entry}.js" defer></script>`;
+    const loaded = [...bundlesIn(page('entry-aaa')), '/_expo/static/js/web/compendium-x.js'];
+    expect(isNewBuild(bundlesIn(page('entry-aaa')), loaded)).toBe(false);
+    expect(isNewBuild(bundlesIn(page('entry-ccc')), loaded)).toBe(true);
+    expect(bundlesIn('<script src="/index.bundle?platform=web"></script>')).toEqual([]);
+    expect(isNewBuild([], loaded)).toBe(false);
+  });
+});

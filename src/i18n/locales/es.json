@@ -2038,5 +2038,11 @@
     "subtitle": "Ricota {{version}}",
     "close": "¡Entendido!",
     "all": "Ver todas las novedades"
+  },
+  "update": {
+    "title": "Hay una versión nueva de Ricota",
+    "message": "Actualiza para tener las últimas mejoras. Solo tarda un segundo.",
+    "action": "Actualizar",
+    "later": "Luego"
   }
 }
