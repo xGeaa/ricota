@@ -45,18 +45,18 @@ Migraciones (`supabase/migrations/`, en orden):
 
 ## Matriz de permisos (RLS + GRANT)
 
-| Tabla            | Lee                                | Escribe directamente                                   | Vía RPC                                            |
-| ---------------- | ---------------------------------- | ------------------------------------------------------ | -------------------------------------------------- |
-| profiles         | uno mismo y quien comparte mesa    | `display_name, locale` propios                         | —                                                  |
-| characters       | dueño y miembros de su mesa        | dueño, columnas de construcción y contenido            | PG/condiciones/recursos: dueño **o GM de su mesa** |
-| campaigns        | miembros                           | GM: `name, description, share_dice_by_default`; borrar | crear, código                                      |
-| campaign_members | miembros                           | —                                                      | unirse, salir, retirar                             |
-| gm_notes         | GM                                 | GM (`body`)                                            | —                                                  |
-| event_log        | GM                                 | — (solo triggers/RPC)                                  | —                                                  |
-| dice_rolls       | miembros; secretas solo autor y GM | miembros, como sí mismos                               | —                                                  |
-| encounters       | miembros                           | —                                                      | GM                                                 |
-| combatants       | GM; jugadores solo visibles        | —                                                      | GM (iniciativa propia y retrasar: dueño del PJ)    |
-| npc_secrets      | GM                                 | —                                                      | GM                                                 |
+| Tabla            | Lee                                | Escribe directamente                                   | Vía RPC                                                                   |
+| ---------------- | ---------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------- |
+| profiles         | uno mismo y quien comparte mesa    | `display_name, locale` propios                         | —                                                                         |
+| characters       | dueño y miembros de su mesa        | dueño, columnas de construcción y contenido            | PG/condiciones/recursos: dueño **o GM de su mesa**                        |
+| campaigns        | miembros                           | GM: `name, description, share_dice_by_default`; borrar | crear, código                                                             |
+| campaign_members | miembros                           | —                                                      | unirse, salir, retirar                                                    |
+| gm_notes         | GM                                 | GM (`body`)                                            | —                                                                         |
+| event_log        | GM                                 | — (solo triggers/RPC)                                  | —                                                                         |
+| dice_rolls       | miembros; secretas solo autor y GM | miembros, como sí mismos                               | —                                                                         |
+| encounters       | miembros                           | —                                                      | GM                                                                        |
+| combatants       | GM; jugadores solo visibles        | —                                                      | GM (iniciativa propia, retrasar y terminar el propio turno: dueño del PJ) |
+| npc_secrets      | GM                                 | —                                                      | GM                                                                        |
 
 - **Sin recursión**: las políticas nunca consultan otra tabla con RLS; llaman a `is_campaign_member`, `is_campaign_gm`, `can_read_character`, `can_edit_character_state`, `shares_campaign_with` (todas `SECURITY DEFINER`, `STABLE`, `search_path = ''`, sólo responden sobre `auth.uid()`).
 - **Sin mass assignment**: `REVOKE ALL` y luego `GRANT` columna a columna. Ni `owner_id`, ni `gm_id`, ni ids, ni timestamps, ni el estado de combate son escribibles por el cliente.
@@ -69,7 +69,8 @@ Migraciones (`supabase/migrations/`, en orden):
 - Fin del turno de una criatura ⇒ asustado −1.
 - Inicio de ronda ⇒ las condiciones con duración restan una ronda y desaparecen al llegar a 0.
 - Empates de iniciativa ⇒ los enemigos actúan antes que los PJ.
+- Avanzar turno (`advance_turn`, interna) lo usan `next_turn` (solo GM) y `end_my_turn` (solo el dueño del personaje que está actuando). Ambos aplican los mismos efectos de fin de turno y de ronda.
 
 ## Tests de integración
 
-`supabase/tests/10_rls_and_rpcs.test.sql` (71 aserciones) sobre el seed: alcance de lectura, protección de columnas, CHECK, RPC de PG y condiciones (GM vs. jugador), unirse/salir, combate completo con PNJ ocultos y secretos, dados secretos y borrado de personajes.
+`supabase/tests/10_rls_and_rpcs.test.sql` (71 aserciones) y `20_player_turns.test.sql` (7: terminar el propio turno, no el ajeno ni el del enemigo) sobre el seed: alcance de lectura, protección de columnas, CHECK, RPC de PG y condiciones (GM vs. jugador), unirse/salir, combate completo con PNJ ocultos y secretos, dados secretos y borrado de personajes.

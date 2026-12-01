@@ -911,7 +911,7 @@
     "about": "About",
     "aboutText": "A table companion for Pathfinder 2nd Edition. Made with love for playing with friends.",
     "aon": "Rules on Archives of Nethys",
-    "license": "Pathfinder is a trademark of Paizo Inc. Ricota is not affiliated with Paizo. Rules summaries are original wording.",
+    "license": "Pathfinder is a trademark of Paizo Inc. Ricota is not affiliated with Paizo. Rules summaries are original wording. Catalogue mechanics (ancestries, feats, equipment…) come from Paizo material published under the ORC License and the OGL 1.0a, via the open data of the Foundry VTT PF2e system.",
     "signOut": "Sign out",
     "signOutTitle": "Sign out?",
     "signOutMessage": "Your data stays in the cloud; sign back in anytime."
