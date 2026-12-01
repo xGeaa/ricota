@@ -9,7 +9,8 @@
    - Activa _Confirm email_ y configura un SMTP propio (el SMTP de Supabase tiene límites muy bajos).
    - Revisa _Rate limits_ y activa la protección contra contraseñas filtradas.
 4. Base de datos: activa backups (PITR en planes de pago) y revisa _Advisors → Security_ (no debería marcar nada: RLS está activa en todas las tablas).
-5. Cada cambio de esquema: nueva migración con `npx supabase migration new <nombre>`, `pnpm test:db` en local/CI y `db push`.
+5. Traducción automática (opcional): `npx supabase secrets set DEEPL_API_KEY=<clave>:fx` y `npx supabase functions deploy translate --use-api` (detalles en el README).
+6. Cada cambio de esquema: nueva migración con `npx supabase migration new <nombre>`, `pnpm test:db` en local/CI y `db push`.
 
 ## Builds y distribución de pruebas (EAS)
 
@@ -45,4 +46,4 @@ Sube `dist/` a cualquier hosting estático con _fallback_ SPA a `index.html` (Ne
 
 - [ ] Migraciones aplicadas en prod y `pnpm test:db` en verde.
 - [ ] Variables de prod en EAS; build preview instalada en todos los móviles.
-- [ ] Probar registro, recuperación de contraseña y un combate con dos dispositivos.
+- [ ] Probar registro, recuperación de contraseña, dar PX desde el máster y completar el nivel desde el jugador con dos dispositivos.

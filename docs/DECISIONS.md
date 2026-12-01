@@ -13,9 +13,12 @@ Registro breve de decisiones tomadas sin consulta, con su motivo.
 
 ### Enfoque: consulta y notas, no simulación
 
-0. **La app no dirige la partida.** Desde la 2.2 Ricota es un compañero de consulta: compendio, fichas y notas. Se quitó el combate (iniciativa, turnos, enemigos en mesa); las tablas `encounters`, `combatants` y `npc_secrets` siguen en la base de datos sin usarse y pueden borrarse en una migración futura. Los dados quedan como un apartado opcional.
-   0b. **El máster manda en su mesa.** Puede editar todas las fichas sentadas en su partida (RLS con `can_edit_character_state`). El nivel y la experiencia de un personaje sentado solo cambian por el máster (trigger `tg_guard_progress`, RPC `award_xp`); un personaje fuera de partida los gestiona su dueño.
+0. **La app no dirige la partida.** Desde la 2.2 Ricota es un compañero de consulta: compendio, fichas y notas. Se quitó el combate (iniciativa, turnos, enemigos en mesa) y en la 2.2.1 se borraron sus tablas y funciones. Los dados quedan como un apartado opcional.
+   0b. **El máster manda en su mesa.** Puede editar todas las fichas sentadas en su partida (RLS con `can_edit_character_state`). El nivel y la experiencia solo los cambia el máster de la mesa (trigger `tg_guard_progress`, RPC `award_xp`), también para personajes fuera de partida: así nadie se sube de nivel por su cuenta.
    0c. **Experiencia oficial**: 1000 PX por nivel, el resto se conserva. Cuando el máster sube el nivel, el jugador completa después las elecciones de ese nivel (`details.choicesLevel` guarda el último nivel completado).
+   0e. **Español en dos capas.** Términos fijos traducidos en la app (rasgos, daño, etiquetas…) y, para las descripciones, traducción automática con DeepL bajo demanda desde una Edge Function, con caché compartida en la base de datos, glosario de términos oficiales y cupos mensuales. No existe una traducción abierta del compendio que se pueda redistribuir, y traducir las ≈23.000 entradas por adelantado gastaría el cupo gratuito de varios años; bajo demanda solo se traduce lo que la mesa consulta. El original siempre está a un toque.
+   0f. **Sin conexión.** Un service worker (`public/sw.js`) guarda la app y cada página del compendio que abres (stale-while-revalidate); las páginas siempre se piden primero a la red para recibir las actualizaciones.
+   0g. **Novedades y favoritos en el dispositivo.** Las notas de versión viven en `src/features/changelog/notes.ts` y se muestran una vez por versión (`lastSeenVersion` en ajustes). Los favoritos del compendio se guardan en local: son personales y no merecen una tabla.
    0d. **Compendio estático.** Unas 23.000 entradas (≈26 MB) en ficheros JSON junto a la web: un índice compacto por tipo para buscar y filtrar, y trozos con las entradas completas que se piden al abrir una. Es gratis, rápido, funciona con caché del navegador y no carga Supabase. Las apps nativas leen los mismos ficheros de la web publicada (`EXPO_PUBLIC_COMPENDIUM_URL` para cambiarlo).
 
 ### Datos y reglas
@@ -28,14 +31,14 @@ Registro breve de decisiones tomadas sin consulta, con su motivo.
     10c. **Opciones de clase con efectos declarados a mano.** La lista sale del importador; sus efectos mecánicos (habilidades entrenadas, tradición del linaje, atributo clave de cada especialidad del pícaro, armadura media del rufián, progresión del sacerdote guerrero) se aplican en `src/rules/data/classOptions.ts`. Se guardan en `details.options`, sin migración.
 11. **Descripciones de condiciones redactadas desde cero** y efectos mecánicos codificados (`selectors`, tipo, valor) para aplicar penalizadores con apilamiento PF2e real (solo el peor por tipo; los sin tipo se suman). Enlaces a AoN con IDs verificados.
 12. **Una mesa por personaje** (`character_id` único en miembros). Simplifica permisos del GM y evita que un PG cambie en dos partidas.
-13. **Enemigos en dos tablas**: `combatants` (visible para la mesa, con `health_status` derivado) y `npc_secrets` (solo GM). Así RLS filtra columnas sensibles sin vistas, y Realtime sigue funcionando (no emite cambios de vistas).
+13. _(Hasta la 2.2.0)_ **Enemigos en dos tablas**: `combatants` (visible para la mesa, con `health_status` derivado) y `npc_secrets` (solo GM). Así RLS filtra columnas sensibles sin vistas, y Realtime sigue funcionando (no emite cambios de vistas).
 14. **Dados calculados en el cliente** con `expo-crypto` (CSPRNG) y guardados como historial. Es un juego entre amigos: se prioriza que funcione sin conexión; el servidor valida forma y rangos, no la aleatoriedad.
 15. **Códigos de invitación** de 6 caracteres sin glifos ambiguos (I, O, 0, 1) con entropía de `gen_random_uuid()`.
 
 ### Tiempo real y conflictos
 
 16. **LWW por columna** para la ficha (el PATCH lleva solo lo cambiado) y **operaciones atómicas por delta** para PG. Las condiciones se insertan/sustituyen por id dentro de la RPC con `FOR UPDATE`.
-17. **Un evento de «toque» del encuentro** por cada RPC de combate como señal única de reconciliación, en lugar de depender de DELETE/visibilidad en Realtime.
+17. _(Hasta la 2.2.0)_ **Un evento de «toque» del encuentro** por cada RPC de combate como señal única de reconciliación, en lugar de depender de DELETE/visibilidad en Realtime.
 18. **Sin polling**: reconciliación solo al reconectar, volver a primer plano o recuperar red.
 
 ### UX y diseño

@@ -22,7 +22,7 @@ flowchart LR
     PG --> RTS
   end
   TQ -- "select / update por columnas" --> REST
-  TQ -- "RPC atómicas (PG, condiciones, combate)" --> REST
+  TQ -- "RPC atómicas (PG, condiciones, PX)" --> REST
   RT <-- "websocket filtrado por RLS" --> RTS
   UI -- "sesión persistente + refresco" --> Auth
 ```
@@ -53,7 +53,7 @@ La base de datos guarda **solo decisiones y estado vivo**: elecciones de bonos (
 ## Actualizaciones optimistas y conflictos
 
 - Edición de ficha (`useUpdateCharacter`): se envían **solo las columnas cambiadas** → last-write-wins **por columna**. Dos personas editando partes distintas no se pisan. `onMutate` aplica el cambio en todas las cachés; `onError` restaura la instantánea (o, si hay otras mutaciones en vuelo, re-consulta).
-- Estado de combate (`useCharacterState`): siempre vía RPC con `SELECT … FOR UPDATE`. El daño y la curación son **deltas atómicos** (`adjust_hp`), así que el golpe del GM y la curación del jugador se componen en vez de sobrescribirse. La predicción local (`rules/hp.ts`) replica exactamente `apply_hp` (PG temporales primero, moribundo/herido al cruzar 0) y tiene tests en ambos lados.
+- Estado vivo (`useCharacterState`): siempre vía RPC con `SELECT … FOR UPDATE`. El daño y la curación son **deltas atómicos** (`adjust_hp`), así que el golpe del GM y la curación del jugador se componen en vez de sobrescribirse. La predicción local (`rules/hp.ts`) replica exactamente `apply_hp` (PG temporales primero, moribundo/herido al cruzar 0) y tiene tests en ambos lados.
 - Mientras un personaje tiene mutaciones propias en vuelo, se ignoran los eventos realtime de esa fila para evitar parpadeos; la respuesta del servidor de la última mutación es la que queda.
 
 ## Navegación

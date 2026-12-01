@@ -65,9 +65,8 @@ pnpm android / ios  # emulador
 ### Probar con dos dispositivos
 
 1. Arranca `pnpm start` y escanea el QR desde dos móviles (o un móvil y la web).
-2. En el primero, entra como `gm@ricota.test` → **Partidas** → «La Cripta de Ámbar» → pestaña **Iniciativa** → _Crear encuentro_ → _Añadir grupo_ → _Añadir enemigo_.
-3. En el segundo, entra como `ana@ricota.test` → abre la partida. Al pulsar _Empezar combate_ y _Siguiente turno_ en el GM, Ana recibe el aviso «¡Es tu turno!».
-4. Cambia PG o condiciones desde la tarjeta del GM: la ficha de Ana parpadea en dorado con el cambio. El indicador «En directo» muestra el estado de la conexión.
+2. En el primero, entra como `gm@ricota.test` → **Partidas** → «La Cripta de Ámbar» → **Mesa** → _Dar experiencia_. En **Cuaderno**, crea una entrada y márcala como compartida.
+3. En el segundo, entra como `ana@ricota.test`: su barra de PX sube al momento y, al cambiar de nivel, aparece _Completar nivel_ en su ficha. La entrada compartida se ve en **Notas**.
 
 Sin seed: crea una cuenta, un personaje y una partida; comparte el código y únete desde otra cuenta eligiendo tu personaje.
 
@@ -75,8 +74,8 @@ Sin seed: crea una cuenta, un personaje y una partida; comparte el código y ún
 
 ```bash
 pnpm check          # formato + lint + tipos + i18n + tests unitarios
-pnpm test           # Jest: reglas PF2e, asistente, errores (82 tests)
-pnpm test:db        # integración SQL: migraciones + RLS + RPC (71 aserciones)
+pnpm test           # Jest: reglas PF2e, asistente, compendio, términos ES (111 tests)
+pnpm test:db        # integración SQL: migraciones + RLS + RPC (74 aserciones)
 ```
 
 `pnpm test:db` necesita `psql` y un Postgres 15+ vacío accesible (`DATABASE_URL`, por defecto `postgres://postgres:postgres@localhost:5432/postgres`). Aplica un _shim_ mínimo de Supabase (roles, `auth.uid()`), todas las migraciones y el seed en una base temporal y la borra al terminar. En CI corre contra un contenedor `postgres:16`.
@@ -95,15 +94,16 @@ pnpm db:local postgres://…/ricota_dev && \
 
 ```
 src/
-  app/            rutas (expo-router): (auth), (app)/(tabs), character, campaign
-  components/     ui/ (sistema de diseño), sheet/, campaign/, combat/, dice/, character/
-  features/       datos: auth, characters, campaigns, combat, dice, realtime
+  app/            rutas (expo-router): (auth), (app)/(tabs), character, campaign, compendium
+  components/     ui/ (sistema de diseño), sheet/, campaign/, compendium/, dice/, character/
+  features/       datos: auth, characters, campaigns, compendium, notebook, changelog, dice, realtime
   rules/          motor PF2e puro + datos (ancestries, classes…) + tests
   theme/          tokens y ThemeProvider
-  i18n/           i18next + locales es/en
+  i18n/           i18next + locales es/en + términos fijos de PF2e en español (pf2eTerms)
   lib/            supabase, query client, errores, storage, tipos generados
   stores/         Zustand (ajustes, feedback, conexión, borrador del asistente)
-supabase/         migraciones, seed, config, tests SQL
+supabase/         migraciones, seed, config, tests SQL, función translate (DeepL)
+public/           web: manifest, service worker (sw.js) y el compendio (pf2e-data/)
 scripts/          tests de BD, generación de tipos y assets, chequeo i18n
 ```
 
@@ -112,6 +112,21 @@ scripts/          tests de BD, generación de tipos y assets, chequeo i18n
 Clases y condiciones viven en `src/rules/data/*.ts` (solo identificadores y números); sus nombres y descripciones están en `src/i18n/locales/{es,en}.json` bajo `rules.*`. Para añadir una clase: entrada en `classes.ts` + textos en ambos idiomas; `pnpm check:i18n` avisa si falta alguno.
 
 Las tablas pequeñas que usa el asistente (ascendencias, herencias, trasfondos, opciones de clase) se generan con `scripts/import-pf2e.mjs` en `src/rules/data/pf2e/*.json`. El **compendio** (bestiario, conjuros, dotes, objetos, deidades, acciones…) se genera con `scripts/build-compendium.mjs` en `public/pf2e-data/v1/` (≈26 MB en ficheros estáticos que se publican con la web). Los dos scripts leen una copia de los datos abiertos del sistema PF2e de Foundry VTT; las instrucciones están al principio de cada script. Para incorporar un libro nuevo, actualiza esa copia y vuelve a ejecutarlos.
+
+## Traducción al español (opcional)
+
+El texto de reglas del compendio está en inglés. Ricota lo acerca al español en dos capas:
+
+1. **Términos fijos** (`src/i18n/pf2eTerms.ts`): rasgos, tipos de daño, sentidos, rangos, áreas, duraciones, salvaciones, habilidades y etiquetas. Sin coste ni configuración.
+2. **Traducción automática bajo demanda** de las descripciones con [DeepL](https://www.deepl.com/pro-api) (el plan Free da 500.000 caracteres al mes). La hace la Edge Function `translate`: comprueba la sesión, mira la caché compartida (`compendium_translations`), traduce con un glosario de términos oficiales, guarda el resultado y lo devuelve. Cada entrada se traduce **una sola vez para todo el mundo**. Tiene un tope mensual global (450.000 caracteres) y por usuario (120.000).
+
+```bash
+npx supabase secrets set DEEPL_API_KEY=<tu clave>:fx
+npx supabase secrets set COMPENDIUM_URL=https://<tu web>/pf2e-data   # opcional
+npx supabase functions deploy translate --use-api
+```
+
+Sin clave la app sigue funcionando: muestra el original e indica que la traducción no está activada. Cada usuario puede desactivar la traducción automática en _Ajustes → Compendio_ y siempre puede volver al original con el selector _Español / Original_.
 
 ## Licencia y créditos
 
