@@ -8,7 +8,7 @@
     <title>%WEB_TITLE%</title>
     <meta
       name="description"
-      content="Compañero de mesa para Pathfinder 2e: fichas, panel del GM e iniciativa en tiempo real." />
+      content="Compañero de mesa para Pathfinder 2e: tu ficha, el compendio y el cuaderno del máster." />
 
     <!-- Installable app (PWA): opens full screen, without browser bars, from the home screen. -->
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -41,5 +41,13 @@
   <body>
     <noscript>Ricota necesita JavaScript para funcionar.</noscript>
     <div id="root"></div>
+    <script>
+      // Offline support (compendium and app shell). Skipped on local development servers.
+      if ('serviceWorker' in navigator && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
+    </script>
   </body>
 </html>

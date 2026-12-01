@@ -1,4 +1,4 @@
-import Constants from 'expo-constants';
+import { useRouter } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,6 +9,7 @@ import { Button, Card, Screen, Section, Segmented, Text, TextField, Toggle } fro
 import { useProfile, useSignOut, useUpdateProfile } from '@/features/auth/api';
 import { useSession } from '@/features/auth/session';
 import { toAppError } from '@/lib/errors';
+import { APP_VERSION } from '@/lib/version';
 import { fieldError } from '@/lib/validation';
 import { displayNameSchema } from '@/rules/schemas';
 import { confirm, toast } from '@/stores/feedback';
@@ -57,6 +58,7 @@ function DisplayNameForm({ initial }: { initial: string }) {
 
 export default function SettingsScreen() {
   const { t } = useTranslation();
+  const router = useRouter();
   const { spacing } = useTheme();
   const email = useSession((s) => s.session?.user.email);
   const profile = useProfile();
@@ -151,11 +153,30 @@ export default function SettingsScreen() {
         </Card>
       </Section>
 
+      <Section title={t('settings.reference')}>
+        <Card>
+          <Toggle
+            icon="translate"
+            label={t('settings.autoTranslate')}
+            description={t('settings.autoTranslateHint')}
+            value={settings.autoTranslate}
+            onChange={settings.setAutoTranslate}
+          />
+        </Card>
+      </Section>
+
       <Section title={t('settings.about')}>
+        <Button
+          variant="secondary"
+          icon="gift-outline"
+          label={t('settings.whatsNew')}
+          onPress={() => router.push('/whats-new')}
+          fullWidth
+        />
         <Card>
           <View style={{ gap: spacing.md, alignItems: 'center' }}>
             <Logo size={64} />
-            <Text variant="heading">Ricota {Constants.expoConfig?.version ?? ''}</Text>
+            <Text variant="heading">Ricota {APP_VERSION}</Text>
             <Text variant="caption" color="textMuted" align="center">
               {t('settings.aboutText')}
             </Text>

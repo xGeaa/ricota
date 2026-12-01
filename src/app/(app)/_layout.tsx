@@ -22,6 +22,7 @@ export default function AppLayout() {
       <Stack.Screen name="campaign/[id]/sheet/[characterId]" options={{ title: '' }} />
       <Stack.Screen name="compendium/[kind]/index" options={{ title: t('compendium.title') }} />
       <Stack.Screen name="compendium/[kind]/[id]" options={{ title: '' }} />
+      <Stack.Screen name="whats-new" options={{ title: t('settings.whatsNew') }} />
     </Stack>
   );
 }
