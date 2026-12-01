@@ -44,3 +44,7 @@ double_confirm_changes = true
 enable_confirmations = false
 secure_password_change = false
 max_frequency = "1m0s"
+
+[functions.translate]
+# Auth is checked inside the function (works with the new API keys).
+verify_jwt = false

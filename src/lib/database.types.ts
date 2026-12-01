@@ -215,72 +215,40 @@ export type Database = {
           },
         ]
       }
-      combatants: {
+      compendium_translations: {
         Row: {
-          id: string
-          encounter_id: string
-          campaign_id: string
           kind: string
-          character_id: string | null
-          name: string
-          initiative: number | null
-          position: number
-          is_delayed: boolean
-          is_visible: boolean
-          show_status: boolean
-          health_status: string
+          entry_id: string
+          lang: string
+          data: Json
+          chars: number
+          created_by: string | null
           created_at: string
         }
         Insert: {
-          id?: string
-          encounter_id: string
-          campaign_id: string
           kind: string
-          character_id?: string | null
-          name: string
-          initiative?: number | null
-          position?: number
-          is_delayed?: boolean
-          is_visible?: boolean
-          show_status?: boolean
-          health_status?: string
+          entry_id: string
+          lang: string
+          data: Json
+          chars?: number
+          created_by?: string | null
           created_at?: string
         }
         Update: {
-          id?: string
-          encounter_id?: string
-          campaign_id?: string
           kind?: string
-          character_id?: string | null
-          name?: string
-          initiative?: number | null
-          position?: number
-          is_delayed?: boolean
-          is_visible?: boolean
-          show_status?: boolean
-          health_status?: string
+          entry_id?: string
+          lang?: string
+          data?: Json
+          chars?: number
+          created_by?: string | null
           created_at?: string
         }
         Relationships: [
           {
-            foreignKeyName: "combatants_campaign_id_fkey"
-            columns: ["campaign_id"]
+            foreignKeyName: "compendium_translations_created_by_fkey"
+            columns: ["created_by"]
             isOneToOne: false
-            referencedRelation: "campaigns"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "combatants_character_id_fkey"
-            columns: ["character_id"]
-            isOneToOne: false
-            referencedRelation: "characters"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "combatants_encounter_id_fkey"
-            columns: ["encounter_id"]
-            isOneToOne: false
-            referencedRelation: "encounters"
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -348,54 +316,6 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      encounters: {
-        Row: {
-          id: string
-          campaign_id: string
-          name: string
-          status: string
-          round: number
-          current_combatant_id: string | null
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          id?: string
-          campaign_id: string
-          name?: string
-          status?: string
-          round?: number
-          current_combatant_id?: string | null
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          id?: string
-          campaign_id?: string
-          name?: string
-          status?: string
-          round?: number
-          current_combatant_id?: string | null
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "encounters_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: false
-            referencedRelation: "campaigns"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "encounters_current_combatant_fk"
-            columns: ["current_combatant_id"]
-            isOneToOne: false
-            referencedRelation: "combatants"
             referencedColumns: ["id"]
           },
         ]
@@ -531,54 +451,6 @@ export type Database = {
           },
         ]
       }
-      npc_secrets: {
-        Row: {
-          combatant_id: string
-          campaign_id: string
-          hp_current: number
-          hp_max: number
-          ac: number
-          notes: string
-          conditions: Json
-          updated_at: string
-        }
-        Insert: {
-          combatant_id: string
-          campaign_id: string
-          hp_current: number
-          hp_max: number
-          ac?: number
-          notes?: string
-          conditions?: Json
-          updated_at?: string
-        }
-        Update: {
-          combatant_id?: string
-          campaign_id?: string
-          hp_current?: number
-          hp_max?: number
-          ac?: number
-          notes?: string
-          conditions?: Json
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "npc_secrets_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: false
-            referencedRelation: "campaigns"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "npc_secrets_combatant_id_fkey"
-            columns: ["combatant_id"]
-            isOneToOne: true
-            referencedRelation: "combatants"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       profiles: {
         Row: {
           id: string
@@ -608,33 +480,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      add_all_pcs: {
-        Args: {
-          p_encounter_id: string
-        }
-        Returns: number
-      }
-      add_npc_combatant: {
-        Args: {
-          p_encounter_id: string
-          p_name: string
-          p_hp_max: number
-          p_ac: number
-          p_initiative?: number
-          p_notes?: string
-          p_visible?: boolean
-          p_show_status?: boolean
-        }
-        Returns: Database["public"]["Tables"]["combatants"]["Row"]
-      }
-      add_pc_combatant: {
-        Args: {
-          p_encounter_id: string
-          p_character_id: string
-          p_initiative?: number
-        }
-        Returns: Database["public"]["Tables"]["combatants"]["Row"]
-      }
       adjust_hp: {
         Args: {
           p_character_id: string
@@ -642,13 +487,6 @@ export type Database = {
           p_max_hp?: number
         }
         Returns: Database["public"]["Tables"]["characters"]["Row"]
-      }
-      adjust_npc_hp: {
-        Args: {
-          p_combatant_id: string
-          p_delta: number
-        }
-        Returns: Database["public"]["Tables"]["npc_secrets"]["Row"]
       }
       award_xp: {
         Args: {
@@ -662,12 +500,6 @@ export type Database = {
           level: number
           experience: number
         }[]
-      }
-      begin_combat: {
-        Args: {
-          p_encounter_id: string
-        }
-        Returns: Database["public"]["Tables"]["encounters"]["Row"]
       }
       can_edit_character_state: {
         Args: {
@@ -694,24 +526,6 @@ export type Database = {
         }
         Returns: Database["public"]["Tables"]["campaigns"]["Row"]
       }
-      delay_combatant: {
-        Args: {
-          p_combatant_id: string
-        }
-        Returns: undefined
-      }
-      end_encounter: {
-        Args: {
-          p_encounter_id: string
-        }
-        Returns: undefined
-      }
-      end_my_turn: {
-        Args: {
-          p_encounter_id: string
-        }
-        Returns: Database["public"]["Tables"]["encounters"]["Row"]
-      }
       is_campaign_gm: {
         Args: {
           p_campaign_id: string
@@ -736,12 +550,6 @@ export type Database = {
           p_campaign_id: string
         }
         Returns: undefined
-      }
-      next_turn: {
-        Args: {
-          p_encounter_id: string
-        }
-        Returns: Database["public"]["Tables"]["encounters"]["Row"]
       }
       npc_health_status: {
         Args: {
@@ -769,12 +577,6 @@ export type Database = {
         }
         Returns: string
       }
-      remove_combatant: {
-        Args: {
-          p_combatant_id: string
-        }
-        Returns: undefined
-      }
       remove_condition: {
         Args: {
           p_character_id: string
@@ -789,26 +591,6 @@ export type Database = {
         }
         Returns: undefined
       }
-      remove_npc_condition: {
-        Args: {
-          p_combatant_id: string
-          p_condition_id: string
-        }
-        Returns: Database["public"]["Tables"]["npc_secrets"]["Row"]
-      }
-      reorder_combatants: {
-        Args: {
-          p_encounter_id: string
-          p_ids: string[]
-        }
-        Returns: undefined
-      }
-      resume_combatant: {
-        Args: {
-          p_combatant_id: string
-        }
-        Returns: undefined
-      }
       set_condition: {
         Args: {
           p_character_id: string
@@ -818,13 +600,6 @@ export type Database = {
         }
         Returns: Database["public"]["Tables"]["characters"]["Row"]
       }
-      set_current_combatant: {
-        Args: {
-          p_encounter_id: string
-          p_combatant_id: string
-        }
-        Returns: Database["public"]["Tables"]["encounters"]["Row"]
-      }
       set_hp: {
         Args: {
           p_character_id: string
@@ -833,29 +608,6 @@ export type Database = {
           p_max_hp?: number
         }
         Returns: Database["public"]["Tables"]["characters"]["Row"]
-      }
-      set_initiative: {
-        Args: {
-          p_combatant_id: string
-          p_initiative: number
-        }
-        Returns: undefined
-      }
-      set_npc_condition: {
-        Args: {
-          p_combatant_id: string
-          p_condition_id: string
-          p_value?: number
-          p_duration?: number
-        }
-        Returns: Database["public"]["Tables"]["npc_secrets"]["Row"]
-      }
-      set_npc_hp: {
-        Args: {
-          p_combatant_id: string
-          p_current: number
-        }
-        Returns: Database["public"]["Tables"]["npc_secrets"]["Row"]
       }
       set_resources: {
         Args: {
@@ -872,25 +624,6 @@ export type Database = {
           p_user_id: string
         }
         Returns: boolean
-      }
-      start_encounter: {
-        Args: {
-          p_campaign_id: string
-          p_name?: string
-        }
-        Returns: Database["public"]["Tables"]["encounters"]["Row"]
-      }
-      update_npc: {
-        Args: {
-          p_combatant_id: string
-          p_name?: string
-          p_hp_max?: number
-          p_ac?: number
-          p_notes?: string
-          p_visible?: boolean
-          p_show_status?: boolean
-        }
-        Returns: undefined
       }
     }
     Enums: {

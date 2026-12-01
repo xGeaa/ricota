@@ -1,6 +1,6 @@
 -- =============================================================================
 -- Reference mode: GM edits sheets, GM-only progress, XP awards, notebook.
--- Runs after 10/20: Bruno (Elandril) is seated; Ana's Brunhilda was deleted.
+-- Runs after 10: Bruno (Elandril) is seated; Ana's Brunhilda was deleted.
 -- =============================================================================
 \set ON_ERROR_STOP on
 \set gm     '''00000000-0000-4000-a000-000000000001'''
@@ -24,8 +24,13 @@ select tests.throws($$select * from public.award_xp('00000000-0000-4000-c000-000
 select tests.logout();
 
 select tests.login(:carla);
-select tests.ok(tests.rows($q$update public.characters set level = 2 where id = '00000000-0000-4000-b000-000000000003'$q$) = 1,
-  'characters outside any table level up freely');
+select tests.throws($$update public.characters set level = 2 where id = '00000000-0000-4000-b000-000000000003'$$,
+  'ricota:gm_only_progress', 'players never level themselves up, not even outside a table');
+select tests.ok(tests.rows($q$update public.characters set notes = 'solo' where id = '00000000-0000-4000-b000-000000000003'$q$) = 1,
+  'but they still edit the rest of an unseated sheet');
+select tests.ok((select count(*) from public.compendium_translations) = 0, 'everyone can read the translation cache');
+select tests.throws($$insert into public.compendium_translations (kind, entry_id, lang, data) values ('spells', 'fireball', 'es', '{}')$$,
+  'permission denied', 'only the translate function writes translations');
 select tests.logout();
 
 select tests.login(:gm);
