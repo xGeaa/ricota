@@ -2,14 +2,16 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, Card, Section, Segmented, Stepper, Text, TextField } from '@/components/ui';
+import { Button, Card, Chip, Section, Segmented, Stepper, Text, TextField } from '@/components/ui';
 import { toJson, type useUpdateCharacter } from '@/features/characters/api';
 import type { SheetModel } from '@/features/characters/useSheet';
 import { useAutosave } from '@/lib/useAutosave';
 import { rankKey } from '@/rules/proficiency';
 import type { Details, RankOverrides } from '@/rules/schemas';
-import { TRADITIONS, type Rank } from '@/rules/types';
+import { ABILITIES, TRADITIONS, type Rank } from '@/rules/types';
 import { useTheme } from '@/theme/ThemeProvider';
+import { ruleNames } from '@/i18n/names';
+import { optionGroupsFor, optionsInGroup } from '@/rules/data/classOptions';
 
 interface ProfileTabProps {
   model: SheetModel;
@@ -73,6 +75,7 @@ const OVERRIDE_KEYS: (keyof Omit<RankOverrides, 'tradition'>)[] = [
 
 export function ProfileTab({ model, canEdit, update, onDelete }: ProfileTabProps) {
   const { t } = useTranslation();
+  const names = ruleNames(t);
   const { spacing } = useTheme();
   const { character, sheet, row } = model;
   const [notes, setNotes] = useState(character.notes);
@@ -114,10 +117,14 @@ export function ProfileTab({ model, canEdit, update, onDelete }: ProfileTabProps
           {[
             [
               t('wizard.steps.ancestry.title'),
-              `${t(`rules.ancestries.${row.ancestry_id}.name`)}${row.heritage_id ? ` · ${t(`rules.heritages.${row.heritage_id}`)}` : ''}`,
+              `${names.ancestry(row.ancestry_id)}${row.heritage_id ? ` · ${names.heritage(row.heritage_id)}` : ''}`,
             ],
-            [t('wizard.steps.background.title'), t(`rules.backgrounds.${row.background_id}`)],
+            [t('wizard.steps.background.title'), names.background(row.background_id)],
             [t('wizard.steps.class.title'), t(`rules.classes.${row.class_id}.name`)],
+            ...Object.entries(character.details.options ?? {}).map(([group, id]) => [
+              t(`rules.optionGroups.${group}`, { defaultValue: group }),
+              names.option(id),
+            ]),
             [t('wizard.keyAbility'), t(`rules.abilities.${character.keyAbility}.name`)],
             [t('sheet.size'), sheet.ancestry ? t(`rules.sizes.${sheet.ancestry.size}`) : '—'],
             [t('sheet.vision'), sheet.ancestry ? t(`rules.vision.${sheet.ancestry.vision}`) : '—'],
@@ -192,6 +199,50 @@ export function ProfileTab({ model, canEdit, update, onDelete }: ProfileTabProps
                 max={999}
                 step={10}
               />
+              {optionGroupsFor(character.classId).map((group) => (
+                <View key={group} style={{ gap: 4 }}>
+                  <Text variant="label">{t(`rules.optionGroups.${group}`)}</Text>
+                  <View style={styles.chips}>
+                    {optionsInGroup(group).map((o) => (
+                      <Chip
+                        key={o.id}
+                        size="sm"
+                        label={names.option(o.id)}
+                        selected={character.details.options?.[group] === o.id}
+                        onPress={() =>
+                          update.mutate({
+                            details: toJson({
+                              ...character.details,
+                              options: { ...character.details.options, [group]: o.id },
+                            }),
+                          })
+                        }
+                      />
+                    ))}
+                  </View>
+                </View>
+              ))}
+              <Text variant="label">{t('wizard.manualScores')}</Text>
+              <Text variant="caption" color="textMuted">
+                {t('wizard.manualScoresHint')}
+              </Text>
+              {ABILITIES.map((a) => (
+                <Stepper
+                  key={a}
+                  label={`${t(`rules.abilities.${a}.name`)} (${sheet.scores[a]})`}
+                  value={character.boosts.manual?.[a] ?? 0}
+                  min={-8}
+                  max={12}
+                  onChange={(v) =>
+                    update.mutate({
+                      ability_boosts: toJson({
+                        ...character.boosts,
+                        manual: { ...character.boosts.manual, [a]: v },
+                      }),
+                    })
+                  }
+                />
+              ))}
               {sheet.classData?.spellcasting ? (
                 <Segmented
                   label={t('sheet.tradition')}
@@ -260,6 +311,7 @@ export function ProfileTab({ model, canEdit, update, onDelete }: ProfileTabProps
 }
 
 const styles = StyleSheet.create({
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   kv: { flexDirection: 'row', alignItems: 'center', minHeight: 32, gap: 12 },
   flex: { flex: 1 },
 });

@@ -43,6 +43,7 @@ import { ProfileTab } from './ProfileTab';
 import { SkillsTab } from './SkillsTab';
 import { SpellsTab } from './SpellsTab';
 import { StatSheet, type StatTarget } from './StatSheet';
+import { ruleNames } from '@/i18n/names';
 
 type TabKey = 'combat' | 'skills' | 'spells' | 'inventory' | 'feats' | 'profile';
 
@@ -55,6 +56,7 @@ interface CharacterSheetProps {
 
 export function CharacterSheet({ characterId, campaignId, isGm = false }: CharacterSheetProps) {
   const { t } = useTranslation();
+  const names = ruleNames(t);
   const router = useRouter();
   const { spacing } = useTheme();
   const { width } = useWindowDimensions();
@@ -142,9 +144,7 @@ export function CharacterSheet({ characterId, campaignId, isGm = false }: Charac
           </Text>
           <Text variant="caption" color="textMuted">
             {[
-              row.heritage_id
-                ? t(`rules.heritages.${row.heritage_id}`)
-                : t(`rules.ancestries.${row.ancestry_id}.name`),
+              row.heritage_id ? names.heritage(row.heritage_id) : names.ancestry(row.ancestry_id),
               t(`rules.classes.${row.class_id}.name`),
               t('common.levelShort', { level: row.level }),
             ].join(' · ')}

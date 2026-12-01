@@ -13,9 +13,12 @@ import {
   Text,
   TextField,
 } from '@/components/ui';
+import { FeatPicker } from '@/components/character/catalog/FeatPicker';
 import { toJson, type useUpdateCharacter } from '@/features/characters/api';
 import type { SheetModel } from '@/features/characters/useSheet';
 import { newEntryId } from '@/rules/character';
+import { heritageById } from '@/rules/data/ancestries';
+import type { CatalogFeat } from '@/rules/data/catalog';
 import { ACTION_COSTS, FEAT_TYPES, type Action, type Feat } from '@/rules/schemas';
 import { confirm } from '@/stores/feedback';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -32,6 +35,24 @@ export function FeatsTab({ model, canEdit, update }: FeatsTabProps) {
   const { character, sheet } = model;
   const [feat, setFeat] = useState<Feat | null>(null);
   const [action, setAction] = useState<Action | null>(null);
+  const [picking, setPicking] = useState(false);
+  const heritage = heritageById(character.heritageId);
+  const addFromCatalog = (f: CatalogFeat) => {
+    update.mutate({
+      feats: toJson([
+        ...character.feats,
+        {
+          id: newEntryId('feat'),
+          ref: f.id,
+          name: f.name.slice(0, 60),
+          type: f.type,
+          level: Math.min(character.level, Math.max(1, f.level)),
+          notes: '',
+        },
+      ]),
+    });
+    setPicking(false);
+  };
   const features = sheet.classData?.features.filter(([lvl]) => lvl <= character.level) ?? [];
 
   const saveFeat = (f: Feat) => {
@@ -108,21 +129,30 @@ export function FeatsTab({ model, canEdit, update }: FeatsTabProps) {
         title={t('sheet.feats')}
         action={
           canEdit ? (
-            <Button
-              size="sm"
-              variant="ghost"
-              icon="plus"
-              label={t('common.add')}
-              onPress={() =>
-                setFeat({
-                  id: newEntryId('feat'),
-                  name: '',
-                  type: 'class',
-                  level: character.level,
-                  notes: '',
-                })
-              }
-            />
+            <View style={styles.row}>
+              <Button
+                size="sm"
+                variant="ghost"
+                icon="format-list-bulleted"
+                label={t('catalog.fromCatalog')}
+                onPress={() => setPicking(true)}
+              />
+              <Button
+                size="sm"
+                variant="ghost"
+                icon="plus"
+                label={t('common.add')}
+                onPress={() =>
+                  setFeat({
+                    id: newEntryId('feat'),
+                    name: '',
+                    type: 'class',
+                    level: character.level,
+                    notes: '',
+                  })
+                }
+              />
+            </View>
           ) : null
         }>
         {character.feats.length === 0 ? (
@@ -169,6 +199,24 @@ export function FeatsTab({ model, canEdit, update }: FeatsTabProps) {
         </Section>
       ) : null}
 
+      <BottomSheet
+        visible={picking}
+        onClose={() => setPicking(false)}
+        title={t('catalog.catalogTitle')}
+        subtitle={t('sheet.feats')}
+        maxHeightRatio={0.92}>
+        {picking ? (
+          <FeatPicker
+            types={['class', 'ancestry', 'skill', 'general']}
+            ancestryOwners={[character.ancestryId, ...(heritage && !heritage.ancestry ? [heritage.id] : [])]}
+            classId={character.classId}
+            maxLevel={character.level}
+            taken={new Set(character.feats.flatMap((f) => (f.ref ? [f.ref] : [])))}
+            onPick={addFromCatalog}
+            allowAny
+          />
+        ) : null}
+      </BottomSheet>
       <FeatEditor
         feat={feat}
         isNew={!!feat && !character.feats.some((x) => x.id === feat.id)}

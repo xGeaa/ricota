@@ -21,6 +21,8 @@ export interface AbilityBoosts {
   free: Ability[];
   /** Four boosts at levels 5, 10, 15 and 20, keyed by level. */
   levels: Partial<Record<string, Ability[]>>;
+  /** Free mode: score adjustments applied after every boost and flaw. */
+  manual?: Partial<Record<Ability, number>>;
 }
 
 export const emptyBoosts = (): AbilityBoosts => ({
@@ -34,7 +36,7 @@ export const emptyBoosts = (): AbilityBoosts => ({
 
 export type AbilityScores = Record<Ability, number>;
 
-export type BoostSource = 'ancestry' | 'background' | 'class' | 'free' | `level-${number}`;
+export type BoostSource = 'ancestry' | 'background' | 'class' | 'free' | 'manual' | `level-${number}`;
 
 export interface AbilityStep {
   source: BoostSource;
@@ -101,6 +103,10 @@ export function computeAbilityScores(input: AbilityInput): AbilityScores {
   const scores = Object.fromEntries(ABILITIES.map((a) => [a, 10])) as AbilityScores;
   for (const step of abilitySteps(input)) {
     scores[step.ability] = step.delta > 0 ? applyBoost(scores[step.ability]) : scores[step.ability] - 2;
+  }
+  for (const a of ABILITIES) {
+    const delta = input.boosts.manual?.[a] ?? 0;
+    if (delta) scores[a] = Math.max(1, Math.min(30, scores[a] + delta));
   }
   return scores;
 }

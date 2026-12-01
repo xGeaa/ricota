@@ -16,11 +16,13 @@ import {
   TextField,
   Toggle,
 } from '@/components/ui';
+import { EquipmentPicker } from '@/components/character/catalog/EquipmentPicker';
 import { toJson, type useUpdateCharacter } from '@/features/characters/api';
 import type { SheetModel } from '@/features/characters/useSheet';
 import { newEntryId } from '@/rules/character';
+import { inventoryFromCatalog, type CatalogItem, type EquipmentKind } from '@/rules/data/catalog';
 import { ITEM_KINDS, type Currency, type InventoryItem } from '@/rules/schemas';
-import { confirm } from '@/stores/feedback';
+import { confirm, toast } from '@/stores/feedback';
 import { useTheme } from '@/theme/ThemeProvider';
 
 interface InventoryTabProps {
@@ -31,6 +33,16 @@ interface InventoryTabProps {
 
 const COINS: (keyof Currency)[] = ['pp', 'gp', 'sp', 'cp'];
 
+const totalCp = (c: Currency): number => c.pp * 1000 + c.gp * 100 + c.sp * 10 + c.cp;
+
+/** Pays a price, keeping platinum where possible and making change in gold, silver and copper. */
+export function spend(currency: Currency, price: number): Currency {
+  const left = Math.max(0, totalCp(currency) - price);
+  const pp = Math.min(currency.pp, Math.floor(left / 1000));
+  const rest = left - pp * 1000;
+  return { pp, gp: Math.floor(rest / 100), sp: Math.floor((rest % 100) / 10), cp: rest % 10 };
+}
+
 export const bulkLabel = (bulk: number, t: (k: string) => string): string =>
   bulk === 0 ? '—' : bulk < 1 ? t('sheet.bulkLight') : String(bulk);
 
@@ -40,6 +52,24 @@ export function InventoryTab({ model, canEdit, update }: InventoryTabProps) {
   const { character, sheet } = model;
   const [editing, setEditing] = useState<InventoryItem | null>(null);
   const [coinDraft, setCoinDraft] = useState<Record<string, string>>({});
+  const [shopping, setShopping] = useState(false);
+  const [pay, setPay] = useState(true);
+  const purse = totalCp(character.currency);
+
+  const buy = (kind: EquipmentKind, entry: CatalogItem) => {
+    const item = inventoryFromCatalog(kind, entry, newEntryId('item'));
+    // New armor or shields are not worn automatically if one is already equipped.
+    if (item.worn && character.inventory.some((i) => i.worn && i.kind === item.kind)) item.worn = false;
+    if (pay && entry.price > purse) {
+      toast(t('catalog.notEnoughMoney'), { tone: 'warning' });
+      return;
+    }
+    update.mutate({
+      inventory: toJson([...character.inventory, item]),
+      ...(pay && entry.price ? { currency: toJson(spend(character.currency, entry.price)) } : {}),
+    });
+    toast(t('catalog.added', { name: entry.name }), { tone: 'success', icon: 'bag-personal-outline' });
+  };
 
   const saveItems = (inventory: InventoryItem[]) => update.mutate({ inventory: toJson(inventory) });
   const toggle = (item: InventoryItem, key: 'worn' | 'invested') =>
@@ -143,13 +173,22 @@ export function InventoryTab({ model, canEdit, update }: InventoryTabProps) {
         title={t('sheet.items')}
         action={
           canEdit ? (
-            <Button
-              size="sm"
-              variant="ghost"
-              icon="plus"
-              label={t('common.add')}
-              onPress={() => setEditing(blank())}
-            />
+            <View style={styles.row}>
+              <Button
+                size="sm"
+                variant="ghost"
+                icon="storefront-outline"
+                label={t('catalog.fromCatalog')}
+                onPress={() => setShopping(true)}
+              />
+              <Button
+                size="sm"
+                variant="ghost"
+                icon="plus"
+                label={t('common.add')}
+                onPress={() => setEditing(blank())}
+              />
+            </View>
           ) : null
         }>
         {character.inventory.length === 0 ? (
@@ -206,6 +245,24 @@ export function InventoryTab({ model, canEdit, update }: InventoryTabProps) {
         )}
       </Section>
 
+      <BottomSheet
+        visible={shopping}
+        onClose={() => setShopping(false)}
+        title={t('catalog.catalogTitle')}
+        subtitle={t('sheet.items')}
+        maxHeightRatio={0.92}>
+        {shopping ? (
+          <View style={{ gap: spacing.md }}>
+            <Toggle
+              label={t('catalog.pay')}
+              description={t('catalog.payHint')}
+              value={pay}
+              onChange={setPay}
+            />
+            <EquipmentPicker onAdd={buy} budgetLeft={pay ? purse : null} />
+          </View>
+        ) : null}
+      </BottomSheet>
       <ItemEditor
         item={editing}
         isNew={!!editing && !character.inventory.some((i) => i.id === editing.id)}

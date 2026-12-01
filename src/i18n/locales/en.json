@@ -26,7 +26,9 @@
     "saving": "Saving…",
     "search": "Search",
     "unsaved": "Unsaved changes",
-    "you": "you"
+    "you": "you",
+    "loading": "Loading…",
+    "removeNamed": "Remove {{name}}"
   },
   "a11y": {
     "decrease": "Decrease {{label}}",
@@ -210,6 +212,14 @@
       "summary": {
         "title": "Summary",
         "subtitle": "Review your hero before bringing them to life."
+      },
+      "feats": {
+        "title": "Feats",
+        "subtitle": "Pick your 1st-level feats from the list. Tap the book to read what they do."
+      },
+      "equipment": {
+        "title": "Equipment",
+        "subtitle": "Buy weapons, armor and gear with your starting 15 gp."
       }
     },
     "name": "Name",
@@ -267,8 +277,38 @@
       "class": "Pick a class.",
       "keyAbility": "Pick the key attribute.",
       "boosts": "Complete all attribute boosts.",
-      "skills": "Finish choosing skills."
-    }
+      "skills": "Finish choosing skills.",
+      "classOption": "Choose your class options.",
+      "feats": "Pick your 1st-level feats.",
+      "budget": "You are over budget."
+    },
+    "freeMode": "Free mode",
+    "freeModeHint": "No restrictions: skip the creation rules and adjust attributes by hand. Handy for conversions or house rules.",
+    "freeModeSummary": "Created in free mode: the rules were not checked.",
+    "ancestrySearch": "Tanuki, kitsune, catfolk…",
+    "versatileHeritages": "Versatile heritages",
+    "versatileHeritagesHint": "Changeling, nephilim, dhampir… work with any ancestry.",
+    "backgroundSearch": "Name, skill or lore…",
+    "skillOfChoice": "Skill of your choice",
+    "optionSkills": "Trains: {{list}}",
+    "optionTradition": "Tradition: {{tradition}}",
+    "manualScores": "Manual adjustments",
+    "manualScoresHint": "Add or subtract points from each attribute after the boosts.",
+    "classOptions": "Class options",
+    "backgroundFeat": "From background: {{name}}",
+    "automatic": "Automatic",
+    "chosenFeats": "Chosen feats",
+    "customFeat": "Custom feat",
+    "customFeatHint": "Not in the list (homebrew, another book)? Type it in.",
+    "budget": "Money available",
+    "budgetA11y": "Spent {{spent}} of {{total}}",
+    "budgetHint": "You start with 15 gp. Whatever you do not spend stays in your purse.",
+    "budgetFree": "Free mode: you can go over budget.",
+    "cart": "Your gear",
+    "cartEmpty": "No gear picked yet. You can also add it later from the inventory.",
+    "less": "One less {{name}}",
+    "more": "One more {{name}}",
+    "emptyCart": "Clear"
   },
   "sheet": {
     "tabs": {
@@ -511,7 +551,8 @@
     "deleteTitle": "Delete {{name}}?",
     "deleteMessage": "The sheet will be erased forever and leave its campaign seat.",
     "deleted": "{{name}} was deleted",
-    "gmEditing": "GM mode: you can change HP, conditions and resources"
+    "gmEditing": "GM mode: you can change HP, conditions and resources",
+    "featName": "Feat name"
   },
   "levelUp": {
     "title": "Level up",
@@ -807,6 +848,190 @@
       "orc": {
         "name": "Orc",
         "summary": "Strong and proud, toughened by hardship."
+      },
+      "anadi": {
+        "name": "Anadi",
+        "summary": "Reserved spider folk, weavers and artisans of the jungle."
+      },
+      "android": {
+        "name": "Android",
+        "summary": "Synthetic beings slowly discovering their emotions."
+      },
+      "athamaru": {
+        "name": "Athamaru",
+        "summary": "Reef-dwelling fish folk bound tightly to their community."
+      },
+      "automaton": {
+        "name": "Automaton",
+        "summary": "A soul housed in a body of metal and magic."
+      },
+      "awakened-animal": {
+        "name": "Awakened Animal",
+        "summary": "Animals that have gained intellect and a voice."
+      },
+      "azarketi": {
+        "name": "Azarketi",
+        "summary": "Amphibious folk of harbors, rivers and seas."
+      },
+      "bugbear": {
+        "name": "Bugbear",
+        "summary": "Burly, stealthy and fond of a good scare."
+      },
+      "catfolk": {
+        "name": "Catfolk",
+        "summary": "Curious and agile, always after the next adventure."
+      },
+      "centaur": {
+        "name": "Centaur",
+        "summary": "Half humanoid, half horse; tireless travelers."
+      },
+      "conrasu": {
+        "name": "Conrasu",
+        "summary": "Beings of light encased in wood who seek order."
+      },
+      "dragonet": {
+        "name": "Dragonet",
+        "summary": "Tiny dragons with big egos."
+      },
+      "faun": {
+        "name": "Faun",
+        "summary": "Festive fey with goat legs."
+      },
+      "fetchling": {
+        "name": "Fetchling",
+        "summary": "Folk shaped by the Shadow Plane."
+      },
+      "fleshwarp": {
+        "name": "Fleshwarp",
+        "summary": "Bodies reshaped by magic or alchemy."
+      },
+      "ghoran": {
+        "name": "Ghoran",
+        "summary": "Plants with souls that are reborn from their seed."
+      },
+      "goloma": {
+        "name": "Goloma",
+        "summary": "Many-eyed folk, cautious and watchful."
+      },
+      "gremlin": {
+        "name": "Gremlin",
+        "summary": "Tiny fey who love to break things."
+      },
+      "hobgoblin": {
+        "name": "Hobgoblin",
+        "summary": "Disciplined, organized and tough."
+      },
+      "jotunborn": {
+        "name": "Jotunborn",
+        "summary": "Descendants of giants, large and wise."
+      },
+      "kashrishi": {
+        "name": "Kashrishi",
+        "summary": "Crystal-horned folk with psychic gifts."
+      },
+      "kholo": {
+        "name": "Kholo",
+        "summary": "Hyena folk of fierce, loyal clans."
+      },
+      "kitsune": {
+        "name": "Kitsune",
+        "summary": "Shapeshifting foxes, clever and charming."
+      },
+      "kobold": {
+        "name": "Kobold",
+        "summary": "Small kin of dragons, clever trap-makers."
+      },
+      "lizardfolk": {
+        "name": "Lizardfolk",
+        "summary": "Patient and wise masters of the marshes."
+      },
+      "merfolk": {
+        "name": "Merfolk",
+        "summary": "Fish-tailed dwellers of the sea."
+      },
+      "minotaur": {
+        "name": "Minotaur",
+        "summary": "Large, strong and famously stubborn."
+      },
+      "nagaji": {
+        "name": "Nagaji",
+        "summary": "Loyal, scaled serpent folk."
+      },
+      "nymph": {
+        "name": "Nymph",
+        "summary": "Fey bound to a natural place."
+      },
+      "poppet": {
+        "name": "Poppet",
+        "summary": "Dolls and figures brought to life."
+      },
+      "ratfolk": {
+        "name": "Ratfolk",
+        "summary": "Inventive ysoki, traders and hoarders."
+      },
+      "samsaran": {
+        "name": "Samsaran",
+        "summary": "Souls who remember fragments of past lives."
+      },
+      "sarangay": {
+        "name": "Sarangay",
+        "summary": "Bull folk with gems in their horns."
+      },
+      "shisk": {
+        "name": "Shisk",
+        "summary": "Spiny keepers of hidden knowledge."
+      },
+      "shoony": {
+        "name": "Shoony",
+        "summary": "Small, humble and hardworking canine folk."
+      },
+      "skeleton": {
+        "name": "Skeleton",
+        "summary": "Undead with a will of their own."
+      },
+      "sprite": {
+        "name": "Sprite",
+        "summary": "Tiny, glowing fey."
+      },
+      "strix": {
+        "name": "Strix",
+        "summary": "Winged folk, proud and territorial."
+      },
+      "surki": {
+        "name": "Surki",
+        "summary": "Insect folk changed by the magic they absorb."
+      },
+      "tanuki": {
+        "name": "Tanuki",
+        "summary": "Shapeshifting pranksters who live in the moment."
+      },
+      "tengu": {
+        "name": "Tengu",
+        "summary": "Crow folk, collectors and swordfighters."
+      },
+      "tripkee": {
+        "name": "Tripkee",
+        "summary": "Small climbing frog folk of the jungle."
+      },
+      "vanara": {
+        "name": "Vanara",
+        "summary": "Curious, agile monkey folk."
+      },
+      "vishkanya": {
+        "name": "Vishkanya",
+        "summary": "Stealthy folk with venomous blood."
+      },
+      "wayang": {
+        "name": "Wayang",
+        "summary": "Small shadow folk who love art."
+      },
+      "yaksha": {
+        "name": "Yaksha",
+        "summary": "Spirit guardians seeking redemption."
+      },
+      "yaoguai": {
+        "name": "Yaoguai",
+        "summary": "Objects or animals that awakened to life."
       }
     },
     "heritages": {
@@ -848,7 +1073,23 @@
       "battle-ready-orc": "Battle-ready orc",
       "deep-orc": "Deep orc",
       "hold-scarred-orc": "Hold-scarred orc",
-      "winter-orc": "Winter orc"
+      "winter-orc": "Winter orc",
+      "ardande": "Ardande",
+      "beastkin": "Beastkin",
+      "changeling": "Changeling",
+      "dhampir": "Dhampir",
+      "dragonblood": "Dragonblood",
+      "duskwalker": "Duskwalker",
+      "fadrim": "Fadrim",
+      "hungerseed": "Hungerseed",
+      "naari": "Naari",
+      "nephilim": "Nephilim",
+      "oread": "Oread",
+      "reflection": "Reflection",
+      "suli": "Suli",
+      "sylph": "Sylph",
+      "talos": "Talos",
+      "undine": "Undine"
     },
     "backgrounds": {
       "acolyte": "Acolyte",
@@ -1295,7 +1536,167 @@
     },
     "sizes": {
       "small": "Small",
-      "medium": "Medium"
+      "medium": "Medium",
+      "tiny": "Tiny",
+      "large": "Large"
+    },
+    "rarity": {
+      "common": "Common",
+      "uncommon": "Uncommon",
+      "rare": "Rare",
+      "unique": "Unique"
+    },
+    "optionGroups": {
+      "alchemist-research-field": "Research field",
+      "barbarian-instinct": "Instinct",
+      "bard-muse": "Muse",
+      "champion-cause": "Cause",
+      "cleric-doctrine": "Doctrine",
+      "druid-order": "Order",
+      "ranger-hunters-edge": "Hunter's edge",
+      "rogue-racket": "Racket",
+      "sorcerer-bloodline": "Bloodline",
+      "wizard-arcane-school": "Arcane school",
+      "wizard-arcane-thesis": "Arcane thesis"
+    },
+    "options": {
+      "bomber": "Bomber",
+      "chirurgeon": "Chirurgeon",
+      "mutagenist": "Mutagenist",
+      "toxicologist": "Toxicologist",
+      "animal-instinct": "Animal Instinct",
+      "decay-instinct": "Decay Instinct",
+      "dragon-instinct": "Dragon Instinct",
+      "elemental-instinct": "Elemental Instinct",
+      "fury-instinct": "Fury Instinct",
+      "giant-instinct": "Giant Instinct",
+      "ligneous-instinct": "Ligneous Instinct",
+      "spirit-instinct": "Spirit Instinct",
+      "superstition-instinct": "Superstition Instinct",
+      "enigma": "Enigma",
+      "maestro": "Maestro",
+      "polymath": "Polymath",
+      "trickster": "Trickster",
+      "warrior": "Warrior",
+      "zoophonia": "Zoophonia",
+      "desecration": "Desecration",
+      "grandeur": "Grandeur",
+      "iniquity": "Iniquity",
+      "justice": "Justice",
+      "liberation": "Liberation",
+      "obedience": "Obedience",
+      "redemption": "Redemption",
+      "battle-creed": "Battle Creed",
+      "cloistered-cleric": "Cloistered Cleric",
+      "warpriest": "Warpriest",
+      "animal-order": "Animal Order",
+      "cultivation-order": "Cultivation Order",
+      "flame-order": "Flame Order",
+      "leaf-order": "Leaf Order",
+      "spore-order": "Spore Order",
+      "stone-order": "Stone Order",
+      "storm-order": "Storm Order",
+      "untamed-order": "Untamed Order",
+      "wave-order": "Wave Order",
+      "flurry": "Flurry",
+      "outwit": "Outwit",
+      "precision": "Precision",
+      "vindicator": "Vindicator",
+      "avenger": "Avenger",
+      "eldritch-trickster": "Eldritch Trickster",
+      "mastermind": "Mastermind",
+      "ruffian": "Ruffian",
+      "scoundrel": "Scoundrel",
+      "thief": "Thief",
+      "aberrant": "Aberrant",
+      "angelic": "Angelic",
+      "demonic": "Demonic",
+      "diabolic": "Diabolic",
+      "draconic": "Draconic",
+      "elemental": "Elemental",
+      "fey": "Fey",
+      "genie": "Genie",
+      "hag": "Hag",
+      "imperial": "Imperial",
+      "nymph": "Nymph",
+      "phoenix": "Phoenix",
+      "psychopomp": "Psychopomp",
+      "shadow": "Shadow",
+      "undead": "Undead",
+      "school-of-battle-magic": "School of Battle Magic",
+      "school-of-civic-wizardry": "School of Civic Wizardry",
+      "school-of-mentalism": "School of Mentalism",
+      "school-of-protean-form": "School of Protean Form",
+      "school-of-the-boundary": "School of the Boundary",
+      "school-of-unified-magical-theory": "School of Unified Magical Theory",
+      "school-of-ars-grammatica": "School of Ars Grammatica",
+      "school-of-rooted-wisdom": "School of Rooted Wisdom",
+      "experimental-spellshaping": "Experimental Spellshaping",
+      "improved-familiar-attunement": "Improved Familiar Attunement",
+      "spell-blending": "Spell Blending",
+      "spell-substitution": "Spell Substitution",
+      "staff-nexus": "Staff Nexus"
     }
+  },
+  "catalog": {
+    "search": "Search",
+    "rarity": "Rarity",
+    "allRarities": "All",
+    "showMore_one": "Show more ({{count}} left)",
+    "showMore_other": "Show more ({{count}} left)",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "featType": "Feat type",
+    "featTypes": {
+      "ancestry": "Ancestry",
+      "class": "Class",
+      "skill": "Skill",
+      "general": "General",
+      "custom": "Custom"
+    },
+    "featPlaceholder": "Name, trait or prerequisite…",
+    "anyFeat": "Show every feat",
+    "anyFeatHint": "Ignores level and ancestry/class limits.",
+    "empty": "Nothing here",
+    "emptyHint": "Try another search or change the rarity filter.",
+    "alreadyTaken": "Already taken",
+    "tapToAdd": "Tap to add it",
+    "prereqs": "Prerequisites: {{list}}",
+    "readRules": "Read “{{name}}” on Archives of Nethys",
+    "add": "Add {{name}}",
+    "equipmentKind": "Item type",
+    "kinds": {
+      "weapons": "Weapons",
+      "armor": "Armor",
+      "shields": "Shields",
+      "gear": "Gear"
+    },
+    "placeholders": {
+      "weapons": "Sword, bow, group, trait…",
+      "armor": "Leather, chain, light…",
+      "shields": "Wooden, steel…",
+      "gear": "Rope, potion, torch…"
+    },
+    "free": "Free",
+    "gp_one": "{{count}} gp",
+    "gp_other": "{{count}} gp",
+    "sp_one": "{{count}} sp",
+    "sp_other": "{{count}} sp",
+    "cp_one": "{{count}} cp",
+    "cp_other": "{{count}} cp",
+    "range": "Range {{range}} ft",
+    "twoHands": "Two hands",
+    "acBonus": "+{{value}} AC",
+    "dexCap": "Dex cap +{{value}}",
+    "strength": "Str {{value}}",
+    "hardness": "Hardness {{value}}",
+    "shieldHp": "{{value}} HP",
+    "consumable": "Consumable",
+    "fromCatalog": "Pick from the list",
+    "catalogTitle": "Catalogue",
+    "pay": "Pay with the character's money",
+    "payHint": "Deducts the price from the coins.",
+    "added": "“{{name}}” added",
+    "notEnoughMoney": "Not enough money"
   }
 }

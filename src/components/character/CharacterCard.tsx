@@ -9,6 +9,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 
 import { ClassEmblem } from './ClassEmblem';
 import { HpBar } from './HpBar';
+import { ruleNames } from '@/i18n/names';
 
 interface CharacterCardProps {
   row: CharacterRow;
@@ -20,11 +21,12 @@ interface CharacterCardProps {
 
 export function CharacterCard({ row, seatedIn, onPress, selected, disabledReason }: CharacterCardProps) {
   const { t } = useTranslation();
+  const names = ruleNames(t);
   const { spacing } = useTheme();
   const flashKey = useFlashKey(row.id);
   const { sheet } = sheetModelOf(row);
   const subtitle = [
-    t(`rules.ancestries.${row.ancestry_id}.name`, { defaultValue: row.ancestry_id }),
+    names.ancestry(row.ancestry_id),
     t(`rules.classes.${row.class_id}.name`, { defaultValue: row.class_id }),
     t('common.levelShort', { level: row.level }),
   ].join(' · ');

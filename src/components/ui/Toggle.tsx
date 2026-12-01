@@ -1,4 +1,4 @@
-import { StyleSheet, Switch, View } from 'react-native';
+import { StyleSheet, Switch, View, Pressable } from 'react-native';
 
 import { haptic } from '@/lib/haptics';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -18,7 +18,15 @@ interface ToggleProps {
 export function Toggle({ label, description, value, onChange, icon, disabled }: ToggleProps) {
   const { colors, spacing } = useTheme();
   return (
-    <View style={[styles.row, { gap: spacing.md, minHeight: 48 }]}>
+    // The whole row toggles (bigger touch target); screen readers use the switch.
+    <Pressable
+      accessible={false}
+      disabled={disabled}
+      onPress={() => {
+        haptic('select');
+        onChange(!value);
+      }}
+      style={[styles.row, { gap: spacing.md, minHeight: 48 }]}>
       {icon ? <Icon name={icon} color="textMuted" /> : null}
       <View style={styles.text}>
         <Text variant="bodyStrong">{label}</Text>
@@ -41,7 +49,7 @@ export function Toggle({ label, description, value, onChange, icon, disabled }: 
         thumbColor={colors.surfaceRaised}
         ios_backgroundColor={colors.borderStrong}
       />
-    </View>
+    </Pressable>
   );
 }
 

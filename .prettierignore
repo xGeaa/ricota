@@ -7,3 +7,5 @@ supabase/**/*.sql
 assets
 dist
 supabase/.temp
+src/rules/data/pf2e
+wrangler.jsonc

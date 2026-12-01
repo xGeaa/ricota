@@ -39,7 +39,8 @@ export type ArmorCategory = (typeof ARMOR_CATEGORIES)[number];
 export const TRADITIONS = ['arcane', 'divine', 'occult', 'primal'] as const;
 export type Tradition = (typeof TRADITIONS)[number];
 
-export type Size = 'small' | 'medium';
+export type Size = 'tiny' | 'small' | 'medium' | 'large';
+export type Rarity = 'common' | 'uncommon' | 'rare' | 'unique';
 export type Vision = 'normal' | 'low-light' | 'darkvision';
 
 /**

@@ -26,7 +26,9 @@
     "saving": "Guardando…",
     "search": "Buscar",
     "unsaved": "Cambios sin guardar",
-    "you": "tú"
+    "you": "tú",
+    "loading": "Cargando…",
+    "removeNamed": "Quitar {{name}}"
   },
   "a11y": {
     "decrease": "Reducir {{label}}",
@@ -210,6 +212,14 @@
       "summary": {
         "title": "Resumen",
         "subtitle": "Revisa a tu héroe antes de darle vida."
+      },
+      "feats": {
+        "title": "Dotes",
+        "subtitle": "Elige las dotes de nivel 1 de la lista. Toca el libro para leer qué hacen."
+      },
+      "equipment": {
+        "title": "Equipo",
+        "subtitle": "Compra armas, armadura y equipo con tus 15 po iniciales."
       }
     },
     "name": "Nombre",
@@ -267,8 +277,38 @@
       "class": "Elige una clase.",
       "keyAbility": "Elige la característica clave.",
       "boosts": "Completa todos los bonos de característica.",
-      "skills": "Completa la selección de habilidades."
-    }
+      "skills": "Completa la selección de habilidades.",
+      "classOption": "Elige las opciones de tu clase.",
+      "feats": "Completa las dotes de nivel 1.",
+      "budget": "Te has pasado del presupuesto."
+    },
+    "freeMode": "Modo libre",
+    "freeModeHint": "Sin restricciones: puedes saltarte las reglas de creación y ajustar atributos a mano. Útil para conversiones o reglas de la casa.",
+    "freeModeSummary": "Creado en modo libre: las reglas no se han comprobado.",
+    "ancestrySearch": "Tanuki, kitsune, gato…",
+    "versatileHeritages": "Herencias versátiles",
+    "versatileHeritagesHint": "Cambiante, nefilim, dhampir… valen para cualquier ascendencia.",
+    "backgroundSearch": "Nombre, habilidad o saber…",
+    "skillOfChoice": "Habilidad a elegir",
+    "optionSkills": "Entrena: {{list}}",
+    "optionTradition": "Tradición: {{tradition}}",
+    "manualScores": "Ajustes manuales",
+    "manualScoresHint": "Suma o resta puntos a cada característica después de los bonos.",
+    "classOptions": "Opciones de clase",
+    "backgroundFeat": "Del trasfondo: {{name}}",
+    "automatic": "Automática",
+    "chosenFeats": "Dotes elegidas",
+    "customFeat": "Dote personalizada",
+    "customFeatHint": "Si no está en la lista (homebrew, otro libro), escríbela.",
+    "budget": "Dinero disponible",
+    "budgetA11y": "Gastado {{spent}} de {{total}}",
+    "budgetHint": "Empiezas con 15 po. Lo que no gastes se queda en tu bolsa.",
+    "budgetFree": "Modo libre: puedes pasarte del presupuesto.",
+    "cart": "Tu equipo",
+    "cartEmpty": "Aún no has elegido equipo. Puedes hacerlo luego desde el inventario.",
+    "less": "Uno menos de {{name}}",
+    "more": "Uno más de {{name}}",
+    "emptyCart": "Vaciar"
   },
   "sheet": {
     "tabs": {
@@ -511,7 +551,8 @@
     "deleteTitle": "¿Eliminar a {{name}}?",
     "deleteMessage": "Se borrará la ficha para siempre y dejará su asiento en la partida.",
     "deleted": "{{name}} ha sido eliminado",
-    "gmEditing": "Modo GM: puedes cambiar PG, condiciones y recursos"
+    "gmEditing": "Modo GM: puedes cambiar PG, condiciones y recursos",
+    "featName": "Nombre de la dote"
   },
   "levelUp": {
     "title": "Subir de nivel",
@@ -807,6 +848,190 @@
       "orc": {
         "name": "Orco",
         "summary": "Fuertes y orgullosos, endurecidos por la adversidad."
+      },
+      "anadi": {
+        "name": "Anadi",
+        "summary": "Gente araña reservada, tejedora y artesana de la selva."
+      },
+      "android": {
+        "name": "Androide",
+        "summary": "Seres sintéticos que van descubriendo sus emociones."
+      },
+      "athamaru": {
+        "name": "Athamaru",
+        "summary": "Gente pez de los arrecifes, muy unida a su comunidad."
+      },
+      "automaton": {
+        "name": "Autómata",
+        "summary": "Un alma encerrada en un cuerpo de metal y magia."
+      },
+      "awakened-animal": {
+        "name": "Animal despertado",
+        "summary": "Animales que han ganado intelecto y voz propia."
+      },
+      "azarketi": {
+        "name": "Azarketi",
+        "summary": "Gente anfibia de puertos, ríos y mares."
+      },
+      "bugbear": {
+        "name": "Bugbear",
+        "summary": "Corpulentos, sigilosos y amantes de asustar."
+      },
+      "catfolk": {
+        "name": "Gente gato",
+        "summary": "Curiosos y ágiles, siempre buscando la próxima aventura."
+      },
+      "centaur": {
+        "name": "Centauro",
+        "summary": "Mitad humanoide, mitad caballo; viajeros incansables."
+      },
+      "conrasu": {
+        "name": "Conrasu",
+        "summary": "Seres de luz envueltos en madera que buscan el orden."
+      },
+      "dragonet": {
+        "name": "Dragonet",
+        "summary": "Dragones diminutos con un gran ego."
+      },
+      "faun": {
+        "name": "Fauno",
+        "summary": "Feéricos festivos con patas de cabra."
+      },
+      "fetchling": {
+        "name": "Fetchling",
+        "summary": "Gente moldeada por el Plano de las Sombras."
+      },
+      "fleshwarp": {
+        "name": "Fleshwarp",
+        "summary": "Cuerpos alterados por la magia o la alquimia."
+      },
+      "ghoran": {
+        "name": "Ghoran",
+        "summary": "Plantas con alma que renacen de su semilla."
+      },
+      "goloma": {
+        "name": "Goloma",
+        "summary": "Gente de muchos ojos, cautelosa y vigilante."
+      },
+      "gremlin": {
+        "name": "Gremlin",
+        "summary": "Feéricos diminutos que adoran romper cosas."
+      },
+      "hobgoblin": {
+        "name": "Hobgoblin",
+        "summary": "Disciplinados, organizados y resistentes."
+      },
+      "jotunborn": {
+        "name": "Jotunborn",
+        "summary": "Descendientes de gigantes, grandes y sabios."
+      },
+      "kashrishi": {
+        "name": "Kashrishi",
+        "summary": "Gente de cuerno cristalino con dones psíquicos."
+      },
+      "kholo": {
+        "name": "Kholo",
+        "summary": "Gente hiena de clanes feroces y leales."
+      },
+      "kitsune": {
+        "name": "Kitsune",
+        "summary": "Zorros que cambian de forma, astutos y encantadores."
+      },
+      "kobold": {
+        "name": "Kobold",
+        "summary": "Pequeños parientes de los dragones, ingeniosos y tramperos."
+      },
+      "lizardfolk": {
+        "name": "Gente lagarto",
+        "summary": "Pacientes y sabios, maestros de los pantanos."
+      },
+      "merfolk": {
+        "name": "Gente sirena",
+        "summary": "Habitantes del mar con cola de pez."
+      },
+      "minotaur": {
+        "name": "Minotauro",
+        "summary": "Grandes, fuertes y con fama de testarudos."
+      },
+      "nagaji": {
+        "name": "Nagaji",
+        "summary": "Gente serpiente leal y escamosa."
+      },
+      "nymph": {
+        "name": "Ninfa",
+        "summary": "Feéricos ligados a un lugar natural."
+      },
+      "poppet": {
+        "name": "Poppet",
+        "summary": "Muñecos que han cobrado vida."
+      },
+      "ratfolk": {
+        "name": "Gente rata",
+        "summary": "Ysoki ingeniosos, comerciantes y acaparadores."
+      },
+      "samsaran": {
+        "name": "Samsaran",
+        "summary": "Almas que recuerdan fragmentos de vidas pasadas."
+      },
+      "sarangay": {
+        "name": "Sarangay",
+        "summary": "Gente toro con gemas en sus cuernos."
+      },
+      "shisk": {
+        "name": "Shisk",
+        "summary": "Guardianes espinosos del conocimiento oculto."
+      },
+      "shoony": {
+        "name": "Shoony",
+        "summary": "Pequeños cánidos humildes y trabajadores."
+      },
+      "skeleton": {
+        "name": "Esqueleto",
+        "summary": "Muertos vivientes con voluntad propia."
+      },
+      "sprite": {
+        "name": "Sprite",
+        "summary": "Feéricos diminutos y luminosos."
+      },
+      "strix": {
+        "name": "Strix",
+        "summary": "Gente alada, orgullosa y territorial."
+      },
+      "surki": {
+        "name": "Surki",
+        "summary": "Gente insecto que cambia con la magia que absorbe."
+      },
+      "tanuki": {
+        "name": "Tanuki",
+        "summary": "Bromistas cambiaformas que viven el momento."
+      },
+      "tengu": {
+        "name": "Tengu",
+        "summary": "Gente cuervo, coleccionistas y espadachines."
+      },
+      "tripkee": {
+        "name": "Tripkee",
+        "summary": "Pequeña gente rana trepadora de la selva."
+      },
+      "vanara": {
+        "name": "Vanara",
+        "summary": "Gente mono curiosa y ágil."
+      },
+      "vishkanya": {
+        "name": "Vishkanya",
+        "summary": "Gente de sangre venenosa y gran sigilo."
+      },
+      "wayang": {
+        "name": "Wayang",
+        "summary": "Pequeña gente de las sombras, amante del arte."
+      },
+      "yaksha": {
+        "name": "Yaksha",
+        "summary": "Guardianes espirituales que buscan redención."
+      },
+      "yaoguai": {
+        "name": "Yaoguai",
+        "summary": "Objetos o animales que despertaron a la vida."
       }
     },
     "heritages": {
@@ -848,7 +1073,23 @@
       "battle-ready-orc": "Orco curtido en batalla",
       "deep-orc": "Orco de las profundidades",
       "hold-scarred-orc": "Orco marcado por el clan",
-      "winter-orc": "Orco invernal"
+      "winter-orc": "Orco invernal",
+      "ardande": "Ardande",
+      "beastkin": "Bestiasangre",
+      "changeling": "Cambiante",
+      "dhampir": "Dhampir",
+      "dragonblood": "Sangre de dragón",
+      "duskwalker": "Caminante del ocaso",
+      "fadrim": "Fadrim",
+      "hungerseed": "Semilla del hambre",
+      "naari": "Naari",
+      "nephilim": "Nefilim",
+      "oread": "Oréade",
+      "reflection": "Reflejo",
+      "suli": "Suli",
+      "sylph": "Sílfide",
+      "talos": "Talos",
+      "undine": "Ondina"
     },
     "backgrounds": {
       "acolyte": "Acólito",
@@ -1295,7 +1536,167 @@
     },
     "sizes": {
       "small": "Pequeño",
-      "medium": "Mediano"
+      "medium": "Mediano",
+      "tiny": "Diminuto",
+      "large": "Grande"
+    },
+    "rarity": {
+      "common": "Común",
+      "uncommon": "Poco común",
+      "rare": "Rara",
+      "unique": "Única"
+    },
+    "optionGroups": {
+      "alchemist-research-field": "Campo de investigación",
+      "barbarian-instinct": "Instinto",
+      "bard-muse": "Musa",
+      "champion-cause": "Causa",
+      "cleric-doctrine": "Doctrina",
+      "druid-order": "Orden",
+      "ranger-hunters-edge": "Ventaja del cazador",
+      "rogue-racket": "Especialidad (racket)",
+      "sorcerer-bloodline": "Linaje",
+      "wizard-arcane-school": "Escuela arcana",
+      "wizard-arcane-thesis": "Tesis arcana"
+    },
+    "options": {
+      "bomber": "Bombardero",
+      "chirurgeon": "Cirujano",
+      "mutagenist": "Mutagenista",
+      "toxicologist": "Toxicólogo",
+      "animal-instinct": "Instinto animal",
+      "decay-instinct": "Instinto de decadencia",
+      "dragon-instinct": "Instinto dracónico",
+      "elemental-instinct": "Instinto elemental",
+      "fury-instinct": "Instinto de furia",
+      "giant-instinct": "Instinto de gigante",
+      "ligneous-instinct": "Instinto leñoso",
+      "spirit-instinct": "Instinto espiritual",
+      "superstition-instinct": "Instinto supersticioso",
+      "enigma": "Enigma",
+      "maestro": "Maestro",
+      "polymath": "Polímata",
+      "trickster": "Embaucador",
+      "warrior": "Guerrero",
+      "zoophonia": "Zoofonía",
+      "desecration": "Profanación",
+      "grandeur": "Grandeza",
+      "iniquity": "Iniquidad",
+      "justice": "Justicia",
+      "liberation": "Liberación",
+      "obedience": "Obediencia",
+      "redemption": "Redención",
+      "battle-creed": "Credo de batalla",
+      "cloistered-cleric": "Clérigo de claustro",
+      "warpriest": "Sacerdote guerrero",
+      "animal-order": "Orden animal",
+      "cultivation-order": "Orden del cultivo",
+      "flame-order": "Orden de la llama",
+      "leaf-order": "Orden de la hoja",
+      "spore-order": "Orden de las esporas",
+      "stone-order": "Orden de la piedra",
+      "storm-order": "Orden de la tormenta",
+      "untamed-order": "Orden indómita",
+      "wave-order": "Orden de las olas",
+      "flurry": "Ráfaga",
+      "outwit": "Astucia",
+      "precision": "Precisión",
+      "vindicator": "Vindicador",
+      "avenger": "Vengador",
+      "eldritch-trickster": "Embaucador arcano",
+      "mastermind": "Cerebro",
+      "ruffian": "Rufián",
+      "scoundrel": "Granuja",
+      "thief": "Ladrón",
+      "aberrant": "Aberrante",
+      "angelic": "Angélico",
+      "demonic": "Demoníaco",
+      "diabolic": "Diabólico",
+      "draconic": "Dracónico",
+      "elemental": "Elemental",
+      "fey": "Feérico",
+      "genie": "Genio",
+      "hag": "Bruja (hag)",
+      "imperial": "Imperial",
+      "nymph": "Ninfa",
+      "phoenix": "Fénix",
+      "psychopomp": "Psicopompo",
+      "shadow": "Sombra",
+      "undead": "No muerto",
+      "school-of-battle-magic": "Escuela de magia de batalla",
+      "school-of-civic-wizardry": "Escuela de magia cívica",
+      "school-of-mentalism": "Escuela de mentalismo",
+      "school-of-protean-form": "Escuela de la forma proteica",
+      "school-of-the-boundary": "Escuela del límite",
+      "school-of-unified-magical-theory": "Escuela de teoría mágica unificada",
+      "school-of-ars-grammatica": "Escuela de Ars Grammatica",
+      "school-of-rooted-wisdom": "Escuela de la sabiduría arraigada",
+      "experimental-spellshaping": "Moldeado experimental",
+      "improved-familiar-attunement": "Vínculo mejorado con el familiar",
+      "spell-blending": "Fusión de conjuros",
+      "spell-substitution": "Sustitución de conjuros",
+      "staff-nexus": "Nexo del bastón"
     }
+  },
+  "catalog": {
+    "search": "Buscar",
+    "rarity": "Rareza",
+    "allRarities": "Todas",
+    "showMore_one": "Mostrar más ({{count}} restante)",
+    "showMore_other": "Mostrar más ({{count}} restantes)",
+    "results_one": "{{count}} resultado",
+    "results_other": "{{count}} resultados",
+    "featType": "Tipo de dote",
+    "featTypes": {
+      "ancestry": "Ascendencia",
+      "class": "Clase",
+      "skill": "Habilidad",
+      "general": "General",
+      "custom": "Personalizada"
+    },
+    "featPlaceholder": "Nombre, rasgo o requisito…",
+    "anyFeat": "Mostrar todas las dotes",
+    "anyFeatHint": "Ignora el nivel y las restricciones de ascendencia y clase.",
+    "empty": "Nada por aquí",
+    "emptyHint": "Prueba con otra búsqueda o cambia el filtro de rareza.",
+    "alreadyTaken": "Ya la tienes",
+    "tapToAdd": "Toca para añadirla",
+    "prereqs": "Requisitos: {{list}}",
+    "readRules": "Leer «{{name}}» en Archives of Nethys",
+    "add": "Añadir {{name}}",
+    "equipmentKind": "Tipo de objeto",
+    "kinds": {
+      "weapons": "Armas",
+      "armor": "Armaduras",
+      "shields": "Escudos",
+      "gear": "Equipo"
+    },
+    "placeholders": {
+      "weapons": "Espada, arco, grupo, rasgo…",
+      "armor": "Cuero, cota, ligera…",
+      "shields": "Madera, acero…",
+      "gear": "Cuerda, poción, antorcha…"
+    },
+    "free": "Gratis",
+    "gp_one": "{{count}} po",
+    "gp_other": "{{count}} po",
+    "sp_one": "{{count}} pp",
+    "sp_other": "{{count}} pp",
+    "cp_one": "{{count}} pc",
+    "cp_other": "{{count}} pc",
+    "range": "Alcance {{range}} pies",
+    "twoHands": "A dos manos",
+    "acBonus": "+{{value}} CA",
+    "dexCap": "Máx. Des +{{value}}",
+    "strength": "Fue {{value}}",
+    "hardness": "Dureza {{value}}",
+    "shieldHp": "{{value}} PG",
+    "consumable": "Consumible",
+    "fromCatalog": "Elegir de la lista",
+    "catalogTitle": "Catálogo",
+    "pay": "Pagar con el dinero del personaje",
+    "payHint": "Descuenta el precio de las monedas.",
+    "added": "«{{name}}» añadido",
+    "notEnoughMoney": "No hay dinero suficiente"
   }
 }

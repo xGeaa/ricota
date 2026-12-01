@@ -1,17 +1,39 @@
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Card, Chip, Section, StatBadge, Text, TextField, Toggle } from '@/components/ui';
-import { boostIssues, extraSkillAllowance, grantedSkills, previewSheet } from '@/features/characters/draft';
-import { ANCESTRIES, ancestryById } from '@/rules/data/ancestries';
+import { Card, Chip, Section, StatBadge, Stepper, Text, TextField, Toggle } from '@/components/ui';
+import {
+  backgroundFeats,
+  boostIssues,
+  extraSkillAllowance,
+  grantedSkills,
+  previewSheet,
+} from '@/features/characters/draft';
+import { useRuleNames } from '@/i18n/names';
+import {
+  ANCESTRIES,
+  RARITY_ORDER,
+  VERSATILE_HERITAGES,
+  ancestryById,
+  heritagesFor,
+} from '@/rules/data/ancestries';
 import { BACKGROUNDS, backgroundById } from '@/rules/data/backgrounds';
+import { allowedKeyAbilities, optionGroupsFor, optionsInGroup } from '@/rules/data/classOptions';
 import { CLASSES, classById } from '@/rules/data/classes';
 import { SKILL_ABILITY } from '@/rules/data/skills';
 import { formatBonus } from '@/rules/sheet';
-import { SKILLS, type Ability, type SkillId } from '@/rules/types';
+import { ABILITIES, SKILLS, type Ability, type SkillId } from '@/rules/types';
 import { useCharacterDraft } from '@/stores/characterDraft';
 import { useTheme } from '@/theme/ThemeProvider';
 
+import {
+  CatalogFilters,
+  matches,
+  passesRarity,
+  usePaged,
+  type RarityFilter,
+} from '../catalog/CatalogFilters';
 import { CLASS_ICONS } from '../ClassEmblem';
 import { AbilityPicker } from './AbilityPicker';
 import { AbilityTable } from './AbilityTable';
@@ -47,38 +69,93 @@ export function ConceptStep() {
         maxLength={60}
         hint={t('wizard.deityHint')}
       />
+      <Card tone={draft.freeMode ? 'accent' : 'sunken'}>
+        <Toggle
+          icon="lock-open-variant-outline"
+          label={t('wizard.freeMode')}
+          description={t('wizard.freeModeHint')}
+          value={draft.freeMode}
+          onChange={(freeMode) => update({ freeMode })}
+        />
+      </Card>
     </View>
   );
 }
 
 export function AncestryStep() {
   const { t } = useTranslation();
+  const names = useRuleNames();
   const { draft, update, updateBoosts } = useDraft();
+  const [query, setQuery] = useState('');
+  const [rarity, setRarity] = useState<RarityFilter>('all');
+  const [showVersatile, setShowVersatile] = useState(
+    () => !!draft.heritageId && VERSATILE_HERITAGES.some((h) => h.id === draft.heritageId),
+  );
+
+  const list = useMemo(
+    () =>
+      [...ANCESTRIES]
+        .filter((a) => passesRarity(rarity, a.rarity))
+        .filter((a) => !query || matches(query, names.ancestry(a.id), a.name, a.traits.join(' ')))
+        .sort(
+          (a, b) =>
+            RARITY_ORDER[a.rarity] - RARITY_ORDER[b.rarity] ||
+            names.ancestry(a.id).localeCompare(names.ancestry(b.id)),
+        ),
+    // names depends only on the language, which re-renders the screen anyway.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [query, rarity, t],
+  );
+  // Keep the chosen ancestry visible even when the filters would hide it.
+  const selected = ancestryById(draft.ancestryId);
+  const shown = selected && !list.includes(selected) ? [selected, ...list] : list;
+
   return (
     <View style={styles.gap}>
-      {ANCESTRIES.map((a) => {
+      <CatalogFilters
+        query={query}
+        onQuery={setQuery}
+        rarity={rarity}
+        onRarity={setRarity}
+        placeholder={t('wizard.ancestrySearch')}
+      />
+      <Text variant="caption" color="textMuted">
+        {t('catalog.results', { count: list.length })}
+      </Text>
+      {shown.map((a) => {
         const fixed = a.boosts.filter((b) => b !== 'free').map((b) => t(`rules.abilities.${b}.short`));
         const free = a.boosts.filter((b) => b === 'free').length;
+        const summary = names.ancestrySummary(a.id);
         return (
           <OptionCard
             key={a.id}
-            title={t(`rules.ancestries.${a.id}.name`)}
-            summary={t(`rules.ancestries.${a.id}.summary`)}
+            title={names.ancestry(a.id)}
+            summary={summary || a.source}
             selected={draft.ancestryId === a.id}
             onPress={() => {
               if (draft.ancestryId === a.id) return;
-              update({ ancestryId: a.id, heritageId: null });
+              update({
+                ancestryId: a.id,
+                heritageId: null,
+                feats: draft.feats.filter((f) => f.type !== 'ancestry'),
+              });
               updateBoosts({ ancestryFree: [], alternateAncestry: false });
             }}
             meta={
               <>
+                {a.rarity !== 'common' ? (
+                  <Chip size="sm" tone="arcane" label={names.rarity(a.rarity)} />
+                ) : null}
                 <Chip size="sm" icon="heart-outline" label={t('wizard.hpShort', { hp: a.hp })} />
                 <Chip size="sm" icon="run" label={t('wizard.speed', { speed: a.speed })} />
+                {a.size !== 'medium' ? (
+                  <Chip size="sm" icon="resize" label={t(`rules.sizes.${a.size}`)} />
+                ) : null}
                 <Chip
                   size="sm"
                   tone="success"
                   icon="arrow-up-bold"
-                  label={[...fixed, ...Array(free).fill(t('wizard.free'))].join(', ')}
+                  label={[...fixed, ...Array<string>(free).fill(t('wizard.free'))].join(', ')}
                 />
                 {a.flaws.length ? (
                   <Chip
@@ -97,15 +174,34 @@ export function AncestryStep() {
               {t('wizard.heritage')}
             </Text>
             <View style={styles.chips}>
-              {a.heritages.map((h) => (
+              {heritagesFor(a).map((h) => (
                 <Chip
-                  key={h}
-                  label={t(`rules.heritages.${h}`)}
-                  selected={draft.heritageId === h}
-                  onPress={() => update({ heritageId: h })}
+                  key={h.id}
+                  label={names.heritage(h.id)}
+                  selected={draft.heritageId === h.id}
+                  onPress={() => update({ heritageId: h.id })}
                 />
               ))}
             </View>
+            <Toggle
+              label={t('wizard.versatileHeritages')}
+              description={t('wizard.versatileHeritagesHint')}
+              value={showVersatile}
+              onChange={setShowVersatile}
+            />
+            {showVersatile ? (
+              <View style={styles.chips}>
+                {VERSATILE_HERITAGES.map((h) => (
+                  <Chip
+                    key={h.id}
+                    tone="arcane"
+                    label={names.heritage(h.id)}
+                    selected={draft.heritageId === h.id}
+                    onPress={() => update({ heritageId: h.id })}
+                  />
+                ))}
+              </View>
+            ) : null}
             {a.flaws.length || a.boosts.some((b) => b !== 'free') ? (
               <Toggle
                 label={t('wizard.alternateBoosts')}
@@ -123,13 +219,55 @@ export function AncestryStep() {
 
 export function BackgroundStep() {
   const { t } = useTranslation();
+  const names = useRuleNames();
   const { draft, update, updateBoosts } = useDraft();
+  const [query, setQuery] = useState('');
+  const [rarity, setRarity] = useState<RarityFilter>('common');
+  const list = useMemo(
+    () =>
+      BACKGROUNDS.filter((b) => passesRarity(rarity, b.rarity))
+        .filter(
+          (b) =>
+            !query ||
+            matches(
+              query,
+              names.background(b.id),
+              b.name,
+              b.skills.map((k) => t(`rules.skills.${k}`)).join(' '),
+              b.lores.map((l) => l.name).join(' '),
+            ),
+        )
+        .sort((a, b) => names.background(a.id).localeCompare(names.background(b.id))),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [query, rarity, t],
+  );
+  const { visible, more, reset } = usePaged(list, 30);
+  const selected = backgroundById(draft.backgroundId);
+  const shown = selected && !visible.includes(selected) ? [selected, ...visible] : visible;
+
   return (
     <View style={styles.gap}>
-      {BACKGROUNDS.map((b) => (
+      <CatalogFilters
+        query={query}
+        onQuery={(q) => {
+          setQuery(q);
+          reset();
+        }}
+        rarity={rarity}
+        onRarity={(r) => {
+          setRarity(r);
+          reset();
+        }}
+        placeholder={t('wizard.backgroundSearch')}
+      />
+      <Text variant="caption" color="textMuted">
+        {t('catalog.results', { count: list.length })}
+      </Text>
+      {shown.map((b) => (
         <OptionCard
           key={b.id}
-          title={t(`rules.backgrounds.${b.id}`)}
+          title={names.background(b.id)}
+          summary={b.source}
           selected={draft.backgroundId === b.id}
           onPress={() => {
             if (draft.backgroundId === b.id) return;
@@ -138,18 +276,31 @@ export function BackgroundStep() {
           }}
           meta={
             <>
+              {b.rarity !== 'common' ? <Chip size="sm" tone="arcane" label={names.rarity(b.rarity)} /> : null}
               <Chip
                 size="sm"
                 tone="success"
                 icon="arrow-up-bold"
                 label={b.boosts.map((a) => t(`rules.abilities.${a}.short`)).join(' / ')}
               />
-              <Chip size="sm" icon="school-outline" label={t(`rules.skills.${b.skill}`)} />
-              <Chip size="sm" icon="book-outline" label={t(`rules.lores.${b.lore}`)} />
+              {b.skills.length ? (
+                b.skills.map((k) => (
+                  <Chip key={k} size="sm" icon="school-outline" label={t(`rules.skills.${k}`)} />
+                ))
+              ) : (
+                <Chip size="sm" icon="school-outline" label={t('wizard.skillOfChoice')} />
+              )}
+              {b.lores.map((l) => (
+                <Chip key={l.id} size="sm" icon="book-outline" label={names.lore(l.id, l.name)} />
+              ))}
+              {b.feats.map((f) => (
+                <Chip key={f} size="sm" tone="accent" icon="star-four-points-outline" label={f} />
+              ))}
             </>
           }
         />
       ))}
+      {more}
     </View>
   );
 }
@@ -173,6 +324,8 @@ export function ClassStep() {
               keyAbility: c.keyAbility.length === 1 ? (c.keyAbility[0] ?? null) : null,
               classSkillChoices: {},
               extraSkills: [],
+              options: {},
+              feats: draft.feats.filter((f) => f.type !== 'class'),
             });
           }}
           meta={
@@ -198,11 +351,12 @@ export function ClassStep() {
               ) : null}
             </>
           }>
-          {c.keyAbility.length > 1 ? (
+          <ClassOptions />
+          {allowedKeyAbilities(c, draft.options).length > 1 ? (
             <AbilityPicker
               label={t('wizard.keyAbility')}
               hint={t('wizard.keyAbilityHint')}
-              allowed={c.keyAbility}
+              allowed={allowedKeyAbilities(c, draft.options)}
               value={draft.keyAbility ? [draft.keyAbility] : []}
               max={1}
               onChange={(v) => update({ keyAbility: v[0] ?? null })}
@@ -211,6 +365,72 @@ export function ClassStep() {
         </OptionCard>
       ))}
     </View>
+  );
+}
+
+/** Instinct, doctrine, bloodline… for the chosen class. */
+function ClassOptions() {
+  const { t } = useTranslation();
+  const names = useRuleNames();
+  const { draft, update } = useDraft();
+  const classData = classById(draft.classId);
+  const groups = optionGroupsFor(draft.classId);
+  if (!classData || !groups.length) return null;
+  return (
+    <>
+      {groups.map((group) => {
+        const chosen = draft.options[group];
+        const options = optionsInGroup(group);
+        const current = options.find((o) => o.id === chosen);
+        return (
+          <View key={group} style={styles.gap}>
+            <Text variant="label" color="textMuted">
+              {t(`rules.optionGroups.${group}`)}
+            </Text>
+            <View style={styles.chips}>
+              {options.map((o) => (
+                <Chip
+                  key={o.id}
+                  label={names.option(o.id)}
+                  tone={o.rarity === 'common' ? 'neutral' : 'arcane'}
+                  selected={chosen === o.id}
+                  onPress={() => {
+                    const next = { ...draft.options, [group]: o.id };
+                    const allowed = allowedKeyAbilities(classData, next);
+                    update({
+                      options: next,
+                      keyAbility:
+                        draft.keyAbility && allowed.includes(draft.keyAbility)
+                          ? draft.keyAbility
+                          : allowed.length === 1
+                            ? (allowed[0] ?? null)
+                            : null,
+                      extraSkills: [],
+                    });
+                  }}
+                />
+              ))}
+            </View>
+            {current && (current.skills.length || current.tradition) ? (
+              <Text variant="caption" color="textMuted">
+                {[
+                  current.skills.length
+                    ? t('wizard.optionSkills', {
+                        list: current.skills.map((k) => t(`rules.skills.${k}`)).join(', '),
+                      })
+                    : '',
+                  current.tradition && current.tradition !== 'choice'
+                    ? t('wizard.optionTradition', { tradition: t(`rules.traditions.${current.tradition}`) })
+                    : '',
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </Text>
+            ) : null}
+          </View>
+        );
+      })}
+    </>
   );
 }
 
@@ -274,11 +494,11 @@ export function AbilitiesStep() {
           />
         </Section>
       ) : null}
-      {classData && classData.keyAbility.length > 1 ? (
+      {classData && allowedKeyAbilities(classData, draft.options).length > 1 ? (
         <Section title={t('wizard.classBoost')}>
           <AbilityPicker
             label={t('wizard.keyAbility')}
-            allowed={classData.keyAbility}
+            allowed={allowedKeyAbilities(classData, draft.options)}
             value={draft.keyAbility ? [draft.keyAbility] : []}
             max={1}
             onChange={(v) => update({ keyAbility: v[0] ?? null })}
@@ -293,10 +513,24 @@ export function AbilitiesStep() {
           onChange={(free) => updateBoosts({ free })}
         />
       </Section>
-      {issues.length && draft.boosts.free.length === 4 ? (
+      {issues.length && draft.boosts.free.length === 4 && !draft.freeMode ? (
         <Text variant="caption" color="danger">
           {t(`wizard.issues.${issues[0]?.code}`)}
         </Text>
+      ) : null}
+      {draft.freeMode ? (
+        <Section title={t('wizard.manualScores')} caption={t('wizard.manualScoresHint')}>
+          {ABILITIES.map((a) => (
+            <Stepper
+              key={a}
+              label={`${t(`rules.abilities.${a}.name`)} (${sheet.scores[a]})`}
+              value={draft.boosts.manual?.[a] ?? 0}
+              min={-8}
+              max={12}
+              onChange={(v) => updateBoosts({ manual: { ...draft.boosts.manual, [a]: v } })}
+            />
+          ))}
+        </Section>
       ) : null}
     </View>
   );
@@ -313,7 +547,7 @@ export function SkillsStep() {
 
   const toggle = (skill: SkillId) => {
     if (extras.includes(skill)) update({ extraSkills: extras.filter((s) => s !== skill) });
-    else if (extras.length < allowance) update({ extraSkills: [...extras, skill] });
+    else if (extras.length < allowance || draft.freeMode) update({ extraSkills: [...extras, skill] });
   };
 
   return (
@@ -357,7 +591,11 @@ export function SkillsStep() {
               label={`${t(`rules.skills.${s}`)} · ${t(`rules.abilities.${SKILL_ABILITY[s]}.short`)}`}
               selected={extras.includes(s)}
               onPress={() => toggle(s)}
-              style={!extras.includes(s) && extras.length >= allowance ? styles.blocked : undefined}
+              style={
+                !extras.includes(s) && extras.length >= allowance && !draft.freeMode
+                  ? styles.blocked
+                  : undefined
+              }
             />
           ))}
         </View>
@@ -368,6 +606,7 @@ export function SkillsStep() {
 
 export function SummaryStep() {
   const { t } = useTranslation();
+  const names = useRuleNames();
   const { draft } = useDraft();
   const { spacing } = useTheme();
   const sheet = previewSheet(draft);
@@ -379,8 +618,8 @@ export function SummaryStep() {
         <Text variant="title">{draft.name.trim()}</Text>
         <Text color="textMuted">
           {[
-            draft.heritageId ? t(`rules.heritages.${draft.heritageId}`) : '',
-            t(`rules.backgrounds.${draft.backgroundId}`),
+            draft.heritageId ? names.heritage(draft.heritageId) : names.ancestry(draft.ancestryId),
+            names.background(draft.backgroundId),
             t(`rules.classes.${draft.classId}.name`),
             t('common.levelShort', { level: 1 }),
           ]
@@ -418,6 +657,29 @@ export function SummaryStep() {
       <Card tone="sunken">
         <AbilityTable scores={sheet.scores} mods={sheet.mods} highlight={draft.keyAbility} />
       </Card>
+      {draft.freeMode ? (
+        <Card tone="sunken">
+          <Text variant="caption" color="accentStrong">
+            {t('wizard.freeModeSummary')}
+          </Text>
+        </Card>
+      ) : null}
+      {Object.keys(draft.options).length ? (
+        <Section title={t('wizard.classOptions')}>
+          <View style={styles.chips}>
+            {Object.values(draft.options).map((id) => (
+              <Chip key={id} tone="accent" label={names.option(id)} />
+            ))}
+          </View>
+        </Section>
+      ) : null}
+      <Section title={t('sheet.tabs.feats')}>
+        <View style={styles.chips}>
+          {[...backgroundFeats(draft), ...draft.feats].map((f) => (
+            <Chip key={f.id} icon="star-four-points-outline" label={f.name} />
+          ))}
+        </View>
+      </Section>
       <Section title={t('sheet.tabs.skills')}>
         <View style={styles.chips}>
           {trained.map((s) => (

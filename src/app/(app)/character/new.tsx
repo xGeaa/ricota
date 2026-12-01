@@ -13,6 +13,8 @@ import {
   SkillsStep,
   SummaryStep,
 } from '@/components/character/wizard/WizardSteps';
+import { EquipmentStep, FeatsStep } from '@/components/character/wizard/WizardCatalogSteps';
+import { useEquipmentCatalog } from '@/features/catalog/api';
 import { Button, ProgressBar, Screen, Text, useMotionReduced } from '@/components/ui';
 import { useCreateCharacter } from '@/features/characters/api';
 import { draftToInsert, stepIssues } from '@/features/characters/draft';
@@ -29,6 +31,8 @@ const STEP_COMPONENTS = {
   class: ClassStep,
   abilities: AbilitiesStep,
   skills: SkillsStep,
+  feats: FeatsStep,
+  equipment: EquipmentStep,
   summary: SummaryStep,
 } as const;
 
@@ -39,10 +43,11 @@ export default function NewCharacter() {
   const still = useMotionReduced();
   const { step, setStep, draft, reset } = useCharacterDraft();
   const create = useCreateCharacter();
+  const equipment = useEquipmentCatalog();
   const [created, setCreated] = useState(false);
   const key = WIZARD_STEPS[step] ?? 'concept';
   const Step = STEP_COMPONENTS[key];
-  const issues = stepIssues(draft, key);
+  const issues = stepIssues(draft, key, equipment.data ?? null);
   const last = step === WIZARD_STEPS.length - 1;
   const hasProgress = !!draft.name || !!draft.ancestryId;
 
@@ -77,7 +82,11 @@ export default function NewCharacter() {
       return;
     }
     create.mutate(
-      draftToInsert(draft, (lore) => t(`rules.lores.${lore}`)),
+      draftToInsert(
+        draft,
+        (lore, fallback) => t(`rules.lores.${lore}`, { defaultValue: fallback }),
+        equipment.data ?? null,
+      ),
       {
         onSuccess: (row) => {
           setCreated(true);

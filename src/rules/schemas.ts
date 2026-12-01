@@ -20,6 +20,8 @@ export const abilityBoostsSchema = z.object({
   backgroundFree: abilitySchema.nullable().optional().default(null),
   free: z.array(abilitySchema).max(4).default([]),
   levels: z.record(z.string().regex(/^(5|10|15|20)$/), z.array(abilitySchema).max(4)).default({}),
+  /** Free mode: score adjustments applied after every boost and flaw. */
+  manual: z.partialRecord(abilitySchema, z.number().int().min(-10).max(20)).optional(),
 });
 
 export const skillRanksSchema = z.partialRecord(skillSchema, rankSchema);
@@ -112,6 +114,8 @@ export const featSchema = z.object({
   type: z.enum(FEAT_TYPES),
   level: z.number().int().min(1).max(20),
   notes: shortText(1000).default(''),
+  /** Catalogue id when picked from the feat list. */
+  ref: z.string().max(40).optional(),
 });
 export const featsSchema = z.array(featSchema).max(120);
 
@@ -158,6 +162,10 @@ export const detailsSchema = z.object({
   personality: shortText(2000).optional(),
   backstory: shortText(6000).optional(),
   tradition: z.enum(TRADITIONS).optional(),
+  /** Class options by group, e.g. { 'barbarian-instinct': 'fury-instinct' }. */
+  options: z.record(z.string().max(40), z.string().max(40)).optional(),
+  /** Created in free mode: the wizard did not enforce the rules. */
+  freeMode: z.boolean().optional(),
 });
 
 export type InventoryItem = z.infer<typeof inventoryItemSchema>;

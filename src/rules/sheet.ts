@@ -6,6 +6,7 @@ import { abilityModifiers, computeAbilityScores, type AbilityScores } from './ab
 import type { Character } from './character';
 import { ancestryById, type AncestryData } from './data/ancestries';
 import { backgroundById, type BackgroundData } from './data/backgrounds';
+import { effectiveClass } from './data/classOptions';
 import { classById, type ClassData } from './data/classes';
 import { conditionById } from './data/conditions';
 import { SKILL_ABILITY } from './data/skills';
@@ -319,7 +320,7 @@ function buildStrike(
 export function computeSheet(character: Character): DerivedSheet {
   const ancestry = ancestryById(character.ancestryId);
   const background = backgroundById(character.backgroundId);
-  const classData = classById(character.classId);
+  const classData = effectiveClass(classById(character.classId), character.details.options);
   const level = character.level;
   const overrides = character.rankOverrides;
 
