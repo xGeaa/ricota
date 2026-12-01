@@ -96,7 +96,10 @@
     "no_combatants": "Add combatants first.",
     "invite_code_exhausted": "Could not generate a code. Try again.",
     "not_your_turn": "It's not your turn.",
-    "gm_only_progress": "Your campaign's GM controls level and experience."
+    "gm_only_progress": "Your campaign's GM controls level and experience.",
+    "not_seated": "That character is not at your table.",
+    "invalid_loot": "That loot is not valid.",
+    "inventory_full": "That character's inventory is full."
   },
   "auth": {
     "signInTitle": "Welcome back",
@@ -580,7 +583,20 @@
     "rollCritDamage": "Critical damage",
     "criticalDamage": "Critical damage",
     "critExplain": "Critical hit: damage is doubled.",
-    "critExplainExtra": "Critical hit: damage is doubled and the extra die from the {{trait}} trait is added."
+    "critExplainExtra": "Critical hit: damage is doubled and the extra die from the {{trait}} trait is added.",
+    "privateNotes": {
+      "title": "Private notes",
+      "label": "Your notes",
+      "ownerHint": "Only you and your GM can read them. Other players never see them.",
+      "gmHint": "The player's private notes. Only the two of you see them; you cannot edit them.",
+      "empty": "This player has not written any notes yet."
+    },
+    "coinsShort": {
+      "pp": "pp",
+      "gp": "gp",
+      "sp": "sp",
+      "cp": "cp"
+    }
   },
   "levelUp": {
     "title": "Level up",
@@ -653,7 +669,8 @@
       "settings": "Manage",
       "info": "Campaign",
       "notebook": "Notebook",
-      "sharedNotes": "Notes"
+      "sharedNotes": "Notes",
+      "diary": "Diary"
     },
     "cardA11y": "{{name}}: {{hp}} of {{max}} HP, AC {{ac}}",
     "openSheet": "Opens the full sheet",
@@ -896,7 +913,9 @@
     "turn_started": "New turn",
     "round_started": "New round",
     "npc_hp_changed": "{{name}} HP changed",
-    "npc_conditions_changed": "{{name}} conditions changed"
+    "npc_conditions_changed": "{{name}} conditions changed",
+    "xp": "{{name}} gets {{amount}} XP (level {{level}})",
+    "loot": "{{name}} gets {{what}}"
   },
   "settings": {
     "title": "Settings",
@@ -1820,7 +1839,7 @@
     "title": "Compendium",
     "subtitle": "Bestiary, spells, feats, equipment and more.",
     "searchAll": "Search everything",
-    "searchPlaceholder": "Name or trait: goblin, fireball, fire…",
+    "searchPlaceholder": "Name or trait: fireball, goblin, fire…",
     "seeAll": "See all",
     "kinds": {
       "creatures": "Bestiary",
@@ -2044,5 +2063,37 @@
     "message": "Update to get the latest improvements. It only takes a second.",
     "action": "Update",
     "later": "Later"
+  },
+  "diary": {
+    "new": "New session",
+    "edit": "Edit session",
+    "saved": "Session saved",
+    "deleteTitle": "Delete session {{n}}?",
+    "number": "Session number",
+    "date": "Date",
+    "dateError": "Use the YYYY-MM-DD format",
+    "titleLabel": "Title",
+    "titlePlaceholder": "The Amber Crypt",
+    "body": "Recap",
+    "bodyPlaceholder": "What happened, who you met, what is still open…",
+    "bodyHint": "Supports **bold** and lists with \"- \".",
+    "session": "Session {{n}}",
+    "empty": "No sessions yet",
+    "emptyGm": "After each game, write a recap: your players will read it here.",
+    "emptyPlayer": "When the GM writes a session recap, it will show up here."
+  },
+  "loot": {
+    "title": "Give loot",
+    "giveTo": "Give to {{name}}",
+    "pickCharacter": "Pick a character",
+    "campaign": "Campaign",
+    "character": "Character",
+    "quantity": "Quantity",
+    "pickItem": "Pick an item from the compendium",
+    "coins": "Coins",
+    "coinsToo": "Coins (optional)",
+    "given": "Loot given to {{to}}",
+    "giveAsLoot": "Give as loot",
+    "giveLoot": "Give loot"
   }
 }

@@ -81,7 +81,7 @@ select tests.ok((select (public.adjust_hp(:elan, 5, 24)).wounded) = 1, 'healing 
 select tests.ok((select (public.set_resources(:elan, null, null, 3, null)).hero_points) = 3, 'GM sets hero points');
 select tests.throws($$select public.set_resources('00000000-0000-4000-b000-000000000002', null, null, 5, null)$$,
   'ricota:invalid_amount', 'hero points are capped at 3');
-select tests.ok(tests.rows($q$update public.characters set notes = 'GM was here' where id = '00000000-0000-4000-b000-000000000002'$q$) = 1,
+select tests.ok(tests.rows($q$update public.characters set name = name where id = '00000000-0000-4000-b000-000000000002'$q$) = 1,
   'the GM can edit the sheet of a player at their table');
 select tests.ok((select count(*) from public.event_log where kind = 'hp_changed') >= 4, 'HP changes are logged for the GM');
 select tests.ok((select count(*) from public.event_log where kind = 'conditions_changed') >= 3, 'condition changes are logged');

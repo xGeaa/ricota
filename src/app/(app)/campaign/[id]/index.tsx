@@ -7,12 +7,15 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 import { ConnectionBadge } from '@/components/app/ConnectionBadge';
 import { CampaignSettings, InviteCard, PlayerInfo } from '@/components/campaign/CampaignSettings';
 import { EventLog } from '@/components/campaign/EventLog';
+import { LootSheet } from '@/components/campaign/LootSheet';
 import { Notebook } from '@/components/campaign/Notebook';
+import { SessionDiary } from '@/components/campaign/SessionDiary';
 import { PartyCard } from '@/components/campaign/PartyCard';
 import { XpAward } from '@/components/campaign/XpAward';
 import { DiceRoller } from '@/components/dice/DiceRoller';
 import { fromShared, RollHistory } from '@/components/dice/RollHistory';
 import {
+  Button,
   EmptyState,
   Screen,
   Section,
@@ -30,7 +33,7 @@ import { toAppError } from '@/lib/errors';
 import { useTheme } from '@/theme/ThemeProvider';
 import { breakpoints } from '@/theme/tokens';
 
-type TabKey = 'table' | 'notes' | 'dice' | 'log' | 'settings' | 'info';
+type TabKey = 'table' | 'diary' | 'notes' | 'dice' | 'log' | 'settings' | 'info';
 
 export default function CampaignScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -45,6 +48,7 @@ export default function CampaignScreen() {
   const rolls = useCampaignRolls(id);
   const isGm = !!campaign.data && campaign.data.gm_id === userId;
   const [tab, setTab] = useState<TabKey>('table');
+  const [looting, setLooting] = useState(false);
 
   const characterIds = useMemo(
     () => (members.data ?? []).flatMap((m) => (m.character ? [m.character.id] : [])),
@@ -93,6 +97,7 @@ export default function CampaignScreen() {
   const tabs: TabItem<TabKey>[] = isGm
     ? [
         { key: 'table', label: t('gm.tabs.table'), icon: 'view-grid-outline' },
+        { key: 'diary', label: t('gm.tabs.diary'), icon: 'book-open-variant' },
         { key: 'notes', label: t('gm.tabs.notebook'), icon: 'notebook-outline' },
         { key: 'dice', label: t('gm.tabs.dice'), icon: 'dice-d20-outline' },
         { key: 'log', label: t('gm.tabs.log'), icon: 'script-text-outline' },
@@ -100,6 +105,7 @@ export default function CampaignScreen() {
       ]
     : [
         { key: 'table', label: t('gm.tabs.party'), icon: 'account-group-outline' },
+        { key: 'diary', label: t('gm.tabs.diary'), icon: 'book-open-variant' },
         { key: 'notes', label: t('gm.tabs.sharedNotes'), icon: 'notebook-outline' },
         { key: 'dice', label: t('gm.tabs.dice'), icon: 'dice-d20-outline' },
         { key: 'info', label: t('gm.tabs.info'), icon: 'information-outline' },
@@ -111,7 +117,20 @@ export default function CampaignScreen() {
   const tableView = (
     <View style={{ gap: spacing.md }}>
       {isGm && party.length > 0 ? (
-        <XpAward campaignId={id} party={party.flatMap((m) => (m.character ? [m.character] : []))} />
+        <>
+          <XpAward campaignId={id} party={party.flatMap((m) => (m.character ? [m.character] : []))} />
+          <Button
+            variant="secondary"
+            icon="treasure-chest"
+            label={t('loot.giveLoot')}
+            onPress={() => setLooting(true)}
+          />
+          <LootSheet
+            visible={looting}
+            onClose={() => setLooting(false)}
+            campaigns={[{ id, name: data.name }]}
+          />
+        </>
       ) : null}
       {party.length === 0 ? (
         isGm ? (
@@ -160,6 +179,8 @@ export default function CampaignScreen() {
       </View>
     ) : tab === 'log' ? (
       <EventLog campaignId={id} />
+    ) : tab === 'diary' ? (
+      <SessionDiary campaignId={id} isGm={isGm} />
     ) : tab === 'notes' ? (
       <Notebook campaignId={id} isGm={isGm} />
     ) : tab === 'settings' ? (

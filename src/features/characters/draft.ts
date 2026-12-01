@@ -139,7 +139,6 @@ export function draftToCharacter(draft: CharacterDraft): Character {
     feats: [...backgroundFeats(draft), ...draft.feats],
     actions: [],
     details: { options: draft.options },
-    notes: '',
     updatedAt: new Date().toISOString(),
   };
 }

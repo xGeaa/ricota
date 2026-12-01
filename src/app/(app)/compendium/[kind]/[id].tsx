@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
+import { LootSheet } from '@/components/campaign/LootSheet';
 import { EntryView } from '@/components/compendium/EntryView';
 import {
   BottomSheet,
@@ -20,7 +21,12 @@ import { useMyCharacters } from '@/features/characters/api';
 import { ADDABLE_TO_SHEET, useAddToCharacter } from '@/features/compendium/addTo';
 import { useCompendiumEntry } from '@/features/compendium/api';
 import { translationError, useEntryTranslation } from '@/features/compendium/translation';
-import { isCompendiumKind, type CompendiumKind, type CreatureEntry } from '@/features/compendium/types';
+import {
+  isCompendiumKind,
+  type CompendiumKind,
+  type CreatureEntry,
+  type ItemRow,
+} from '@/features/compendium/types';
 import { useAddToNotebook } from '@/features/notebook/api';
 import { useRuleNames } from '@/i18n/names';
 import { useFavorites, useIsFavorite } from '@/stores/favorites';
@@ -57,6 +63,8 @@ export default function CompendiumEntryScreen() {
   const gmCampaigns = (campaigns.data ?? []).filter((c) => c.role === 'gm');
   const canAddToSheet = ADDABLE_TO_SHEET.includes(kind) && (characters.data?.length ?? 0) > 0;
   const canAddToNotebook = !!NOTEBOOK_TAB[kind] && gmCampaigns.length > 0;
+  const canGiveLoot = kind === 'items' && gmCampaigns.length > 0;
+  const [looting, setLooting] = useState(false);
   const openLink = (k: CompendiumKind, id: string) =>
     router.push({ pathname: '/compendium/[kind]/[id]', params: { kind: k, id } });
 
@@ -152,7 +160,7 @@ export default function CompendiumEntryScreen() {
           />
         )
       ) : null}
-      {canAddToSheet || canAddToNotebook ? (
+      {canAddToSheet || canAddToNotebook || canGiveLoot ? (
         <View style={[styles.row, { gap: spacing.sm }]}>
           {canAddToSheet ? (
             <Button
@@ -161,6 +169,15 @@ export default function CompendiumEntryScreen() {
               onPress={() => setPicking('character')}
               style={styles.grow}
               testID="add-to-character"
+            />
+          ) : null}
+          {canGiveLoot ? (
+            <Button
+              variant="secondary"
+              icon="treasure-chest"
+              label={t('loot.giveAsLoot')}
+              onPress={() => setLooting(true)}
+              style={styles.grow}
             />
           ) : null}
           {canAddToNotebook ? (
@@ -176,6 +193,15 @@ export default function CompendiumEntryScreen() {
       ) : null}
 
       <EntryView kind={kind} entry={data} onLink={openLink} />
+
+      {canGiveLoot ? (
+        <LootSheet
+          visible={looting}
+          onClose={() => setLooting(false)}
+          campaigns={gmCampaigns.map((c) => ({ id: c.id, name: c.name }))}
+          item={data as ItemRow}
+        />
+      ) : null}
 
       <BottomSheet
         visible={picking !== null}

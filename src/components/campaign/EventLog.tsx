@@ -9,6 +9,8 @@ import { useTheme } from '@/theme/ThemeProvider';
 
 const ICONS: Record<string, IconName> = {
   hp_changed: 'heart-pulse',
+  xp_awarded: 'star-shooting-outline',
+  loot_given: 'treasure-chest',
   conditions_changed: 'alert-octagon-outline',
   resources_changed: 'star-outline',
   level_changed: 'arrow-up-bold-circle-outline',
@@ -81,6 +83,17 @@ export function describeEvent(entry: EventLogEntry, t: TFunction): string {
       return t('log.round', { round: num(p.round) });
     case 'level_changed':
       return t('log.level', { name, level: num(p.to) });
+    case 'xp_awarded':
+      return t('log.xp', { name, amount: num(p.amount), level: num(p.level) });
+    case 'loot_given': {
+      const items = arr(p.items).map(
+        (i) => `${String(i.name ?? '')}${num(i.quantity) > 1 ? ` ×${num(i.quantity)}` : ''}`,
+      );
+      const coins = Object.entries(obj(p.currency)).map(
+        ([c, v]) => `${num(v)} ${t(`sheet.coinsShort.${c}`)}`,
+      );
+      return t('log.loot', { name, what: [...items, ...coins].join(', ') });
+    }
     case 'encounter_ended':
       return t('log.encounter_ended', { name, rounds: num(p.rounds) });
     default:

@@ -124,7 +124,6 @@ describe('parseCharacter', () => {
       feats: [],
       actions: [],
       details: {},
-      notes: '',
       created_at: '',
       updated_at: '',
     } satisfies CharacterRow;

@@ -67,7 +67,6 @@ export interface Character {
   feats: Feat[];
   actions: Action[];
   details: Details;
-  notes: string;
   updatedAt: string;
 }
 
@@ -106,7 +105,6 @@ export function parseCharacter(row: CharacterRow): Character {
     feats: parseArray(featSchema, row.feats),
     actions: parseArray(actionSchema, row.actions),
     details: parseOr(detailsSchema, row.details, {}),
-    notes: row.notes,
     updatedAt: row.updated_at,
   };
 }

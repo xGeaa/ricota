@@ -17,7 +17,7 @@ select tests.throws($$update public.characters set level = 5 where id = '0000000
   'ricota:gm_only_progress', 'a seated player cannot change their own level');
 select tests.throws($$update public.characters set experience = 500 where id = '00000000-0000-4000-b000-000000000002'$$,
   'ricota:gm_only_progress', 'nor their experience');
-select tests.ok(tests.rows($q$update public.characters set notes = 'mis notas' where id = '00000000-0000-4000-b000-000000000002'$q$) = 1,
+select tests.ok(tests.rows($q$update public.characters set name = name where id = '00000000-0000-4000-b000-000000000002'$q$) = 1,
   'but can still edit the rest of the sheet');
 select tests.throws($$select * from public.award_xp('00000000-0000-4000-c000-000000000001', 100)$$,
   'ricota:not_gm', 'players cannot award XP');
@@ -26,7 +26,7 @@ select tests.logout();
 select tests.login(:carla);
 select tests.throws($$update public.characters set level = 2 where id = '00000000-0000-4000-b000-000000000003'$$,
   'ricota:gm_only_progress', 'players never level themselves up, not even outside a table');
-select tests.ok(tests.rows($q$update public.characters set notes = 'solo' where id = '00000000-0000-4000-b000-000000000003'$q$) = 1,
+select tests.ok(tests.rows($q$update public.characters set name = name where id = '00000000-0000-4000-b000-000000000003'$q$) = 1,
   'but they still edit the rest of an unseated sheet');
 select tests.ok((select count(*) from public.compendium_translations) = 0, 'everyone can read the translation cache');
 select tests.throws($$insert into public.compendium_translations (kind, entry_id, lang, data) values ('spells', 'fireball', 'es', '{}')$$,
@@ -43,7 +43,7 @@ select tests.throws($$select * from public.award_xp('00000000-0000-4000-c000-000
   'ricota:invalid_amount', 'zero XP is rejected');
 select tests.ok((select experience from public.award_xp(:camp, -500)) = 0, 'removing XP never goes below 0 nor de-levels');
 select tests.ok((select level from public.characters where id = :elan) = 4, 'level kept');
-select tests.ok(tests.rows($q$update public.characters set notes = 'x' where id = '00000000-0000-4000-b000-000000000003'$q$) = 0,
+select tests.ok(tests.rows($q$update public.characters set name = name where id = '00000000-0000-4000-b000-000000000003'$q$) = 0,
   'the GM cannot touch characters outside their table');
 
 -- Notebook -------------------------------------------------------------------

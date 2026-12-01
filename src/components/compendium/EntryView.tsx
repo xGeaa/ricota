@@ -14,6 +14,7 @@ import type {
 } from '@/features/compendium/types';
 import { formatPrice } from '@/rules/data/catalog';
 import { formatBonus } from '@/rules/sheet';
+import { spanishNames } from '@/features/compendium/spanishNames';
 import { damageText, phrase, skillLabel, traitLabel } from '@/i18n/pf2eTerms';
 import { fonts } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -68,6 +69,7 @@ export function Traits({ traits, rarity }: { traits?: string[]; rarity?: string 
 }
 
 function Header({ title, kicker, sub }: { title: string; kicker: string; sub?: string }) {
+  const spanish = (i18n.language ?? '').startsWith('es') ? spanishNames(title)[0] : undefined;
   return (
     <View style={{ gap: 2 }}>
       <Text variant="overline" color="accentStrong" uppercase>
@@ -76,6 +78,11 @@ function Header({ title, kicker, sub }: { title: string; kicker: string; sub?: s
       <Text variant="title" accessibilityRole="header">
         {title}
       </Text>
+      {spanish ? (
+        <Text variant="subheading" color="textMuted">
+          {spanish}
+        </Text>
+      ) : null}
       {sub ? (
         <Text variant="caption" color="textMuted">
           {sub}

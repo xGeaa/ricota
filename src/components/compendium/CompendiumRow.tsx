@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { Card, Chip, Icon, Text } from '@/components/ui';
+import { spanishNames } from '@/features/compendium/spanishNames';
 import type {
   AnyRow,
   CompendiumKind,
@@ -70,9 +71,10 @@ export function CompendiumRow({
   onPress: () => void;
   showKind?: boolean;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { spacing } = useTheme();
   const meta = useRowMeta();
+  const spanish = (i18n.language ?? '').startsWith('es') ? spanishNames(row.n)[0] : undefined;
   const action = (row as { a?: string }).a;
   return (
     <Card padding={spacing.md} onPress={onPress} accessibilityLabel={`${row.n}, ${meta(kind, row)}`}>
@@ -83,6 +85,7 @@ export function CompendiumRow({
             {action && ACTION_GLYPH[action] ? (
               <Text color="accentStrong">{`  ${ACTION_GLYPH[action]}`}</Text>
             ) : null}
+            {spanish ? <Text color="textMuted">{`  · ${spanish}`}</Text> : null}
           </Text>
           <Text variant="caption" color="textMuted" numberOfLines={1}>
             {showKind ? `${t(`compendium.kinds.${kind}`)} · ` : ''}

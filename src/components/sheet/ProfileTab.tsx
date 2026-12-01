@@ -6,6 +6,8 @@ import { Button, Card, Chip, Section, Segmented, Stepper, Text, TextField } from
 import { toJson, type useUpdateCharacter } from '@/features/characters/api';
 import type { SheetModel } from '@/features/characters/useSheet';
 import { useAutosave } from '@/lib/useAutosave';
+
+import { PrivateNotes } from './PrivateNotes';
 import { rankKey } from '@/rules/proficiency';
 import type { Details, RankOverrides } from '@/rules/schemas';
 import { ABILITIES, TRADITIONS, type Rank } from '@/rules/types';
@@ -18,6 +20,8 @@ interface ProfileTabProps {
   canEdit: boolean;
   update: ReturnType<typeof useUpdateCharacter>;
   onDelete?: () => void;
+  /** Who is looking: the owner, the GM of the table, or another player. */
+  viewer: 'owner' | 'gm' | 'other';
 }
 
 type TextDetail = 'pronouns' | 'age' | 'deity' | 'appearance' | 'personality' | 'backstory';
@@ -73,16 +77,14 @@ const OVERRIDE_KEYS: (keyof Omit<RankOverrides, 'tradition'>)[] = [
   'advanced',
 ];
 
-export function ProfileTab({ model, canEdit, update, onDelete }: ProfileTabProps) {
+export function ProfileTab({ model, canEdit, update, onDelete, viewer }: ProfileTabProps) {
   const { t } = useTranslation();
   const names = ruleNames(t);
   const { spacing } = useTheme();
   const { character, sheet, row } = model;
-  const [notes, setNotes] = useState(character.notes);
   const [languages, setLanguages] = useState((character.details.languages ?? []).join(', '));
   const [advanced, setAdvanced] = useState(false);
 
-  useAutosave(notes, character.notes, (v) => canEdit && update.mutate({ notes: v }));
   useAutosave(languages, (character.details.languages ?? []).join(', '), (v) => {
     if (!canEdit) return;
     const list = v
@@ -157,17 +159,7 @@ export function ProfileTab({ model, canEdit, update, onDelete }: ProfileTabProps
         </View>
       </Section>
 
-      <Section title={t('sheet.notes')}>
-        <TextField
-          label={t('sheet.notes')}
-          value={notes}
-          onChangeText={setNotes}
-          editable={canEdit}
-          multiline
-          maxLength={20000}
-          hint={t('sheet.autosaveHint')}
-        />
-      </Section>
+      {viewer !== 'other' ? <PrivateNotes characterId={character.id} viewer={viewer} /> : null}
 
       {canEdit ? (
         <Section title={t('sheet.rulesAdjustments')} caption={t('sheet.rulesAdjustmentsHint')}>

@@ -1,0 +1,88 @@
+name: Keep Supabase awake
+
+# Free Supabase projects pause after a week without activity. This calls a
+# tiny database function every three days so the project stays awake, and,
+# if you configure it, saves an encrypted copy of the data.
+#
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_URL                  https://<ref>.supabase.co
+#   SUPABASE_PUBLISHABLE_KEY      sb_publishable_...  (the same one the app uses)
+# Optional, for the backup:
+#   SUPABASE_DB_URL               "Session pooler" connection string (Connect button)
+#   BACKUP_PASSPHRASE             any long password; you need it to open the backup
+
+on:
+  schedule:
+    - cron: '23 5 */3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    name: Ping the database
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call keep_alive()
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::error::Add the SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY repository secrets."
+            exit 1
+          fi
+          curl --fail --silent --show-error --retry 3 --retry-delay 20 \
+            -X POST "$SUPABASE_URL/rest/v1/rpc/keep_alive" \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{}'
+          echo
+          echo "Supabase is awake."
+
+  backup:
+    name: Encrypted data backup
+    runs-on: ubuntu-latest
+    needs: ping
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Check configuration
+        id: cfg
+        run: |
+          if [ -n "$SUPABASE_DB_URL" ] && [ -n "$BACKUP_PASSPHRASE" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Backup not configured (SUPABASE_DB_URL / BACKUP_PASSPHRASE); skipping."
+          fi
+      - name: Install pg_dump 17
+        if: steps.cfg.outputs.enabled == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-17
+      - name: Dump and encrypt
+        if: steps.cfg.outputs.enabled == 'true'
+        run: |
+          set -euo pipefail
+          PGDUMP=/usr/lib/postgresql/17/bin/pg_dump
+          stamp=$(date -u +%Y-%m-%d)
+          mkdir backup
+          # The schema lives in supabase/migrations; this keeps the data.
+          $PGDUMP "$SUPABASE_DB_URL" --data-only --schema=public --no-owner > backup/public.sql
+          $PGDUMP "$SUPABASE_DB_URL" --data-only --table=auth.users --table=auth.identities --no-owner > backup/auth.sql
+          tar -czf - -C backup . | gpg --batch --yes --symmetric --cipher-algo AES256 \
+            --passphrase "$BACKUP_PASSPHRASE" -o "ricota-backup-$stamp.tar.gz.gpg"
+          rm -rf backup
+          ls -la ricota-backup-*.gpg
+      - name: Keep for 30 days
+        if: steps.cfg.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ricota-backup
+          path: ricota-backup-*.gpg
+          retention-days: 30
+          overwrite: true

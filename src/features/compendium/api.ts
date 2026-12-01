@@ -8,6 +8,7 @@ import { Platform } from 'react-native';
 
 import { compendiumBaseUrl } from '@/lib/env';
 
+import { spanishNames, spanishQuery } from './spanishNames';
 import { COMPENDIUM_KINDS, type CompendiumKind, type EntryByKind, type RowByKind } from './types';
 
 const base = () => `${compendiumBaseUrl(Platform.OS === 'web')}/v1`;
@@ -89,7 +90,9 @@ export const norm = (s: string): string => s.toLowerCase().normalize('NFD').repl
 
 /**
  * Ranks rows for a query: exact name, then prefix, then word prefix, then
- * substring of the name, then traits. Rows not matching are dropped.
+ * substring of the name, then traits. Spanish names of common entries and a
+ * small Spanish → English dictionary make Spanish queries work too.
+ * Rows not matching are dropped.
  */
 export function searchRows<R extends { n: string; t?: string[] }>(
   rows: readonly R[],
@@ -98,15 +101,29 @@ export function searchRows<R extends { n: string; t?: string[] }>(
 ): R[] {
   const q = norm(query.trim());
   if (!q) return rows.slice(0, limit);
+  const es = spanishQuery(q);
   const scored: { row: R; score: number }[] = [];
+  const rank = (name: string): number =>
+    name === q
+      ? 0
+      : name.startsWith(q)
+        ? 1
+        : name.includes(` ${q}`) || name.includes(`(${q}`)
+          ? 2
+          : name.includes(q)
+            ? 3
+            : -1;
   for (const row of rows) {
     const name = norm(row.n);
-    let score = -1;
-    if (name === q) score = 0;
-    else if (name.startsWith(q)) score = 1;
-    else if (name.includes(` ${q}`) || name.includes(`(${q}`)) score = 2;
-    else if (name.includes(q)) score = 3;
-    else if (row.t?.some((t) => norm(t) === q)) score = 4;
+    let score = rank(name);
+    if (score < 0) {
+      for (const alias of spanishNames(row.n)) {
+        const s = rank(norm(alias));
+        if (s >= 0 && (score < 0 || s < score)) score = s;
+      }
+    }
+    if (score < 0 && es.words?.every((w) => name.includes(w))) score = 3;
+    if (score < 0 && row.t?.some((t) => norm(t) === q || t === es.trait)) score = 4;
     if (score >= 0) scored.push({ row, score });
   }
   scored.sort((a, b) => a.score - b.score || a.row.n.localeCompare(b.row.n));

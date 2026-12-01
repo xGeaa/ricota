@@ -96,7 +96,10 @@
     "no_combatants": "Añade combatientes primero.",
     "invite_code_exhausted": "No se pudo generar un código. Reinténtalo.",
     "not_your_turn": "No es tu turno.",
-    "gm_only_progress": "El nivel y la experiencia los controla el máster de tu partida."
+    "gm_only_progress": "El nivel y la experiencia los controla el máster de tu partida.",
+    "not_seated": "Ese personaje no está en tu partida.",
+    "invalid_loot": "El botín no es válido.",
+    "inventory_full": "El inventario de ese personaje está lleno."
   },
   "auth": {
     "signInTitle": "Bienvenido de nuevo",
@@ -580,7 +583,20 @@
     "rollCritDamage": "Daño crítico",
     "criticalDamage": "Daño crítico",
     "critExplain": "Crítico: el daño se dobla.",
-    "critExplainExtra": "Crítico: el daño se dobla y se añade el dado extra por el rasgo {{trait}}."
+    "critExplainExtra": "Crítico: el daño se dobla y se añade el dado extra por el rasgo {{trait}}.",
+    "privateNotes": {
+      "title": "Notas privadas",
+      "label": "Tus notas",
+      "ownerHint": "Solo tú y el máster de tu partida podéis leerlas. El resto de jugadores no las ve.",
+      "gmHint": "Notas privadas del jugador. Solo las veis él y tú; no puedes editarlas.",
+      "empty": "Este jugador aún no ha escrito notas."
+    },
+    "coinsShort": {
+      "pp": "ppt",
+      "gp": "po",
+      "sp": "pp",
+      "cp": "pc"
+    }
   },
   "levelUp": {
     "title": "Subir de nivel",
@@ -653,7 +669,8 @@
       "settings": "Gestión",
       "info": "Partida",
       "notebook": "Cuaderno",
-      "sharedNotes": "Notas"
+      "sharedNotes": "Notas",
+      "diary": "Diario"
     },
     "cardA11y": "{{name}}: {{hp}} de {{max}} PG, CA {{ac}}",
     "openSheet": "Abre la ficha completa",
@@ -896,7 +913,9 @@
     "turn_started": "Nuevo turno",
     "round_started": "Nueva ronda",
     "npc_hp_changed": "{{name}} cambia sus PG",
-    "npc_conditions_changed": "{{name}} cambia sus condiciones"
+    "npc_conditions_changed": "{{name}} cambia sus condiciones",
+    "xp": "{{name}} recibe {{amount}} PX (nivel {{level}})",
+    "loot": "{{name}} recibe {{what}}"
   },
   "settings": {
     "title": "Ajustes",
@@ -1820,7 +1839,7 @@
     "title": "Compendio",
     "subtitle": "Bestiario, conjuros, dotes, equipo y más. El contenido está en inglés, como en los libros.",
     "searchAll": "Buscar en todo",
-    "searchPlaceholder": "Nombre o rasgo: goblin, fireball, fire…",
+    "searchPlaceholder": "En español o inglés: bola de fuego, goblin, fuego…",
     "seeAll": "Ver todos",
     "kinds": {
       "creatures": "Bestiario",
@@ -2044,5 +2063,37 @@
     "message": "Actualiza para tener las últimas mejoras. Solo tarda un segundo.",
     "action": "Actualizar",
     "later": "Luego"
+  },
+  "diary": {
+    "new": "Nueva sesión",
+    "edit": "Editar sesión",
+    "saved": "Sesión guardada",
+    "deleteTitle": "¿Borrar la sesión {{n}}?",
+    "number": "Número de sesión",
+    "date": "Fecha",
+    "dateError": "Usa el formato AAAA-MM-DD",
+    "titleLabel": "Título",
+    "titlePlaceholder": "La cripta de Ámbar",
+    "body": "Resumen",
+    "bodyPlaceholder": "Qué pasó, a quién conocisteis, qué quedó pendiente…",
+    "bodyHint": "Admite **negrita** y listas con «- ».",
+    "session": "Sesión {{n}}",
+    "empty": "Aún no hay sesiones",
+    "emptyGm": "Al acabar cada partida, escribe un resumen: tus jugadores lo leerán aquí.",
+    "emptyPlayer": "Cuando el máster escriba el resumen de una sesión, aparecerá aquí."
+  },
+  "loot": {
+    "title": "Dar botín",
+    "giveTo": "Dar a {{name}}",
+    "pickCharacter": "Elige un personaje",
+    "campaign": "Partida",
+    "character": "Personaje",
+    "quantity": "Cantidad",
+    "pickItem": "Elegir un objeto del compendio",
+    "coins": "Monedas",
+    "coinsToo": "Monedas (opcional)",
+    "given": "Botín entregado a {{to}}",
+    "giveAsLoot": "Dar como botín",
+    "giveLoot": "Dar botín"
   }
 }

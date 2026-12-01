@@ -32,6 +32,9 @@ const RPC_CODES = new Set([
   'not_your_turn',
   'gm_only_progress',
   'invite_code_exhausted',
+  'not_seated',
+  'invalid_loot',
+  'inventory_full',
 ]);
 
 const AUTH_CODES: Record<string, string> = {

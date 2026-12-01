@@ -96,6 +96,32 @@ export type Database = {
           },
         ]
       }
+      character_notes: {
+        Row: {
+          character_id: string
+          body: string
+          updated_at: string
+        }
+        Insert: {
+          character_id: string
+          body?: string
+          updated_at?: string
+        }
+        Update: {
+          character_id?: string
+          body?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "character_notes_character_id_fkey"
+            columns: ["character_id"]
+            isOneToOne: true
+            referencedRelation: "characters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       characters: {
         Row: {
           id: string
@@ -129,7 +155,6 @@ export type Database = {
           feats: Json
           actions: Json
           details: Json
-          notes: string
           created_at: string
           updated_at: string
         }
@@ -165,7 +190,6 @@ export type Database = {
           feats?: Json
           actions?: Json
           details?: Json
-          notes?: string
           created_at?: string
           updated_at?: string
         }
@@ -201,7 +225,6 @@ export type Database = {
           feats?: Json
           actions?: Json
           details?: Json
-          notes?: string
           created_at?: string
           updated_at?: string
         }
@@ -475,6 +498,47 @@ export type Database = {
         }
         Relationships: []
       }
+      session_logs: {
+        Row: {
+          id: string
+          campaign_id: string
+          session_no: number
+          played_on: string
+          title: string
+          body: string
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          campaign_id: string
+          session_no: number
+          played_on?: string
+          title?: string
+          body?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          campaign_id?: string
+          session_no?: number
+          played_on?: string
+          title?: string
+          body?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "session_logs_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -526,6 +590,15 @@ export type Database = {
         }
         Returns: Database["public"]["Tables"]["campaigns"]["Row"]
       }
+      give_loot: {
+        Args: {
+          p_campaign_id: string
+          p_character_id: string
+          p_items?: Json
+          p_currency?: Json
+        }
+        Returns: undefined
+      }
       is_campaign_gm: {
         Args: {
           p_campaign_id: string
@@ -545,6 +618,10 @@ export type Database = {
         }
         Returns: string
       }
+      keep_alive: {
+        Args: never
+        Returns: boolean
+      }
       leave_campaign: {
         Args: {
           p_campaign_id: string
@@ -557,6 +634,12 @@ export type Database = {
           p_max: number
         }
         Returns: string
+      }
+      owns_character: {
+        Args: {
+          p_character_id: string
+        }
+        Returns: boolean
       }
       preview_campaign: {
         Args: {

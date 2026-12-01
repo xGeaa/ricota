@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 
 import { campaignKeys, type EventLogEntry } from '@/features/campaigns/api';
 import { characterKeys, isCharacterMutating, putCharacter } from '@/features/characters/api';
+import { diaryKey } from '@/features/diary/api';
 import { notebookKeys } from '@/features/notebook/api';
 import type { Tables } from '@/lib/database.types';
 import type { CharacterRow } from '@/rules/character';
@@ -31,6 +32,7 @@ export function useCampaignRealtime({ campaignId, isGm, characterIds, enabled = 
     qc.invalidateQueries({ queryKey: campaignKeys.detail(campaignId) });
     qc.invalidateQueries({ queryKey: campaignKeys.members(campaignId) });
     qc.invalidateQueries({ queryKey: notebookKeys.entries(campaignId) });
+    qc.invalidateQueries({ queryKey: diaryKey(campaignId) });
     qc.invalidateQueries({ queryKey: campaignKeys.rolls(campaignId) });
     if (isGm) qc.invalidateQueries({ queryKey: campaignKeys.log(campaignId) });
   }, [qc, campaignId, isGm]);
@@ -65,6 +67,11 @@ export function useCampaignRealtime({ campaignId, isGm, characterIds, enabled = 
           'postgres_changes',
           { event: '*', schema: 'public', table: 'gm_entries', filter: byCampaign },
           () => qc.invalidateQueries({ queryKey: notebookKeys.entries(campaignId) }),
+        )
+        .on(
+          'postgres_changes',
+          { event: '*', schema: 'public', table: 'session_logs', filter: byCampaign },
+          () => qc.invalidateQueries({ queryKey: diaryKey(campaignId) }),
         )
         .on(
           'postgres_changes',

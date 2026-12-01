@@ -254,6 +254,7 @@ export function CharacterSheet({ characterId, campaignId, isGm = false }: Charac
           canEdit={canEditSheet}
           update={update}
           onDelete={isOwner ? () => void askDelete() : undefined}
+          viewer={isOwner ? 'owner' : isGm ? 'gm' : 'other'}
         />
       )}
     </Animated.View>

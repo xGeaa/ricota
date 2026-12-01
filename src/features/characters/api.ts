@@ -42,7 +42,6 @@ export type CharacterPatch = Pick<
   | 'feats'
   | 'actions'
   | 'details'
-  | 'notes'
 >;
 
 const PATCH_KEYS: readonly (keyof CharacterPatch)[] = [
@@ -68,7 +67,6 @@ const PATCH_KEYS: readonly (keyof CharacterPatch)[] = [
   'feats',
   'actions',
   'details',
-  'notes',
 ];
 
 /** Strips anything not in the whitelist (defence in depth on top of GRANTs). */

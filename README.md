@@ -74,8 +74,8 @@ Sin seed: crea una cuenta, un personaje y una partida; comparte el código y ún
 
 ```bash
 pnpm check          # formato + lint + tipos + i18n + tests unitarios
-pnpm test           # Jest: reglas PF2e, asistente, compendio, términos ES (111 tests)
-pnpm test:db        # integración SQL: migraciones + RLS + RPC (74 aserciones)
+pnpm test           # Jest: reglas PF2e, asistente, compendio, búsqueda en español (118 tests)
+pnpm test:db        # integración SQL: migraciones + RLS + RPC (95 aserciones)
 ```
 
 `pnpm test:db` necesita `psql` y un Postgres 15+ vacío accesible (`DATABASE_URL`, por defecto `postgres://postgres:postgres@localhost:5432/postgres`). Aplica un _shim_ mínimo de Supabase (roles, `auth.uid()`), todas las migraciones y el seed en una base temporal y la borra al terminar. En CI corre contra un contenedor `postgres:16`.
@@ -127,6 +127,20 @@ npx supabase functions deploy translate --use-api
 ```
 
 Sin clave la app sigue funcionando: muestra el original e indica que la traducción no está activada. Cada usuario puede desactivar la traducción automática en _Ajustes → Compendio_ y siempre puede volver al original con el selector _Español / Original_.
+
+## Que Supabase no se duerma (plan gratis)
+
+Supabase pausa los proyectos gratis tras una semana sin actividad. El workflow `.github/workflows/keep-alive.yml` llama cada tres días a la función `keep_alive()` para evitarlo. Configúralo en GitHub → _Settings → Secrets and variables → Actions_ con dos secretos:
+
+- `SUPABASE_URL`: `https://<ref>.supabase.co`
+- `SUPABASE_PUBLISHABLE_KEY`: la misma clave publicable de la app
+
+Opcional, una **copia de seguridad cifrada** de los datos en cada ejecución (se guarda 30 días como _artifact_ del workflow):
+
+- `SUPABASE_DB_URL`: la cadena _Session pooler_ del botón _Connect_ de Supabase (incluye la contraseña de la base de datos; solo va en este secreto)
+- `BACKUP_PASSPHRASE`: una contraseña larga para cifrarla
+
+Para abrir una copia: `gpg -d ricota-backup-AAAA-MM-DD.tar.gz.gpg | tar -xz` (pide la contraseña) y se obtienen `public.sql` y `auth.sql` (solo datos; el esquema son las migraciones).
 
 ## Licencia y créditos
 

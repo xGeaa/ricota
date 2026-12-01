@@ -10,6 +10,8 @@ erDiagram
   characters |o--o| campaign_members : "seated (unique)"
   campaigns ||--|| gm_notes : has
   campaigns ||--o{ gm_entries : "cuaderno"
+  campaigns ||--o{ session_logs : "diario"
+  characters ||--o| character_notes : "notas privadas"
   campaigns ||--o{ event_log : records
   campaigns ||--o{ dice_rolls : shares
   compendium_translations }o--|| profiles : "created_by"
@@ -29,6 +31,7 @@ Migraciones (`supabase/migrations/`, en orden):
 | `…100000_player_end_turn` (2.1)  | `end_my_turn` para el jugador (borrada en la 2.2.1)                                                                  |
 | `…120000_reference_mode` (2.2)   | Edición total del GM, `tg_guard_progress`, `award_xp`, pestañas de `gm_notes`, tabla `gm_entries` (cuaderno)         |
 | `…130000_v2_2_1`                 | Borra el combate (`encounters`, `combatants`, `npc_secrets` y sus RPC); nivel solo del GM; `compendium_translations` |
+| `…02100000_v2_3_0` (2.3)         | `character_notes` (sale la columna `characters.notes`), `session_logs`, `give_loot`, `keep_alive`, `owns_character`  |
 
 ## Tablas
 
@@ -43,6 +46,10 @@ Migraciones (`supabase/migrations/`, en orden):
 **campaign_members** — PK `(campaign_id, user_id)`, `role ∈ {gm, player}`, `character_id` **único** (un personaje se sienta en una mesa a la vez) y un único GM por partida.
 
 **gm_entries** — cuaderno del máster: `tab`, `title`, `body`, `ref` (entrada del compendio enlazada) y `shared` (visible para los jugadores de la mesa).
+
+**character_notes** — notas privadas de un personaje (PK `character_id`). Solo escribe el dueño; leen el dueño y el GM de la mesa donde está sentado. Antes eran `characters.notes`, que podía leer toda la mesa.
+
+**session_logs** — diario de sesión: `session_no`, `played_on`, `title`, `body`. Lo escribe el GM y lo leen todos los miembros.
 
 **compendium_translations** — caché compartida de traducciones automáticas: PK `(kind, entry_id, lang)`, `data` (Markdown traducido), `chars` (para los cupos), `created_by`. Todos los usuarios autenticados la leen; solo escribe la Edge Function `translate` con la clave secreta.
 
@@ -70,8 +77,10 @@ El combate (encuentros, combatientes y secretos de PNJ) existió hasta la 2.2.0 
 ## Automatismos de reglas en el servidor
 
 - Caer a 0 PG ⇒ moribundo = 1 + herido (máx. 4). Curarse desde 0 estando moribundo ⇒ moribundo 0 y herido +1.
+- Botín: `give_loot(campaign, character, items, currency)` (solo GM, personaje sentado en esa mesa) añade objetos al inventario y suma monedas con `FOR UPDATE`, valida forma y rangos y lo registra en `event_log` (`loot_given`).
+- `keep_alive()` (también para `anon`): lee una fila y devuelve `true`; la usa el workflow que evita la pausa del plan gratis.
 - Nivel y experiencia: solo el GM de la mesa del personaje (trigger `tg_guard_progress`, error `ricota:gm_only_progress`). Un personaje sin partida no puede subir de nivel: se une a una mesa y el máster reparte la experiencia. `award_xp(campaign, amount, ids?)` suma PX y sube de nivel cada 1000 (máx. 20, sin bajar de 0 ni de nivel) y lo registra en `event_log`.
 
 ## Tests de integración
 
-`supabase/tests/10_rls_and_rpcs.test.sql` y `30_reference_mode.test.sql` (74 aserciones en total) sobre el seed: alcance de lectura, protección de columnas, CHECK, RPC de PG y condiciones (GM vs. jugador), unirse/salir, dados secretos, borrado de personajes, edición del GM, nivel/PX solo del GM (también fuera de partida), `award_xp`, cuaderno compartido y la caché de traducciones (se lee, no se escribe desde el cliente).
+`supabase/tests/10_rls_and_rpcs.test.sql` `30_reference_mode.test.sql` y `40_v2_3.test.sql` (95 aserciones en total) sobre el seed: alcance de lectura, protección de columnas, CHECK, RPC de PG y condiciones (GM vs. jugador), unirse/salir, dados secretos, borrado de personajes, edición del GM, nivel/PX solo del GM (también fuera de partida), `award_xp`, cuaderno compartido la caché de traducciones (se lee, no se escribe desde el cliente), notas privadas (otro jugador de la misma mesa no las ve; el GM las lee pero no las cambia), diario y botín.
