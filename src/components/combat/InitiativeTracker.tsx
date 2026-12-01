@@ -66,7 +66,7 @@ export function InitiativeTracker({
   partySize,
 }: InitiativeTrackerProps) {
   const { t } = useTranslation();
-  const { spacing } = useTheme();
+  const { spacing, shadows } = useTheme();
   const still = useMotionReduced();
   const qc = useQueryClient();
   const combatants = useCombatants(encounter?.id);
@@ -107,19 +107,41 @@ export function InitiativeTracker({
             }
           />
         </View>
+        <View style={{ marginTop: spacing.md }}>
+          <HowItWorks isGm />
+        </View>
       </Card>
     ) : (
-      <EmptyState
-        icon="shield-sword-outline"
-        title={t('combat.noEncounter')}
-        message={t('combat.noEncounterHint')}
-      />
+      <View style={{ gap: spacing.md }}>
+        <EmptyState
+          icon="shield-sword-outline"
+          title={t('combat.noEncounter')}
+          message={t('combat.noEncounterHint')}
+        />
+        <HowItWorks isGm={false} />
+      </View>
     );
   }
 
   const current = list.find((c) => c.id === encounter.current_combatant_id);
-  const started = encounter.round > 0;
+  const started = encounter.round > 0 && !!current;
   const myTurn = !!current?.character_id && myCharacterIds.includes(current.character_id);
+  const active = list.filter((c) => !c.is_delayed);
+  const currentIndex = current ? active.findIndex((c) => c.id === current.id) : -1;
+  const upNext = active.length > 1 ? active[(currentIndex + 1) % active.length] : undefined;
+  const mine = list.filter((c) => !!c.character_id && myCharacterIds.includes(c.character_id));
+  const myPending = mine.filter((c) => c.initiative === null);
+  /** Turns until one of my characters acts (0 = now). */
+  const turnsUntilMine = (() => {
+    if (!started || currentIndex < 0) return null;
+    for (let i = 0; i < active.length; i++) {
+      const c = active[(currentIndex + i) % active.length];
+      if (c?.character_id && myCharacterIds.includes(c.character_id)) return i;
+    }
+    return null;
+  })();
+  const npcCount = list.filter((c) => c.kind === 'npc').length;
+  const unrolled = list.filter((c) => c.initiative === null);
 
   const move = (index: number, dir: -1 | 1) => {
     const target = index + dir;
@@ -130,7 +152,12 @@ export function InitiativeTracker({
     actions.reorder.mutate(order);
   };
 
+  /** PCs roll Perception straight away; NPCs open the sheet to enter their modifier. */
   const rollFor = (c: Combatant) => {
+    if (c.kind === 'npc') {
+      setInitiativeFor(c);
+      return;
+    }
     const row = c.character_id
       ? qc.getQueryData<CharacterRow>(characterKeys.detail(c.character_id))
       : undefined;
@@ -158,18 +185,13 @@ export function InitiativeTracker({
 
   return (
     <View style={{ gap: spacing.md }}>
-      <Card tone={myTurn ? 'accent' : 'default'}>
+      <Card tone={myTurn ? 'accent' : 'default'} style={myTurn ? shadows.glow : undefined}>
         <View style={[styles.row, { gap: spacing.md }]}>
           <View style={styles.flex}>
             <Text variant="overline" color="accentStrong" uppercase>
               {started ? t('combat.round', { round: encounter.round }) : t('combat.preparing')}
             </Text>
             <Text variant="heading">{encounter.name || t('combat.encounter')}</Text>
-            {current ? (
-              <Text color={myTurn ? 'accentStrong' : 'textMuted'} accessibilityLiveRegion="polite">
-                {myTurn ? t('combat.yourTurn') : t('combat.turnOf', { name: current.name })}
-              </Text>
-            ) : null}
           </View>
           {isGm ? (
             <IconButton
@@ -180,45 +202,108 @@ export function InitiativeTracker({
             />
           ) : null}
         </View>
+
+        {started && current ? (
+          <View style={{ gap: spacing.sm, marginTop: spacing.md }} accessibilityLiveRegion="polite">
+            <View style={[styles.row, { gap: spacing.sm }]}>
+              <Icon name="chevron-right-circle" color="accentStrong" />
+              <Text variant="subheading" color={myTurn ? 'accentStrong' : 'text'} style={styles.flex}>
+                {myTurn ? t('combat.yourTurnBig') : t('combat.turnOf', { name: current.name })}
+              </Text>
+            </View>
+            {upNext && upNext.id !== current.id ? (
+              <Text variant="caption" color="textMuted">
+                {t('combat.upNext', { name: upNext.name })}
+              </Text>
+            ) : null}
+            {!isGm && !myTurn && turnsUntilMine !== null && turnsUntilMine > 0 ? (
+              <Text variant="caption" color="textMuted">
+                {t('combat.turnsUntilYours', { count: turnsUntilMine })}
+              </Text>
+            ) : null}
+            {myTurn && !isGm ? (
+              <Text variant="caption" color="textMuted">
+                {t('combat.yourTurnHint')}
+              </Text>
+            ) : null}
+          </View>
+        ) : null}
+
         {isGm ? (
+          started ? (
+            <View style={[styles.wrap, { gap: spacing.sm, marginTop: spacing.md }]}>
+              <Button
+                size="lg"
+                icon="skip-next"
+                label={upNext ? t('combat.nextTo', { name: upNext.name }) : t('combat.next')}
+                loading={actions.next.isPending}
+                onPress={() => {
+                  haptic('heavy');
+                  actions.next.mutate(undefined);
+                }}
+                style={styles.grow}
+                testID="next-turn"
+              />
+            </View>
+          ) : (
+            <PrepChecklist
+              pcCount={pcCount}
+              partySize={partySize}
+              npcCount={npcCount}
+              unrolled={unrolled}
+              total={list.length}
+              onAddParty={() => actions.addAllPcs.mutate(undefined)}
+              onAddNpc={() => setNpcSheet('new')}
+              onBegin={() => {
+                haptic('heavy');
+                actions.begin.mutate(undefined);
+              }}
+              beginning={actions.begin.isPending}
+            />
+          )
+        ) : myTurn && current ? (
           <View style={[styles.wrap, { gap: spacing.sm, marginTop: spacing.md }]}>
             <Button
               size="lg"
-              icon={started ? 'skip-next' : 'play'}
-              label={started ? t('combat.next') : t('combat.begin')}
-              disabled={list.length === 0}
-              loading={actions.next.isPending || actions.begin.isPending}
+              icon="check-circle-outline"
+              label={t('combat.endMyTurn')}
+              loading={actions.endMyTurn.isPending}
               onPress={() => {
                 haptic('heavy');
-                if (started) actions.next.mutate(undefined);
-                else actions.begin.mutate(undefined);
+                actions.endMyTurn.mutate(undefined);
               }}
               style={styles.grow}
-              testID="next-turn"
+              testID="end-my-turn"
             />
-            {pcCount < partySize ? (
-              <Button
-                variant="secondary"
-                icon="account-multiple-plus-outline"
-                label={t('combat.addParty')}
-                onPress={() => actions.addAllPcs.mutate(undefined)}
-              />
-            ) : null}
             <Button
               variant="secondary"
-              icon="skull-outline"
-              label={t('combat.addNpc')}
-              onPress={() => setNpcSheet('new')}
+              icon="timer-sand"
+              label={t('combat.delay')}
+              onPress={() => actions.delay.mutate(current.id)}
             />
           </View>
-        ) : myTurn && current ? (
-          <Button
-            style={{ marginTop: spacing.md }}
-            variant="secondary"
-            icon="timer-sand"
-            label={t('combat.delay')}
-            onPress={() => actions.delay.mutate(current.id)}
-          />
+        ) : !started && myPending.length ? (
+          <View style={{ gap: spacing.sm, marginTop: spacing.md }}>
+            <Text color="textMuted">{t('combat.rollYourInitiative')}</Text>
+            {myPending.map((c) => (
+              <Button
+                key={c.id}
+                size="lg"
+                icon="dice-d20"
+                label={
+                  myPending.length === 1
+                    ? t('combat.rollMyInitiative')
+                    : t('combat.rollInitiativeFor', { name: c.name })
+                }
+                onPress={() => rollFor(c)}
+                fullWidth
+              />
+            ))}
+          </View>
+        ) : !started ? (
+          <Text color="textMuted" style={{ marginTop: spacing.md }}>
+            {mine.length ? t('combat.waitingForGm') : t('combat.notInFight')}
+          </Text>
         ) : null}
       </Card>
 
@@ -230,6 +315,9 @@ export function InitiativeTracker({
         />
       ) : (
         <View style={{ gap: spacing.sm }}>
+          <Text variant="overline" color="textMuted" uppercase>
+            {t('combat.order')}
+          </Text>
           {list.map((c, index) => (
             <Animated.View key={c.id} layout={still ? undefined : LinearTransition.springify().damping(18)}>
               <CombatantRow
@@ -262,8 +350,26 @@ export function InitiativeTracker({
         </View>
       )}
 
+      {isGm && started ? (
+        <Button
+          variant="secondary"
+          icon="skull-outline"
+          label={t('combat.addNpc')}
+          onPress={() => setNpcSheet('new')}
+        />
+      ) : null}
+
+      <WhoSeesWhat isGm={isGm} />
+      <HowItWorks isGm={isGm} />
+
       <InitiativeSheet
         combatant={initiativeFor}
+        perception={(() => {
+          const row = initiativeFor?.character_id
+            ? qc.getQueryData<CharacterRow>(characterKeys.detail(initiativeFor.character_id))
+            : undefined;
+          return row ? sheetModelOf(row).sheet.perception.total : 0;
+        })()}
         onClose={() => setInitiativeFor(null)}
         onSave={(value) => {
           if (initiativeFor)
@@ -327,6 +433,7 @@ function CombatantRow({
   const pcSheet = pcRow ? sheetModelOf(pcRow).sheet : null;
   const canSetInit = isGm || mine;
   const conditions = c.kind === 'npc' && isGm ? npcConditions(secret) : [];
+  const [managing, setManaging] = useState(false);
 
   return (
     <Card
@@ -366,7 +473,10 @@ function CombatantRow({
               label={c.kind === 'pc' ? t('combat.pc') : t('combat.npc')}
             />
             {c.is_delayed ? <Chip size="sm" icon="timer-sand" label={t('combat.delayed')} /> : null}
-            {!c.is_visible ? <Chip size="sm" icon="eye-off-outline" label={t('combat.hidden')} /> : null}
+            {!c.is_visible ? (
+              <Chip size="sm" tone="arcane" icon="eye-off-outline" label={t('combat.hiddenFromPlayers')} />
+            ) : null}
+            {mine ? <Chip size="sm" tone="accent" icon="account-star" label={t('combat.you')} /> : null}
             {c.kind === 'npc' && (!isGm || !secret) ? (
               <Chip
                 size="sm"
@@ -411,8 +521,12 @@ function CombatantRow({
       {c.kind === 'npc' && isGm && secret ? (
         <View style={{ marginTop: spacing.sm, gap: spacing.xs }}>
           <View style={[styles.row, { gap: spacing.sm }]}>
+            <Icon name="lock-outline" size={16} color="textSubtle" />
             <Text variant="caption" color="textMuted" style={styles.flex}>
               {t('combat.npcStats', { hp: secret.hp_current, max: secret.hp_max, ac: secret.ac })}
+            </Text>
+            <Text variant="caption" color="textSubtle">
+              {t('combat.onlyYou')}
             </Text>
           </View>
           <ProgressBar value={secret.hp_current} max={secret.hp_max} health height={6} />
@@ -444,6 +558,15 @@ function CombatantRow({
             />
           ) : null}
           {isGm ? (
+            <Button
+              size="sm"
+              variant="ghost"
+              icon={managing ? 'chevron-up' : 'dots-horizontal'}
+              label={managing ? t('combat.manageLess') : t('combat.manage')}
+              onPress={() => setManaging((m) => !m)}
+            />
+          ) : null}
+          {isGm && managing ? (
             <>
               <IconButton
                 icon="arrow-up"
@@ -496,21 +619,37 @@ function CombatantRow({
 
 function InitiativeSheet({
   combatant,
+  perception,
   onClose,
   onSave,
 }: {
   combatant: Combatant | null;
+  /** Perception modifier for PCs (NPCs start at 0 and the GM adjusts it). */
+  perception: number;
   onClose: () => void;
   onSave: (value: number) => void;
 }) {
   const { t } = useTranslation();
+  const { spacing } = useTheme();
   const [value, setValue] = useState(10);
+  const [modifier, setModifier] = useState(0);
   const [lastId, setLastId] = useState<string | null>(null);
   if ((combatant?.id ?? null) !== lastId) {
     setLastId(combatant?.id ?? null);
     setValue(combatant?.initiative ?? 10);
+    setModifier(perception);
   }
   if (!combatant) return null;
+  const rollNow = () => {
+    const result = roll(checkExpression(modifier), { rng: secureRng });
+    if (!result) return;
+    haptic('heavy');
+    toast(t('combat.initiativeRolled', { name: combatant.name, total: result.total }), {
+      tone: 'info',
+      icon: 'dice-d20',
+    });
+    onSave(result.total);
+  };
   return (
     <BottomSheet
       visible
@@ -519,19 +658,218 @@ function InitiativeSheet({
       footer={
         <Button style={styles.grow} icon="check" label={t('common.save')} onPress={() => onSave(value)} />
       }>
-      <Stepper label={t('combat.initiative')} value={value} onChange={setValue} min={-50} max={99} />
-      <View style={styles.wrap}>
-        {[5, 10, 15, 20, 25, 30].map((v) => (
-          <Chip
-            key={v}
-            label={String(v)}
-            selected={value === v}
-            onPress={() => setValue(v)}
-            style={{ marginRight: 8, marginBottom: 8 }}
-          />
-        ))}
+      <View style={{ gap: spacing.md }}>
+        <Card tone="sunken" padding={spacing.md}>
+          <View style={{ gap: spacing.sm }}>
+            <Text variant="bodyStrong">{t('combat.rollIt')}</Text>
+            <Stepper
+              label={combatant.kind === 'pc' ? t('combat.perceptionMod') : t('combat.initiativeMod')}
+              value={modifier}
+              onChange={setModifier}
+              min={-10}
+              max={50}
+            />
+            <Button
+              icon="dice-d20"
+              label={t('dice.rollExpression', { expression: checkExpression(modifier) })}
+              onPress={rollNow}
+              fullWidth
+            />
+          </View>
+        </Card>
+        <Text variant="bodyStrong">{t('combat.orTypeIt')}</Text>
+        <Stepper label={t('combat.initiative')} value={value} onChange={setValue} min={-50} max={99} />
+        <View style={styles.wrap}>
+          {[5, 10, 15, 20, 25, 30].map((v) => (
+            <Chip
+              key={v}
+              label={String(v)}
+              selected={value === v}
+              onPress={() => setValue(v)}
+              style={{ marginRight: 8, marginBottom: 8 }}
+            />
+          ))}
+        </View>
       </View>
     </BottomSheet>
+  );
+}
+
+const STEP_ICONS = [
+  'numeric-1-circle-outline',
+  'numeric-2-circle-outline',
+  'numeric-3-circle-outline',
+] as const;
+
+/** GM checklist before the first round: who is in, initiative, start. */
+function PrepChecklist({
+  pcCount,
+  partySize,
+  npcCount,
+  unrolled,
+  total,
+  onAddParty,
+  onAddNpc,
+  onBegin,
+  beginning,
+}: {
+  pcCount: number;
+  partySize: number;
+  npcCount: number;
+  unrolled: Combatant[];
+  total: number;
+  onAddParty: () => void;
+  onAddNpc: () => void;
+  onBegin: () => void;
+  beginning: boolean;
+}) {
+  const { t } = useTranslation();
+  const { spacing } = useTheme();
+  const steps = [
+    {
+      done: partySize > 0 && pcCount >= partySize,
+      title: t('combat.prep.party', { count: pcCount, total: partySize }),
+      hint: t('combat.prep.partyHint'),
+      action:
+        pcCount < partySize ? (
+          <Button
+            size="sm"
+            variant="secondary"
+            icon="account-multiple-plus-outline"
+            label={t('combat.addParty')}
+            onPress={onAddParty}
+          />
+        ) : null,
+    },
+    {
+      done: npcCount > 0,
+      title: t('combat.prep.enemies', { count: npcCount }),
+      hint: t('combat.prep.enemiesHint'),
+      action: (
+        <Button
+          size="sm"
+          variant="secondary"
+          icon="skull-outline"
+          label={t('combat.addNpc')}
+          onPress={onAddNpc}
+        />
+      ),
+    },
+    {
+      done: total > 0 && unrolled.length === 0,
+      title:
+        unrolled.length === 0
+          ? t('combat.prep.initiativeDone')
+          : t('combat.prep.initiative', { names: unrolled.map((c) => c.name).join(', ') }),
+      hint: t('combat.prep.initiativeHint'),
+      action: null,
+    },
+  ];
+  return (
+    <View style={{ gap: spacing.md, marginTop: spacing.md }}>
+      {steps.map((step, i) => (
+        <View key={i} style={[styles.row, { gap: spacing.md, alignItems: 'flex-start' }]}>
+          <Icon
+            name={step.done ? 'check-circle' : (STEP_ICONS[i] ?? 'circle-outline')}
+            color={step.done ? 'success' : 'accentStrong'}
+          />
+          <View style={[styles.flex, { gap: 4 }]}>
+            <Text variant="bodyStrong">{step.title}</Text>
+            <Text variant="caption" color="textMuted">
+              {step.hint}
+            </Text>
+            {step.action ? <View style={styles.wrap}>{step.action}</View> : null}
+          </View>
+        </View>
+      ))}
+      <Button
+        size="lg"
+        icon="play"
+        label={t('combat.begin')}
+        disabled={total === 0}
+        loading={beginning}
+        onPress={onBegin}
+        fullWidth
+        testID="begin-combat"
+      />
+      {unrolled.length ? (
+        <Text variant="caption" color="textMuted" align="center">
+          {t('combat.prep.beginAnyway')}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
+/** Plain-language summary of what each role sees during a fight. */
+function WhoSeesWhat({ isGm }: { isGm: boolean }) {
+  const { t } = useTranslation();
+  const { spacing } = useTheme();
+  const [open, setOpen] = useState(false);
+  const lines = isGm ? ['gm1', 'gm2', 'gm3', 'gm4'] : ['player1', 'player2', 'player3'];
+  return (
+    <Card
+      tone="sunken"
+      padding={spacing.md}
+      onPress={() => setOpen((o) => !o)}
+      accessibilityLabel={t('combat.whoSees.title')}>
+      <View style={[styles.row, { gap: spacing.sm }]}>
+        <Icon name="eye-outline" color="textMuted" />
+        <Text variant="bodyStrong" style={styles.flex}>
+          {t('combat.whoSees.title')}
+        </Text>
+        <Icon name={open ? 'chevron-up' : 'chevron-down'} color="textMuted" />
+      </View>
+      {open ? (
+        <View style={{ gap: spacing.sm, marginTop: spacing.sm }}>
+          {lines.map((key) => (
+            <View key={key} style={[styles.row, { gap: spacing.sm, alignItems: 'flex-start' }]}>
+              <Text color="accentStrong">•</Text>
+              <Text color="textMuted" style={styles.flex}>
+                {t(`combat.whoSees.${key}`)}
+              </Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+    </Card>
+  );
+}
+
+/** Step-by-step explanation of a combat round for each role. */
+function HowItWorks({ isGm }: { isGm: boolean }) {
+  const { t } = useTranslation();
+  const { spacing } = useTheme();
+  const [open, setOpen] = useState(false);
+  const steps = isGm ? ['gm1', 'gm2', 'gm3', 'gm4', 'gm5'] : ['player1', 'player2', 'player3', 'player4'];
+  return (
+    <Card
+      tone="sunken"
+      padding={spacing.md}
+      onPress={() => setOpen((o) => !o)}
+      accessibilityLabel={t('combat.how.title')}>
+      <View style={[styles.row, { gap: spacing.sm }]}>
+        <Icon name="help-circle-outline" color="textMuted" />
+        <Text variant="bodyStrong" style={styles.flex}>
+          {t('combat.how.title')}
+        </Text>
+        <Icon name={open ? 'chevron-up' : 'chevron-down'} color="textMuted" />
+      </View>
+      {open ? (
+        <View style={{ gap: spacing.sm, marginTop: spacing.sm }}>
+          {steps.map((key, i) => (
+            <View key={key} style={[styles.row, { gap: spacing.sm, alignItems: 'flex-start' }]}>
+              <Text variant="bodyStrong" color="accentStrong">
+                {i + 1}.
+              </Text>
+              <Text color="textMuted" style={styles.flex}>
+                {t(`combat.how.${key}`)}
+              </Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+    </Card>
   );
 }
 

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { Card, Chip, Section, StatBadge, Text, Toggle } from '@/components/ui';
+import { Card, Chip, Icon, Section, StatBadge, Text, Toggle } from '@/components/ui';
 import type { SheetModel } from '@/features/characters/useSheet';
 import { formatBonus, type StrikeData } from '@/rules/sheet';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -12,10 +12,11 @@ interface CombatTabProps {
   model: SheetModel;
   canEdit: boolean;
   onStat: (target: StatTarget) => void;
+  onStrike: (strike: StrikeData, name: string) => void;
   onToggleShield: (raised: boolean) => void;
 }
 
-export function CombatTab({ model, canEdit, onStat, onToggleShield }: CombatTabProps) {
+export function CombatTab({ model, canEdit, onStat, onStrike, onToggleShield }: CombatTabProps) {
   const { t } = useTranslation();
   const { spacing } = useTheme();
   const { sheet, character } = model;
@@ -94,10 +95,10 @@ export function CombatTab({ model, canEdit, onStat, onToggleShield }: CombatTabP
         </View>
       </Section>
 
-      <Section title={t('sheet.strikes')}>
+      <Section title={t('sheet.strikes')} caption={t('sheet.strikesHint')}>
         <View style={{ gap: spacing.sm }}>
           {sheet.strikes.map((strike) => (
-            <StrikeCard key={strike.itemId} strike={strike} onStat={onStat} />
+            <StrikeCard key={strike.itemId} strike={strike} onStrike={onStrike} />
           ))}
         </View>
       </Section>
@@ -113,18 +114,26 @@ export function CombatTab({ model, canEdit, onStat, onToggleShield }: CombatTabP
   );
 }
 
-function StrikeCard({ strike, onStat }: { strike: StrikeData; onStat: (target: StatTarget) => void }) {
+function StrikeCard({
+  strike,
+  onStrike,
+}: {
+  strike: StrikeData;
+  onStrike: (strike: StrikeData, name: string) => void;
+}) {
   const { t } = useTranslation();
   const { spacing } = useTheme();
   const name = strike.itemId === 'fist' ? t('sheet.fist') : strike.name;
-  const sign =
-    strike.damageBonus === 0
-      ? ''
-      : strike.damageBonus > 0
-        ? `+${strike.damageBonus}`
-        : `${strike.damageBonus}`;
   return (
-    <Card padding={spacing.md}>
+    <Card
+      padding={spacing.md}
+      onPress={() => onStrike(strike, name)}
+      accessibilityLabel={t('sheet.strikeA11y', {
+        name,
+        attack: formatBonus(strike.attacks[0]),
+        damage: strike.damageLabel,
+      })}
+      accessibilityHint={t('sheet.strikeHint')}>
       <View style={[styles.strikeHead, { gap: spacing.sm }]}>
         <View style={styles.flex}>
           <Text variant="subheading">{name}</Text>
@@ -136,34 +145,13 @@ function StrikeCard({ strike, onStat }: { strike: StrikeData; onStat: (target: S
             ].join(' · ')}
           </Text>
         </View>
+        <Icon name="sword" color="accentStrong" />
       </View>
       <View style={[styles.attacks, { gap: spacing.sm, marginTop: spacing.sm }]}>
         {strike.attacks.map((value, i) => (
-          <Chip
-            key={i}
-            tone={i === 0 ? 'accent' : 'neutral'}
-            label={`${formatBonus(value)}`}
-            accessibilityHint={t('sheet.attackN', { n: i + 1 })}
-            onPress={() =>
-              onStat({
-                label: `${name} · ${t('sheet.attackN', { n: i + 1 })}`,
-                stat: { ...strike.attack, total: value },
-              })
-            }
-          />
+          <Chip key={i} size="sm" tone={i === 0 ? 'accent' : 'neutral'} label={formatBonus(value)} />
         ))}
-        <Chip
-          tone="danger"
-          icon="water"
-          label={strike.damageLabel}
-          onPress={() =>
-            onStat({
-              label: `${name} · ${t('sheet.damage')}`,
-              stat: strike.attack,
-              expression: `${strike.damageDice}d${strike.damageDie}${sign}`,
-            })
-          }
-        />
+        <Chip size="sm" tone="danger" icon="water" label={strike.damageLabel} />
       </View>
     </Card>
   );

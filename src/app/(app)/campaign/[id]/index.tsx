@@ -13,7 +13,10 @@ import { InitiativeTracker } from '@/components/combat/InitiativeTracker';
 import { DiceRoller } from '@/components/dice/DiceRoller';
 import { fromShared, RollHistory } from '@/components/dice/RollHistory';
 import {
+  Button,
+  Card,
   EmptyState,
+  Icon,
   Screen,
   Section,
   SkeletonCard,
@@ -24,7 +27,7 @@ import {
 } from '@/components/ui';
 import { useUserId } from '@/features/auth/session';
 import { useCampaign, useCampaignMembers } from '@/features/campaigns/api';
-import { useActiveEncounter, useCombatants } from '@/features/combat/api';
+import { useActiveEncounter, useCombatActions, useCombatants } from '@/features/combat/api';
 import { useCampaignRolls } from '@/features/dice/api';
 import { useCampaignRealtime } from '@/features/realtime/useCampaignRealtime';
 import { useTurnAlerts } from '@/features/realtime/useTurnAlerts';
@@ -47,6 +50,7 @@ export default function CampaignScreen() {
   const encounter = useActiveEncounter(id);
   const combatants = useCombatants(encounter.data?.id);
   const rolls = useCampaignRolls(id);
+  const combatActions = useCombatActions(id, encounter.data?.id);
   const isGm = !!campaign.data && campaign.data.gm_id === userId;
   const [tab, setTab] = useState<TabKey>('table');
 
@@ -96,6 +100,14 @@ export default function CampaignScreen() {
   const currentCharacter = combatants.data?.find(
     (c) => c.id === encounter.data?.current_combatant_id,
   )?.character_id;
+  const myTurnCharacter =
+    !isGm &&
+    encounter.data &&
+    encounter.data.round > 0 &&
+    currentCharacter &&
+    myCharacterIds.includes(currentCharacter)
+      ? currentCharacter
+      : null;
   const columns = width >= breakpoints.wide ? 3 : width >= breakpoints.tablet ? 2 : 1;
 
   const tabs: TabItem<TabKey>[] = isGm
@@ -202,7 +214,9 @@ export default function CampaignScreen() {
         <View style={styles.flex}>
           <Text variant="overline" color="accentStrong" uppercase>
             {isGm ? t('campaigns.role.gm') : t('campaigns.role.player')}
-            {encounter.data ? ` · ${t('combat.inCombat', { round: Math.max(1, encounter.data.round) })}` : ''}
+            {encounter.data
+              ? ` · ${encounter.data.round > 0 ? t('combat.inCombat', { round: encounter.data.round }) : t('combat.preparingShort')}`
+              : ''}
           </Text>
           <Text variant="title" numberOfLines={2} accessibilityRole="header">
             {data.name}
@@ -210,6 +224,45 @@ export default function CampaignScreen() {
         </View>
         <ConnectionBadge />
       </View>
+      {myTurnCharacter ? (
+        <Card tone="accent" padding={spacing.md}>
+          <View style={[styles.header, { gap: spacing.sm, alignItems: 'center' }]}>
+            <Icon name="sword-cross" color="accentStrong" />
+            <Text
+              variant="subheading"
+              color="accentStrong"
+              style={styles.flex}
+              accessibilityLiveRegion="polite">
+              {t('combat.yourTurnBig')}
+            </Text>
+          </View>
+          <View style={[styles.grid, { gap: spacing.sm, marginTop: spacing.sm }]}>
+            <Button
+              size="sm"
+              variant="secondary"
+              icon="card-account-details-outline"
+              label={t('combat.openMySheet')}
+              onPress={() => openSheet(myTurnCharacter)}
+            />
+            {tab !== 'initiative' ? (
+              <Button
+                size="sm"
+                variant="secondary"
+                icon="sword-cross"
+                label={t('combat.seeOrder')}
+                onPress={() => setTab('initiative')}
+              />
+            ) : null}
+            <Button
+              size="sm"
+              icon="check-circle-outline"
+              label={t('combat.endMyTurn')}
+              loading={combatActions.endMyTurn.isPending}
+              onPress={() => combatActions.endMyTurn.mutate(undefined)}
+            />
+          </View>
+        </Card>
+      ) : null}
       <Tabs items={tabs} value={tab} onChange={setTab} scrollable />
       <Animated.View key={tab} entering={still ? undefined : FadeIn.duration(180)}>
         {body}

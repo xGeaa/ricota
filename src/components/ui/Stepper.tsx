@@ -17,6 +17,8 @@ interface StepperProps {
   pips?: boolean;
   disabled?: boolean;
   compact?: boolean;
+  /** The label is shown to the left by default; hide it when the caller already shows one. */
+  hideLabel?: boolean;
 }
 
 export function Stepper({
@@ -29,6 +31,7 @@ export function Stepper({
   pips,
   disabled,
   compact,
+  hideLabel,
 }: StepperProps) {
   const { t } = useTranslation();
   const { colors, spacing } = useTheme();
@@ -40,6 +43,16 @@ export function Stepper({
       style={[styles.row, { gap: compact ? spacing.xs : spacing.sm }]}
       accessible={false}
       accessibilityLabel={label}>
+      {hideLabel ? null : (
+        <Text
+          variant="label"
+          color="textMuted"
+          style={styles.label}
+          importantForAccessibility="no"
+          accessibilityElementsHidden>
+          {label}
+        </Text>
+      )}
       <IconButton
         icon="minus"
         label={t('a11y.decrease', { label })}
@@ -94,6 +107,7 @@ export function Stepper({
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
+  label: { flex: 1 },
   value: { minWidth: 44, alignItems: 'center' },
   pips: { flexDirection: 'row', gap: 6 },
   pip: { width: 16, height: 16, borderRadius: 8, borderWidth: 2, transform: [{ rotate: '45deg' }] },

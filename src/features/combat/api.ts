@@ -92,7 +92,7 @@ const rpcVoid = async (result: PromiseLike<{ error: unknown }>) => {
   if (error) throw error;
 };
 
-/** Every encounter/initiative operation, all GM-checked on the server. */
+/** Every encounter/initiative operation, checked on the server (GM or owner). */
 export function useCombatActions(campaignId: string, encounterId: string | undefined) {
   const id = encounterId ?? '';
   return {
@@ -161,6 +161,10 @@ export function useCombatActions(campaignId: string, encounterId: string | undef
     ),
     next: useCombatMutation(campaignId, encounterId, async () =>
       unwrap(await supabase.rpc('next_turn', { p_encounter_id: id })),
+    ),
+    /** The player whose character is acting ends their own turn. */
+    endMyTurn: useCombatMutation(campaignId, encounterId, async () =>
+      unwrap(await supabase.rpc('end_my_turn', { p_encounter_id: id })),
     ),
     setCurrent: useCombatMutation(campaignId, encounterId, async (combatantId: string) =>
       unwrap(

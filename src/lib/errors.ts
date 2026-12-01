@@ -29,6 +29,7 @@ const RPC_CODES = new Set([
   'encounter_ended',
   'combatant_not_found',
   'no_combatants',
+  'not_your_turn',
   'invite_code_exhausted',
 ]);
 

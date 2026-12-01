@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
-import { Card, Chip, EmptyState, IconButton, Segmented, Text, Toggle } from '@/components/ui';
+import { Card, Chip, EmptyState, IconButton, Text, Toggle } from '@/components/ui';
 import { useFeatCatalog } from '@/features/catalog/api';
 import { aonSearchUrl, type ActionCost, type CatalogFeat, type FeatType } from '@/rules/data/catalog';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -68,15 +68,19 @@ export function FeatPicker({
   return (
     <View style={{ gap: spacing.md }}>
       {types.length > 1 ? (
-        <Segmented
-          label={t('catalog.featType')}
-          value={activeType}
-          onChange={(v) => {
-            setType(v);
-            reset();
-          }}
-          options={types.map((v) => ({ value: v, label: t(`catalog.featTypes.${v}`) }))}
-        />
+        <View style={styles.meta} accessibilityRole="radiogroup" accessibilityLabel={t('catalog.featType')}>
+          {types.map((v) => (
+            <Chip
+              key={v}
+              label={t(`catalog.featTypes.${v}`)}
+              selected={activeType === v}
+              onPress={() => {
+                setType(v);
+                reset();
+              }}
+            />
+          ))}
+        </View>
       ) : null}
       <CatalogFilters
         query={query}

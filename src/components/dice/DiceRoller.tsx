@@ -10,19 +10,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import {
-  Button,
-  Card,
-  Chip,
-  Icon,
-  PressableScale,
-  Text,
-  TextField,
-  Toggle,
-  useMotionReduced,
-} from '@/components/ui';
-import { useUserId } from '@/features/auth/session';
-import { useLocalRolls, useShareRoll } from '@/features/dice/api';
+import { Button, Card, Chip, Icon, PressableScale, Text, TextField, useMotionReduced } from '@/components/ui';
+import { useRecordRoll, type RollVisibility } from '@/features/dice/api';
 import { haptic } from '@/lib/haptics';
 import { secureRng } from '@/lib/random';
 import {
@@ -39,6 +28,8 @@ import type { DegreeOfSuccess } from '@/rules/types';
 import { useSettings } from '@/stores/settings';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { ThemeColors } from '@/theme/tokens';
+
+import { VisibilityPicker } from './RollVisibility';
 
 export const DEGREE_TONE: Record<
   DegreeOfSuccess,
@@ -71,16 +62,13 @@ export function DiceRoller({
 }: DiceRollerProps) {
   const { t } = useTranslation();
   const { colors, spacing, radii } = useTheme();
-  const userId = useUserId();
+  const record = useRecordRoll(campaignId, characterId);
   const shareDefault = useSettings((s) => s.shareRollsByDefault);
-  const addLocal = useLocalRolls((s) => s.add);
-  const share = useShareRoll();
   const still = useMotionReduced();
   const [expression, setExpression] = useState(initialExpression);
   const [label, setLabel] = useState(initialLabel);
   const [dc, setDc] = useState('');
-  const [shared, setShared] = useState(shareDefault);
-  const [secret, setSecret] = useState(false);
+  const [visibility, setVisibility] = useState<RollVisibility>(shareDefault ? 'table' : 'me');
   const [result, setResult] = useState<RollResult | null>(null);
   const [rollCount, setRollCount] = useState(0);
 
@@ -129,24 +117,8 @@ export function DiceRoller({
     setResult(outcome);
     setRollCount((n) => n + 1);
     haptic(outcome.natural === 20 ? 'success' : outcome.natural === 1 ? 'error' : 'heavy');
-    addLocal({
-      ...outcome,
-      id: `${Date.now()}`,
-      label: label.trim(),
-      at: Date.now(),
-      shared: !!campaignId && shared,
-    });
     onRolled?.(outcome);
-    if (campaignId && shared && userId) {
-      share.mutate({
-        campaignId,
-        userId,
-        characterId,
-        label: label.trim(),
-        roll: outcome,
-        secret: isGm ? secret : false,
-      });
-    }
+    record(outcome, label.trim(), visibility);
   };
 
   return (
@@ -242,26 +214,7 @@ export function DiceRoller({
         </View>
       </View>
 
-      {campaignId ? (
-        <Card tone="sunken" padding={spacing.md}>
-          <Toggle
-            icon="share-variant-outline"
-            label={t('dice.share')}
-            description={t('dice.shareHint')}
-            value={shared}
-            onChange={setShared}
-          />
-          {isGm && shared ? (
-            <Toggle
-              icon="eye-off-outline"
-              label={t('dice.secret')}
-              description={t('dice.secretHint')}
-              value={secret}
-              onChange={setSecret}
-            />
-          ) : null}
-        </Card>
-      ) : null}
+      {campaignId ? <VisibilityPicker value={visibility} onChange={setVisibility} isGm={isGm} /> : null}
 
       <Button
         size="lg"

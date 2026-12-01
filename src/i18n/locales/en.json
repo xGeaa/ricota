@@ -93,7 +93,8 @@
     "encounter_ended": "The fight is over.",
     "combatant_not_found": "That combatant is gone.",
     "no_combatants": "Add combatants first.",
-    "invite_code_exhausted": "Could not generate a code. Try again."
+    "invite_code_exhausted": "Could not generate a code. Try again.",
+    "not_your_turn": "It's not your turn."
   },
   "auth": {
     "signInTitle": "Welcome back",
@@ -552,7 +553,32 @@
     "deleteMessage": "The sheet will be erased forever and leave its campaign seat.",
     "deleted": "{{name}} was deleted",
     "gmEditing": "GM mode: you can change HP, conditions and resources",
-    "featName": "Feat name"
+    "featName": "Feat name",
+    "showBreakdown": "Where does this number come from?",
+    "strikesHint": "Tap a weapon to attack and roll damage.",
+    "strikeA11y": "{{name}}: attack {{attack}}, damage {{damage}}",
+    "strikeHint": "Opens the attack",
+    "whichAttack": "Which attack is this, this turn?",
+    "attackOrdinal": {
+      "0": "1st",
+      "1": "2nd",
+      "2": "3rd"
+    },
+    "mapHint": "Every attack after the first in the same turn takes a penalty (−5, or −4 with agile weapons). The app moves to the next one for you.",
+    "targetAc": "Target AC",
+    "targetAcHint": "Optional. With it you'll know if you hit or crit.",
+    "attackWith": "Attack ({{bonus}})",
+    "attack": "Attack",
+    "hitUnknown": "No AC: roll the damage that applies.",
+    "critHit": "Critical hit! Roll critical damage.",
+    "hit": "Hit. Roll damage.",
+    "miss": "Miss.",
+    "missHint": "No damage. You can attack again with the next penalty.",
+    "rollDamage": "Damage ({{expression}})",
+    "rollCritDamage": "Critical damage",
+    "criticalDamage": "Critical damage",
+    "critExplain": "Critical hit: damage is doubled.",
+    "critExplainExtra": "Critical hit: damage is doubled and the extra die from the {{trait}} trait is added."
   },
   "levelUp": {
     "title": "Level up",
@@ -663,7 +689,7 @@
     "encounter": "Encounter",
     "turnOf": "{{name}}’s turn",
     "yourTurn": "It’s your turn!",
-    "yourTurnHint": "Round {{round}}. You have 3 actions and 1 reaction.",
+    "yourTurnHint": "You have 3 actions and 1 reaction. When you are done, tap “End my turn”.",
     "begin": "Begin combat",
     "next": "Next turn",
     "end": "End combat",
@@ -708,7 +734,64 @@
     "showStatus": "Show general state",
     "showStatusHint": "Players see “hurt”, “bloodied”… never numbers.",
     "gmNotes": "GM notes",
-    "inCombat": "In combat · round {{round}}"
+    "inCombat": "In combat · round {{round}}",
+    "yourTurnBig": "It's your turn!",
+    "upNext": "Up next: {{name}}",
+    "turnsUntilYours_one": "You're up next turn.",
+    "turnsUntilYours_other": "You're up in {{count}} turns.",
+    "nextTo": "Next turn: {{name}}",
+    "endMyTurn": "End my turn",
+    "rollYourInitiative": "The GM is setting up the fight. Roll your initiative:",
+    "rollInitiativeFor": "Roll initiative for {{name}}",
+    "waitingForGm": "You have initiative. Waiting for the GM to start the fight.",
+    "notInFight": "Your character isn't in this fight. If they should be, tell the GM.",
+    "order": "Initiative order",
+    "hiddenFromPlayers": "Hidden from players",
+    "you": "You",
+    "onlyYou": "only you see this",
+    "manage": "Manage",
+    "manageLess": "Hide options",
+    "rollIt": "Roll now",
+    "perceptionMod": "Modifier (Perception)",
+    "initiativeMod": "Initiative modifier",
+    "orTypeIt": "Or type the result of a physical roll",
+    "openMySheet": "My sheet",
+    "seeOrder": "See order",
+    "prep": {
+      "party": "Characters in the fight: {{count}}/{{total}}",
+      "partyHint": "Add the characters taking part.",
+      "enemies_one": "{{count}} enemy",
+      "enemies_other": "{{count}} enemies",
+      "enemiesHint": "Add enemies with their HP and AC. You can keep them hidden until they show up.",
+      "initiative": "Missing initiative: {{names}}",
+      "initiativeDone": "Everyone has initiative",
+      "initiativeHint": "Each player rolls theirs on their phone. You roll for enemies with the die on their row.",
+      "beginAnyway": "You can start anyway: anyone without initiative goes last."
+    },
+    "whoSees": {
+      "title": "Who sees what?",
+      "gm1": "Players see the order, the round and whose turn it is.",
+      "gm2": "For enemies they only see a general state (unhurt, hurt, bloodied…), never their HP, AC or your notes.",
+      "gm3": "Hidden enemies don't appear on their screens until you make them visible.",
+      "gm4": "Your secret rolls are seen only by you.",
+      "player1": "You see the order, the round and whose turn it is; for your companions, their HP.",
+      "player2": "For enemies you see a general state, not their HP or AC. Hidden enemies are only seen by the GM.",
+      "player3": "Your rolls show up in the table's history unless you pick “GM only” or “Just me”."
+    },
+    "how": {
+      "title": "How does combat work?",
+      "gm1": "Create the encounter and add the characters and the enemies.",
+      "gm2": "Each player rolls their initiative; you roll for the enemies. The order sorts itself (enemies win ties).",
+      "gm3": "Tap “Start”. The highest initiative goes first.",
+      "gm4": "Each player ends their own turn on their phone; you advance enemy turns with “Next turn”.",
+      "gm5": "When the round ends the next one starts by itself: frightened drops and durations count down.",
+      "player1": "When the GM sets up the fight, roll your initiative with the button that appears.",
+      "player2": "When it's your turn you'll see it at the top. You have 3 actions and 1 reaction.",
+      "player3": "To attack, open your sheet and tap the weapon; for a check or save, tap the skill.",
+      "player4": "When you are done, tap “End my turn”."
+    },
+    "preparingShort": "setting up a fight",
+    "rollMyInitiative": "Roll my initiative"
   },
   "dice": {
     "title": "Dice",
@@ -754,7 +837,25 @@
     "historyEmptyLocal": "Your rolls this session will show up here.",
     "historyEmptyTable": "Shared table rolls will show up here.",
     "tableHistory": "Table history",
-    "clear": "Clear"
+    "clear": "Clear",
+    "visibility": {
+      "label": "Who sees this roll?",
+      "table": "Table",
+      "gm": "GM only",
+      "secretGm": "Secret",
+      "me": "Just me",
+      "hint": {
+        "table": "It shows up in the table's history for everyone.",
+        "gm": "Only you and the GM see it. Handy for rolls your character shouldn't know about.",
+        "secretGm": "Only you see it. Players don't get the result or know you rolled.",
+        "me": "Stays on this device; it isn't saved to the campaign."
+      }
+    },
+    "quickBack": "Back to quick roll",
+    "dcOptional": "DC (optional)",
+    "dcHint": "If you know the DC, the app tells you if it is a success, failure or critical.",
+    "rollExpression": "Roll {{expression}}",
+    "customRoll": "Custom roll"
   },
   "log": {
     "empty": "No events yet",

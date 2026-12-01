@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
-import { Card, Chip, EmptyState, IconButton, Segmented, Text } from '@/components/ui';
+import { Card, Chip, EmptyState, IconButton, Text } from '@/components/ui';
 import { useEquipmentCatalog } from '@/features/catalog/api';
 import {
   aonSearchUrl,
@@ -55,15 +55,22 @@ export function EquipmentPicker({ onAdd, budgetLeft = null }: EquipmentPickerPro
 
   return (
     <View style={{ gap: spacing.md }}>
-      <Segmented
-        label={t('catalog.equipmentKind')}
-        value={kind}
-        onChange={(v) => {
-          setKind(v);
-          reset();
-        }}
-        options={KINDS.map((v) => ({ value: v, label: t(`catalog.kinds.${v}`) }))}
-      />
+      <View
+        style={styles.meta}
+        accessibilityRole="radiogroup"
+        accessibilityLabel={t('catalog.equipmentKind')}>
+        {KINDS.map((v) => (
+          <Chip
+            key={v}
+            label={t(`catalog.kinds.${v}`)}
+            selected={kind === v}
+            onPress={() => {
+              setKind(v);
+              reset();
+            }}
+          />
+        ))}
+      </View>
       <CatalogFilters
         query={query}
         onQuery={(q) => {

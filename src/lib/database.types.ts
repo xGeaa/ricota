@@ -643,6 +643,12 @@ export type Database = {
         }
         Returns: undefined
       }
+      end_my_turn: {
+        Args: {
+          p_encounter_id: string
+        }
+        Returns: Database["public"]["Tables"]["encounters"]["Row"]
+      }
       is_campaign_gm: {
         Args: {
           p_campaign_id: string

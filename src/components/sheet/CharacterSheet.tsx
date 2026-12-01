@@ -43,6 +43,8 @@ import { ProfileTab } from './ProfileTab';
 import { SkillsTab } from './SkillsTab';
 import { SpellsTab } from './SpellsTab';
 import { StatSheet, type StatTarget } from './StatSheet';
+import { StrikeSheet } from './StrikeSheet';
+import type { StrikeData } from '@/rules/sheet';
 import { ruleNames } from '@/i18n/names';
 
 type TabKey = 'combat' | 'skills' | 'spells' | 'inventory' | 'feats' | 'profile';
@@ -71,6 +73,7 @@ export function CharacterSheet({ characterId, campaignId, isGm = false }: Charac
   const flashKey = useFlashKey(characterId);
   const [tab, setTab] = useState<TabKey>('combat');
   const [stat, setStat] = useState<StatTarget | null>(null);
+  const [strike, setStrike] = useState<{ strike: StrikeData; name: string } | null>(null);
   useCharacterRealtime(characterId);
 
   const isOwner = !!model && model.row.owner_id === userId;
@@ -196,6 +199,7 @@ export function CharacterSheet({ characterId, campaignId, isGm = false }: Charac
           model={model}
           canEdit={canEditSheet}
           onStat={setStat}
+          onStrike={(strikeData, name) => setStrike({ strike: strikeData, name })}
           onToggleShield={(raised) => update.mutate({ shield_raised: raised })}
         />
       ) : tab === 'skills' ? (
@@ -237,10 +241,21 @@ export function CharacterSheet({ characterId, campaignId, isGm = false }: Charac
         </>
       )}
       <StatSheet
+        key={stat?.label ?? 'none'}
         target={stat}
         onClose={() => setStat(null)}
         campaignId={rollCampaign}
         characterId={isOwner ? row.id : undefined}
+        isGm={isGm}
+      />
+      <StrikeSheet
+        key={strike?.strike.itemId ?? 'none'}
+        strike={strike?.strike ?? null}
+        name={strike?.name ?? ''}
+        onClose={() => setStrike(null)}
+        campaignId={rollCampaign}
+        characterId={isOwner ? row.id : undefined}
+        isGm={isGm}
       />
     </Screen>
   );

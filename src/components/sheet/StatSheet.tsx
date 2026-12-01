@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { DiceRoller } from '@/components/dice/DiceRoller';
-import { BottomSheet, Chip, Divider, PressableScale, Text } from '@/components/ui';
+import { useState } from 'react';
+
+import { QuickRoll } from '@/components/dice/QuickRoll';
+import { BottomSheet, Button, Chip, Divider, PressableScale, Text } from '@/components/ui';
 import { checkExpression } from '@/rules/dice';
 import { rankKey } from '@/rules/proficiency';
 import { formatBonus, type Statistic } from '@/rules/sheet';
@@ -23,14 +25,17 @@ export function StatSheet({
   onClose,
   campaignId,
   characterId,
+  isGm,
 }: {
   target: StatTarget | null;
   onClose: () => void;
   campaignId?: string;
   characterId?: string;
+  isGm?: boolean;
 }) {
   const { t } = useTranslation();
   const { spacing } = useTheme();
+  const [showBreakdown, setShowBreakdown] = useState(false);
   if (!target) return null;
   const { stat } = target;
   const rows: [string, number][] = [];
@@ -52,34 +57,45 @@ export function StatSheet({
       onClose={onClose}
       title={target.label}
       subtitle={target.dc ? t('sheet.dcValue', { value }) : formatBonus(value)}>
-      <View style={{ gap: spacing.xs }}>
-        {rows.map(([label, v], i) => (
-          <View key={`${label}-${i}`} style={styles.row}>
-            <Text color="textMuted" style={styles.flex}>
-              {label}
-            </Text>
-            <Text variant="mono" color={v < 0 ? 'danger' : 'text'}>
-              {formatBonus(v)}
-            </Text>
-          </View>
-        ))}
-        <Divider />
-        <View style={styles.row}>
-          <Text variant="bodyStrong" style={styles.flex}>
-            {t('sheet.total')}
-          </Text>
-          <Text variant="statSmall">{target.dc ? value : formatBonus(value)}</Text>
-        </View>
-      </View>
       {!target.dc ? (
-        <DiceRoller
+        <QuickRoll
           key={`${target.label}-${value}`}
+          label={target.label}
+          expression={target.expression ?? checkExpression(stat.total)}
           campaignId={campaignId}
           characterId={characterId}
-          initialExpression={target.expression ?? checkExpression(stat.total)}
-          initialLabel={target.label}
+          isGm={isGm}
+          withDc={!target.expression}
         />
       ) : null}
+      {target.dc || showBreakdown ? (
+        <View style={{ gap: spacing.xs, marginTop: spacing.md }}>
+          {rows.map(([label, v], i) => (
+            <View key={`${label}-${i}`} style={styles.row}>
+              <Text color="textMuted" style={styles.flex}>
+                {label}
+              </Text>
+              <Text variant="mono" color={v < 0 ? 'danger' : 'text'}>
+                {formatBonus(v)}
+              </Text>
+            </View>
+          ))}
+          <Divider />
+          <View style={styles.row}>
+            <Text variant="bodyStrong" style={styles.flex}>
+              {t('sheet.total')}
+            </Text>
+            <Text variant="statSmall">{target.dc ? value : formatBonus(value)}</Text>
+          </View>
+        </View>
+      ) : (
+        <Button
+          variant="ghost"
+          icon="calculator-variant-outline"
+          label={t('sheet.showBreakdown')}
+          onPress={() => setShowBreakdown(true)}
+        />
+      )}
     </BottomSheet>
   );
 }

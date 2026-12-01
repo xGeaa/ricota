@@ -93,7 +93,8 @@
     "encounter_ended": "El combate ha terminado.",
     "combatant_not_found": "Ese combatiente ya no está.",
     "no_combatants": "Añade combatientes primero.",
-    "invite_code_exhausted": "No se pudo generar un código. Reinténtalo."
+    "invite_code_exhausted": "No se pudo generar un código. Reinténtalo.",
+    "not_your_turn": "No es tu turno."
   },
   "auth": {
     "signInTitle": "Bienvenido de nuevo",
@@ -552,7 +553,32 @@
     "deleteMessage": "Se borrará la ficha para siempre y dejará su asiento en la partida.",
     "deleted": "{{name}} ha sido eliminado",
     "gmEditing": "Modo GM: puedes cambiar PG, condiciones y recursos",
-    "featName": "Nombre de la dote"
+    "featName": "Nombre de la dote",
+    "showBreakdown": "¿De dónde sale este número?",
+    "strikesHint": "Toca un arma para atacar y tirar el daño.",
+    "strikeA11y": "{{name}}: ataque {{attack}}, daño {{damage}}",
+    "strikeHint": "Abre el ataque",
+    "whichAttack": "¿Qué ataque es este turno?",
+    "attackOrdinal": {
+      "0": "1.º",
+      "1": "2.º",
+      "2": "3.º"
+    },
+    "mapHint": "Cada ataque después del primero en el mismo turno tiene penalizador (−5, o −4 con armas ágiles). La app pasa sola al siguiente.",
+    "targetAc": "CA del objetivo",
+    "targetAcHint": "Opcional. Si la pones, sabrás si impactas o haces crítico.",
+    "attackWith": "Atacar ({{bonus}})",
+    "attack": "Ataque",
+    "hitUnknown": "Sin CA: tira el daño que corresponda.",
+    "critHit": "¡Crítico! Tira el daño crítico.",
+    "hit": "Impacto. Tira el daño.",
+    "miss": "Fallo.",
+    "missHint": "No hay daño. Puedes volver a atacar con el siguiente penalizador.",
+    "rollDamage": "Daño ({{expression}})",
+    "rollCritDamage": "Daño crítico",
+    "criticalDamage": "Daño crítico",
+    "critExplain": "Crítico: el daño se dobla.",
+    "critExplainExtra": "Crítico: el daño se dobla y se añade el dado extra por el rasgo {{trait}}."
   },
   "levelUp": {
     "title": "Subir de nivel",
@@ -663,7 +689,7 @@
     "encounter": "Encuentro",
     "turnOf": "Turno de {{name}}",
     "yourTurn": "¡Es tu turno!",
-    "yourTurnHint": "Ronda {{round}}. Tienes 3 acciones y 1 reacción.",
+    "yourTurnHint": "Tienes 3 acciones y 1 reacción. Cuando acabes, pulsa «Terminar mi turno».",
     "begin": "Empezar combate",
     "next": "Siguiente turno",
     "end": "Terminar combate",
@@ -708,7 +734,64 @@
     "showStatus": "Mostrar estado general",
     "showStatusHint": "Los jugadores verán «herido», «ensangrentado»… nunca los números.",
     "gmNotes": "Notas del GM",
-    "inCombat": "En combate · ronda {{round}}"
+    "inCombat": "En combate · ronda {{round}}",
+    "yourTurnBig": "¡Es tu turno!",
+    "upNext": "Después: {{name}}",
+    "turnsUntilYours_one": "Te toca en el siguiente turno.",
+    "turnsUntilYours_other": "Te toca dentro de {{count}} turnos.",
+    "nextTo": "Siguiente turno: {{name}}",
+    "endMyTurn": "Terminar mi turno",
+    "rollYourInitiative": "El GM está preparando el combate. Tira tu iniciativa:",
+    "rollInitiativeFor": "Tirar iniciativa de {{name}}",
+    "waitingForGm": "Ya tienes iniciativa. Esperando a que el GM empiece el combate.",
+    "notInFight": "Tu personaje no está en este combate. Si debería, díselo al GM.",
+    "order": "Orden de iniciativa",
+    "hiddenFromPlayers": "Oculto a jugadores",
+    "you": "Tú",
+    "onlyYou": "solo tú lo ves",
+    "manage": "Gestionar",
+    "manageLess": "Ocultar opciones",
+    "rollIt": "Tirar ahora",
+    "perceptionMod": "Modificador (Percepción)",
+    "initiativeMod": "Modificador de iniciativa",
+    "orTypeIt": "O escribe el resultado de una tirada física",
+    "openMySheet": "Mi ficha",
+    "seeOrder": "Ver orden",
+    "prep": {
+      "party": "Personajes en el combate: {{count}}/{{total}}",
+      "partyHint": "Añade a los personajes que participan.",
+      "enemies_one": "{{count}} enemigo",
+      "enemies_other": "{{count}} enemigos",
+      "enemiesHint": "Añade los enemigos con sus PG y CA. Puedes dejarlos ocultos hasta que aparezcan.",
+      "initiative": "Falta iniciativa: {{names}}",
+      "initiativeDone": "Todos tienen iniciativa",
+      "initiativeHint": "Cada jugador tira la suya desde su móvil. Tú tiras la de los enemigos con el dado de su fila.",
+      "beginAnyway": "Puedes empezar igualmente: quien no tenga iniciativa irá al final."
+    },
+    "whoSees": {
+      "title": "¿Qué ve cada uno?",
+      "gm1": "Los jugadores ven el orden, la ronda y de quién es el turno.",
+      "gm2": "De los enemigos solo ven su estado general (ileso, herido, malherido…), nunca sus PG, CA ni tus notas.",
+      "gm3": "Los enemigos ocultos no aparecen en sus pantallas hasta que los hagas visibles.",
+      "gm4": "Tus tiradas secretas solo las ves tú.",
+      "player1": "Ves el orden, la ronda y de quién es el turno; tus compañeros, sus PG.",
+      "player2": "De los enemigos ves su estado general, no sus PG ni su CA. Los enemigos ocultos solo los ve el GM.",
+      "player3": "Tus tiradas aparecen en el historial de la mesa salvo que elijas «Solo el GM» o «Solo yo»."
+    },
+    "how": {
+      "title": "¿Cómo funciona el combate?",
+      "gm1": "Crea el encuentro y añade a los personajes y a los enemigos.",
+      "gm2": "Que cada jugador tire su iniciativa; tú tira la de los enemigos. El orden se coloca solo (los enemigos ganan los empates).",
+      "gm3": "Pulsa «Empezar». Empieza quien tenga la iniciativa más alta.",
+      "gm4": "Cada jugador termina su turno desde su móvil; tú pasas los turnos de los enemigos con «Siguiente turno».",
+      "gm5": "Al acabar la ronda empieza la siguiente sola: el asustado baja y las duraciones cuentan.",
+      "player1": "Cuando el GM prepare el combate, tira tu iniciativa con el botón que te aparece.",
+      "player2": "Cuando sea tu turno lo verás arriba en grande. Tienes 3 acciones y 1 reacción.",
+      "player3": "Para atacar, abre tu ficha y toca el arma; para una prueba o salvación, toca la habilidad.",
+      "player4": "Cuando acabes, pulsa «Terminar mi turno»."
+    },
+    "preparingShort": "preparando combate",
+    "rollMyInitiative": "Tirar mi iniciativa"
   },
   "dice": {
     "title": "Dados",
@@ -754,7 +837,25 @@
     "historyEmptyLocal": "Tus tiradas de esta sesión aparecerán aquí.",
     "historyEmptyTable": "Las tiradas compartidas de la mesa aparecerán aquí.",
     "tableHistory": "Historial de la mesa",
-    "clear": "Limpiar"
+    "clear": "Limpiar",
+    "visibility": {
+      "label": "¿Quién ve la tirada?",
+      "table": "Mesa",
+      "gm": "Solo GM",
+      "secretGm": "Secreta",
+      "me": "Solo yo",
+      "hint": {
+        "table": "Aparece en el historial de la mesa para todos.",
+        "gm": "Solo la veis tú y el GM. Útil para tiradas que tu personaje no debería conocer.",
+        "secretGm": "Solo la ves tú. Los jugadores no reciben ni el resultado ni que has tirado.",
+        "me": "Se queda en este dispositivo; no se guarda en la partida."
+      }
+    },
+    "quickBack": "Volver a la tirada rápida",
+    "dcOptional": "CD (opcional)",
+    "dcHint": "Si sabes la CD, la app te dice si es éxito, fallo o crítico.",
+    "rollExpression": "Tirar {{expression}}",
+    "customRoll": "Tirada personalizada"
   },
   "log": {
     "empty": "Sin eventos todavía",

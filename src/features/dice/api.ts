@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { create } from 'zustand';
 
+import { useUserId } from '@/features/auth/session';
+
 import { campaignKeys } from '@/features/campaigns/api';
 import type { Tables } from '@/lib/database.types';
 import { unwrap } from '@/lib/errors';
@@ -78,4 +80,24 @@ export function useShareRoll() {
       ),
     onSuccess: (_row, input) => qc.invalidateQueries({ queryKey: campaignKeys.rolls(input.campaignId) }),
   });
+}
+
+/** Who sees a roll: the whole table, only the GM (secret), or nobody else. */
+export type RollVisibility = 'table' | 'gm' | 'me';
+
+/**
+ * Records a roll locally and, unless it is private, in the campaign history.
+ * Secret rolls are stored with is_secret: other players never receive them.
+ */
+export function useRecordRoll(campaignId: string | undefined, characterId?: string | null) {
+  const userId = useUserId();
+  const addLocal = useLocalRolls((s) => s.add);
+  const share = useShareRoll();
+  return (roll: RollResult, label: string, visibility: RollVisibility) => {
+    const shared = !!campaignId && visibility !== 'me';
+    addLocal({ ...roll, id: `${Date.now()}-${Math.random()}`, label, at: Date.now(), shared });
+    if (shared && campaignId && userId) {
+      share.mutate({ campaignId, userId, characterId, label, roll, secret: visibility === 'gm' });
+    }
+  };
 }
